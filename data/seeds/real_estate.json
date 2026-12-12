@@ -1,0 +1,612 @@
+{
+  "name": "real_estate",
+  "entities": {
+    "Agency": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "agency_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "agency_name": {
+          "type": "str",
+          "nullable": true,
+          "unique": true
+        },
+        "phone": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "agency_id"
+      ]
+    },
+    "Agent": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "license_no": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        },
+        "name": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "email": {
+          "type": "str",
+          "nullable": true,
+          "unique": true
+        },
+        "agency_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "license_no"
+      ]
+    },
+    "Property": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "property_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "street": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "city": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "price": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "license_no": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        },
+        "owner_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "property_id"
+      ]
+    },
+    "Owner": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "owner_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "name": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "phone": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "owner_id"
+      ]
+    },
+    "Showing": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "showing_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "shown_on": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "license_no": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        },
+        "property_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "showing_id"
+      ]
+    },
+    "Unit": {
+      "weak": true,
+      "associative": false,
+      "attributes": {
+        "unit_no": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        },
+        "bedrooms": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "property_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "property_id",
+        "unit_no"
+      ]
+    }
+  },
+  "relationships": [
+    {
+      "name": "has_unit",
+      "parent": "Property",
+      "child": "Unit",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": true,
+      "fk": {
+        "table": "Unit",
+        "columns": [
+          "property_id"
+        ],
+        "ref_table": "Property",
+        "ref_columns": [
+          "property_id"
+        ]
+      }
+    },
+    {
+      "name": "employs_agent",
+      "parent": "Agency",
+      "child": "Agent",
+      "cardinality": "1:N",
+      "parent_participation": "total",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Agent",
+        "columns": [
+          "agency_id"
+        ],
+        "ref_table": "Agency",
+        "ref_columns": [
+          "agency_id"
+        ]
+      }
+    },
+    {
+      "name": "lists",
+      "parent": "Agent",
+      "child": "Property",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Property",
+        "columns": [
+          "license_no"
+        ],
+        "ref_table": "Agent",
+        "ref_columns": [
+          "license_no"
+        ]
+      }
+    },
+    {
+      "name": "owns",
+      "parent": "Owner",
+      "child": "Property",
+      "cardinality": "1:N",
+      "parent_participation": "total",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Property",
+        "columns": [
+          "owner_id"
+        ],
+        "ref_table": "Owner",
+        "ref_columns": [
+          "owner_id"
+        ]
+      }
+    },
+    {
+      "name": "shows",
+      "parent": "Agent",
+      "child": "Showing",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Showing",
+        "columns": [
+          "license_no"
+        ],
+        "ref_table": "Agent",
+        "ref_columns": [
+          "license_no"
+        ]
+      }
+    },
+    {
+      "name": "of_property",
+      "parent": "Property",
+      "child": "Showing",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Showing",
+        "columns": [
+          "property_id"
+        ],
+        "ref_table": "Property",
+        "ref_columns": [
+          "property_id"
+        ]
+      }
+    }
+  ],
+  "data": {
+    "Agency": [
+      {
+        "agency_id": 1,
+        "agency_name": "Cedar Center-1",
+        "phone": "402-555-5922"
+      },
+      {
+        "agency_id": 2,
+        "agency_name": "Oak Tower-2",
+        "phone": "402-555-9377"
+      },
+      {
+        "agency_id": 3,
+        "agency_name": "Pioneer Tower-3",
+        "phone": "402-555-1690"
+      },
+      {
+        "agency_id": 4,
+        "agency_name": "Maple Lab-4",
+        "phone": "402-555-6309"
+      },
+      {
+        "agency_id": 5,
+        "agency_name": "Cedar Point-5",
+        "phone": "402-555-4454"
+      },
+      {
+        "agency_id": 6,
+        "agency_name": "Lincoln Tower-6",
+        "phone": "402-555-8162"
+      }
+    ],
+    "Agent": [
+      {
+        "license_no": "A-01",
+        "agency_id": 4,
+        "name": "Yusuf Patel",
+        "email": "hiro.chen0@example.edu-1"
+      },
+      {
+        "license_no": "A-02",
+        "agency_id": 2,
+        "name": "Maya Lopez",
+        "email": "noah.nguyen1@example.edu-2"
+      },
+      {
+        "license_no": "A-03",
+        "agency_id": 4,
+        "name": "Omar Patel",
+        "email": "chloe.chen2@example.edu-3"
+      },
+      {
+        "license_no": "A-04",
+        "agency_id": 3,
+        "name": "Grace Olsen",
+        "email": "chloe.patel3@example.edu-4"
+      },
+      {
+        "license_no": "A-05",
+        "agency_id": 6,
+        "name": "Sam Smith",
+        "email": "farid.kim4@example.edu-5"
+      },
+      {
+        "license_no": "A-06",
+        "agency_id": 1,
+        "name": "Tara Ali",
+        "email": "priya.chen5@example.edu-6"
+      },
+      {
+        "license_no": "A-07",
+        "agency_id": 5,
+        "name": "Dev Ali",
+        "email": "elena.garcia6@example.edu-7"
+      },
+      {
+        "license_no": "A-08",
+        "agency_id": 1,
+        "name": "Tara Kim",
+        "email": "grace.olsen7@example.edu-8"
+      }
+    ],
+    "Owner": [
+      {
+        "owner_id": 1,
+        "name": "Quinn Garcia",
+        "phone": "402-555-7100"
+      },
+      {
+        "owner_id": 2,
+        "name": "Liam Ali",
+        "phone": "402-555-7496"
+      },
+      {
+        "owner_id": 3,
+        "name": "Hiro Smith",
+        "phone": "402-555-4381"
+      },
+      {
+        "owner_id": 4,
+        "name": "Hiro Kim",
+        "phone": "402-555-4688"
+      },
+      {
+        "owner_id": 5,
+        "name": "Victor Ali",
+        "phone": "402-555-2553"
+      },
+      {
+        "owner_id": 6,
+        "name": "Noah Olsen",
+        "phone": "402-555-7439"
+      },
+      {
+        "owner_id": 7,
+        "name": "Rosa Lopez",
+        "phone": "402-555-6185"
+      },
+      {
+        "owner_id": 8,
+        "name": "Uma Olsen",
+        "phone": "402-555-1044"
+      }
+    ],
+    "Property": [
+      {
+        "property_id": 1,
+        "license_no": "A-04",
+        "owner_id": 4,
+        "street": "Willow",
+        "city": "Liberty",
+        "price": 935.95
+      },
+      {
+        "property_id": 2,
+        "license_no": "A-01",
+        "owner_id": 2,
+        "street": "Pioneer",
+        "city": "Granite",
+        "price": 903.32
+      },
+      {
+        "property_id": 3,
+        "license_no": "A-03",
+        "owner_id": 5,
+        "street": "Liberty",
+        "city": "River",
+        "price": 298.8
+      },
+      {
+        "property_id": 4,
+        "license_no": "A-07",
+        "owner_id": 7,
+        "street": "River",
+        "city": "River",
+        "price": 431.52
+      },
+      {
+        "property_id": 5,
+        "license_no": "A-05",
+        "owner_id": 3,
+        "street": "Prairie",
+        "city": "Union",
+        "price": 48.9
+      },
+      {
+        "property_id": 6,
+        "license_no": "A-05",
+        "owner_id": 8,
+        "street": "Harbor",
+        "city": "Delta",
+        "price": 466.52
+      },
+      {
+        "property_id": 7,
+        "license_no": "A-06",
+        "owner_id": 1,
+        "street": "Cedar",
+        "city": "North",
+        "price": 236.39
+      },
+      {
+        "property_id": 8,
+        "license_no": "A-06",
+        "owner_id": 6,
+        "street": "Lincoln",
+        "city": "Pioneer",
+        "price": 712.44
+      }
+    ],
+    "Showing": [
+      {
+        "showing_id": 1,
+        "license_no": "A-07",
+        "property_id": 1,
+        "shown_on": "2015-12-07"
+      },
+      {
+        "showing_id": 2,
+        "license_no": "A-07",
+        "property_id": 2,
+        "shown_on": "2020-09-05"
+      },
+      {
+        "showing_id": 3,
+        "license_no": "A-07",
+        "property_id": 2,
+        "shown_on": "2023-05-13"
+      },
+      {
+        "showing_id": 4,
+        "license_no": "A-03",
+        "property_id": 8,
+        "shown_on": "2023-06-01"
+      },
+      {
+        "showing_id": 5,
+        "license_no": "A-02",
+        "property_id": 3,
+        "shown_on": "2018-03-20"
+      }
+    ],
+    "Unit": [
+      {
+        "property_id": 1,
+        "unit_no": "A",
+        "bedrooms": 74
+      },
+      {
+        "property_id": 1,
+        "unit_no": "B",
+        "bedrooms": 280
+      },
+      {
+        "property_id": 2,
+        "unit_no": "A",
+        "bedrooms": 328
+      },
+      {
+        "property_id": 2,
+        "unit_no": "B",
+        "bedrooms": 234
+      },
+      {
+        "property_id": 2,
+        "unit_no": "C",
+        "bedrooms": 144
+      },
+      {
+        "property_id": 3,
+        "unit_no": "A",
+        "bedrooms": 316
+      },
+      {
+        "property_id": 3,
+        "unit_no": "B",
+        "bedrooms": 183
+      },
+      {
+        "property_id": 3,
+        "unit_no": "C",
+        "bedrooms": 470
+      },
+      {
+        "property_id": 4,
+        "unit_no": "A",
+        "bedrooms": 461
+      },
+      {
+        "property_id": 4,
+        "unit_no": "B",
+        "bedrooms": 438
+      },
+      {
+        "property_id": 4,
+        "unit_no": "C",
+        "bedrooms": 271
+      },
+      {
+        "property_id": 5,
+        "unit_no": "A",
+        "bedrooms": 297
+      },
+      {
+        "property_id": 6,
+        "unit_no": "A",
+        "bedrooms": 465
+      },
+      {
+        "property_id": 6,
+        "unit_no": "B",
+        "bedrooms": 253
+      },
+      {
+        "property_id": 6,
+        "unit_no": "C",
+        "bedrooms": 46
+      },
+      {
+        "property_id": 7,
+        "unit_no": "A",
+        "bedrooms": 465
+      },
+      {
+        "property_id": 8,
+        "unit_no": "A",
+        "bedrooms": 321
+      },
+      {
+        "property_id": 8,
+        "unit_no": "B",
+        "bedrooms": 179
+      },
+      {
+        "property_id": 8,
+        "unit_no": "C",
+        "bedrooms": 492
+      }
+    ]
+  }
+}

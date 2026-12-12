@@ -1,0 +1,260 @@
+{
+  "name": "toy_shop",
+  "entities": {
+    "Customer": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "customer_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "name": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "customer_id"
+      ]
+    },
+    "Orders": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "order_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        },
+        "placed_on": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "customer_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "order_code"
+      ]
+    },
+    "Product": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "sku": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        },
+        "title": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "price": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "sku"
+      ]
+    },
+    "OrderItem": {
+      "weak": false,
+      "associative": true,
+      "attributes": {
+        "quantity": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "order_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        },
+        "sku": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "order_code",
+        "sku"
+      ]
+    }
+  },
+  "relationships": [
+    {
+      "name": "order_item_orders",
+      "parent": "Orders",
+      "child": "OrderItem",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "OrderItem",
+        "columns": [
+          "order_code"
+        ],
+        "ref_table": "Orders",
+        "ref_columns": [
+          "order_code"
+        ]
+      }
+    },
+    {
+      "name": "order_item_product",
+      "parent": "Product",
+      "child": "OrderItem",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "OrderItem",
+        "columns": [
+          "sku"
+        ],
+        "ref_table": "Product",
+        "ref_columns": [
+          "sku"
+        ]
+      }
+    },
+    {
+      "name": "places",
+      "parent": "Customer",
+      "child": "Orders",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Orders",
+        "columns": [
+          "customer_id"
+        ],
+        "ref_table": "Customer",
+        "ref_columns": [
+          "customer_id"
+        ]
+      }
+    }
+  ],
+  "data": {
+    "Customer": [
+      {
+        "customer_id": 1,
+        "name": "Wen Smith"
+      },
+      {
+        "customer_id": 2,
+        "name": "Dev Patel"
+      },
+      {
+        "customer_id": 3,
+        "name": "Dev Kim"
+      },
+      {
+        "customer_id": 4,
+        "name": "Grace Ali"
+      },
+      {
+        "customer_id": 5,
+        "name": "Grace Brown"
+      },
+      {
+        "customer_id": 6,
+        "name": "Priya Smith"
+      }
+    ],
+    "Orders": [
+      {
+        "order_code": "O-01",
+        "customer_id": 5,
+        "placed_on": "2019-05-25"
+      },
+      {
+        "order_code": "O-02",
+        "customer_id": 6,
+        "placed_on": "2023-07-15"
+      },
+      {
+        "order_code": "O-03",
+        "customer_id": 3,
+        "placed_on": "2020-08-21"
+      },
+      {
+        "order_code": "O-04",
+        "customer_id": 2,
+        "placed_on": "2023-04-15"
+      }
+    ],
+    "Product": [
+      {
+        "sku": "P-01",
+        "title": "Liberty Point",
+        "price": 949.62
+      },
+      {
+        "sku": "P-02",
+        "title": "Valley Hall",
+        "price": 589.79
+      },
+      {
+        "sku": "P-03",
+        "title": "Oak Annex",
+        "price": 901.98
+      },
+      {
+        "sku": "P-04",
+        "title": "North Lab",
+        "price": 642.35
+      }
+    ],
+    "OrderItem": [
+      {
+        "order_code": "O-01",
+        "sku": "P-04",
+        "quantity": 368
+      },
+      {
+        "order_code": "O-02",
+        "sku": "P-02",
+        "quantity": 107
+      },
+      {
+        "order_code": "O-02",
+        "sku": "P-03",
+        "quantity": 215
+      },
+      {
+        "order_code": "O-04",
+        "sku": "P-01",
+        "quantity": 14
+      },
+      {
+        "order_code": "O-04",
+        "sku": "P-02",
+        "quantity": 237
+      },
+      {
+        "order_code": "O-04",
+        "sku": "P-04",
+        "quantity": 39
+      }
+    ]
+  }
+}

@@ -1,0 +1,704 @@
+{
+  "name": "library",
+  "entities": {
+    "Branch": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "branch_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "branch_name": {
+          "type": "str",
+          "nullable": true,
+          "unique": true
+        },
+        "city": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "branch_id"
+      ]
+    },
+    "Book": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "isbn": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        },
+        "title": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "pub_year": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "branch_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "isbn"
+      ]
+    },
+    "Author": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "author_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "name": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "author_id"
+      ]
+    },
+    "Copy": {
+      "weak": true,
+      "associative": false,
+      "attributes": {
+        "copy_no": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "condition": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "isbn": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "isbn",
+        "copy_no"
+      ]
+    },
+    "Member": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "card_no": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        },
+        "name": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "email": {
+          "type": "str",
+          "nullable": true,
+          "unique": true
+        },
+        "joined": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "branch_id": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "card_no"
+      ]
+    },
+    "Loan": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "loan_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "out_date": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "due_date": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "card_no": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        },
+        "isbn": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        },
+        "copy_no": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "loan_id"
+      ]
+    },
+    "BookAuthor": {
+      "weak": false,
+      "associative": true,
+      "attributes": {
+        "role": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "isbn": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        },
+        "author_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "isbn",
+        "author_id"
+      ]
+    }
+  },
+  "relationships": [
+    {
+      "name": "has_copy",
+      "parent": "Book",
+      "child": "Copy",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": true,
+      "fk": {
+        "table": "Copy",
+        "columns": [
+          "isbn"
+        ],
+        "ref_table": "Book",
+        "ref_columns": [
+          "isbn"
+        ]
+      }
+    },
+    {
+      "name": "book_author_book",
+      "parent": "Book",
+      "child": "BookAuthor",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "BookAuthor",
+        "columns": [
+          "isbn"
+        ],
+        "ref_table": "Book",
+        "ref_columns": [
+          "isbn"
+        ]
+      }
+    },
+    {
+      "name": "book_author_author",
+      "parent": "Author",
+      "child": "BookAuthor",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "BookAuthor",
+        "columns": [
+          "author_id"
+        ],
+        "ref_table": "Author",
+        "ref_columns": [
+          "author_id"
+        ]
+      }
+    },
+    {
+      "name": "holds",
+      "parent": "Branch",
+      "child": "Book",
+      "cardinality": "1:N",
+      "parent_participation": "total",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Book",
+        "columns": [
+          "branch_id"
+        ],
+        "ref_table": "Branch",
+        "ref_columns": [
+          "branch_id"
+        ]
+      }
+    },
+    {
+      "name": "borrows",
+      "parent": "Member",
+      "child": "Loan",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Loan",
+        "columns": [
+          "card_no"
+        ],
+        "ref_table": "Member",
+        "ref_columns": [
+          "card_no"
+        ]
+      }
+    },
+    {
+      "name": "lends",
+      "parent": "Copy",
+      "child": "Loan",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Loan",
+        "columns": [
+          "isbn",
+          "copy_no"
+        ],
+        "ref_table": "Copy",
+        "ref_columns": [
+          "isbn",
+          "copy_no"
+        ]
+      }
+    },
+    {
+      "name": "home_branch",
+      "parent": "Branch",
+      "child": "Member",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "partial",
+      "identifying": false,
+      "fk": {
+        "table": "Member",
+        "columns": [
+          "branch_id"
+        ],
+        "ref_table": "Branch",
+        "ref_columns": [
+          "branch_id"
+        ]
+      }
+    }
+  ],
+  "data": {
+    "Branch": [
+      {
+        "branch_id": 1,
+        "branch_name": "Central Center-1",
+        "city": "Harbor"
+      },
+      {
+        "branch_id": 2,
+        "branch_name": "Summit Tower-2",
+        "city": "Harbor"
+      },
+      {
+        "branch_id": 3,
+        "branch_name": "Harbor Studio-3",
+        "city": "Willow"
+      },
+      {
+        "branch_id": 4,
+        "branch_name": "North Center-4",
+        "city": "Maple"
+      },
+      {
+        "branch_id": 5,
+        "branch_name": "Cedar Depot-5",
+        "city": "Prairie"
+      },
+      {
+        "branch_id": 6,
+        "branch_name": "Prairie Tower-6",
+        "city": "Lincoln"
+      }
+    ],
+    "Book": [
+      {
+        "isbn": "B-01",
+        "branch_id": 2,
+        "title": "Oak Annex",
+        "pub_year": 462
+      },
+      {
+        "isbn": "B-02",
+        "branch_id": 6,
+        "title": "Valley Hall",
+        "pub_year": 210
+      },
+      {
+        "isbn": "B-03",
+        "branch_id": 3,
+        "title": "Central Annex",
+        "pub_year": 358
+      },
+      {
+        "isbn": "B-04",
+        "branch_id": 1,
+        "title": "Delta Plaza",
+        "pub_year": 226
+      },
+      {
+        "isbn": "B-05",
+        "branch_id": 1,
+        "title": "Summit Studio",
+        "pub_year": 341
+      },
+      {
+        "isbn": "B-06",
+        "branch_id": 5,
+        "title": "North Studio",
+        "pub_year": 123
+      },
+      {
+        "isbn": "B-07",
+        "branch_id": 6,
+        "title": "North Depot",
+        "pub_year": 280
+      },
+      {
+        "isbn": "B-08",
+        "branch_id": 4,
+        "title": "Willow Annex",
+        "pub_year": 134
+      }
+    ],
+    "Author": [
+      {
+        "author_id": 1,
+        "name": "Victor Brown"
+      },
+      {
+        "author_id": 2,
+        "name": "Noah Patel"
+      },
+      {
+        "author_id": 3,
+        "name": "Noah Smith"
+      },
+      {
+        "author_id": 4,
+        "name": "Omar Garcia"
+      },
+      {
+        "author_id": 5,
+        "name": "Kira Olsen"
+      },
+      {
+        "author_id": 6,
+        "name": "Ava Lopez"
+      },
+      {
+        "author_id": 7,
+        "name": "Yusuf Smith"
+      },
+      {
+        "author_id": 8,
+        "name": "Elena Kim"
+      }
+    ],
+    "Copy": [
+      {
+        "isbn": "B-01",
+        "copy_no": 1,
+        "condition": "Valley"
+      },
+      {
+        "isbn": "B-01",
+        "copy_no": 2,
+        "condition": "River"
+      },
+      {
+        "isbn": "B-01",
+        "copy_no": 3,
+        "condition": "Oak"
+      },
+      {
+        "isbn": "B-02",
+        "copy_no": 1,
+        "condition": "Cedar"
+      },
+      {
+        "isbn": "B-02",
+        "copy_no": 2,
+        "condition": "Lincoln"
+      },
+      {
+        "isbn": "B-02",
+        "copy_no": 3,
+        "condition": "Oak"
+      },
+      {
+        "isbn": "B-03",
+        "copy_no": 1,
+        "condition": "Aurora"
+      },
+      {
+        "isbn": "B-03",
+        "copy_no": 2,
+        "condition": "Willow"
+      },
+      {
+        "isbn": "B-03",
+        "copy_no": 3,
+        "condition": "Maple"
+      },
+      {
+        "isbn": "B-04",
+        "copy_no": 1,
+        "condition": "Summit"
+      },
+      {
+        "isbn": "B-04",
+        "copy_no": 2,
+        "condition": "Prairie"
+      },
+      {
+        "isbn": "B-05",
+        "copy_no": 1,
+        "condition": "Prairie"
+      },
+      {
+        "isbn": "B-05",
+        "copy_no": 2,
+        "condition": "Summit"
+      },
+      {
+        "isbn": "B-05",
+        "copy_no": 3,
+        "condition": "Prairie"
+      },
+      {
+        "isbn": "B-06",
+        "copy_no": 1,
+        "condition": "Willow"
+      },
+      {
+        "isbn": "B-06",
+        "copy_no": 2,
+        "condition": "Harbor"
+      },
+      {
+        "isbn": "B-07",
+        "copy_no": 1,
+        "condition": "North"
+      },
+      {
+        "isbn": "B-07",
+        "copy_no": 2,
+        "condition": "Cedar"
+      },
+      {
+        "isbn": "B-08",
+        "copy_no": 1,
+        "condition": "Summit"
+      },
+      {
+        "isbn": "B-08",
+        "copy_no": 2,
+        "condition": "Willow"
+      }
+    ],
+    "Member": [
+      {
+        "card_no": "M-01",
+        "branch_id": 4,
+        "name": "Hiro Kim",
+        "email": "wen.kim0@example.edu-1",
+        "joined": "2022-04-01"
+      },
+      {
+        "card_no": "M-02",
+        "branch_id": 1,
+        "name": "Grace Brown",
+        "email": "ines.ali1@example.edu-2",
+        "joined": "2019-06-03"
+      },
+      {
+        "card_no": "M-03",
+        "branch_id": null,
+        "name": "Ben Ali",
+        "email": "quinn.smith2@example.edu-3",
+        "joined": "2015-08-10"
+      },
+      {
+        "card_no": "M-04",
+        "branch_id": 1,
+        "name": "Ava Nguyen",
+        "email": "ava.chen3@example.edu-4",
+        "joined": "2025-01-24"
+      },
+      {
+        "card_no": "M-05",
+        "branch_id": 5,
+        "name": "Wen Olsen",
+        "email": "chloe.ali4@example.edu-5",
+        "joined": "2019-12-16"
+      },
+      {
+        "card_no": "M-06",
+        "branch_id": null,
+        "name": "Elena Smith",
+        "email": "jamal.garcia5@example.edu-6",
+        "joined": "2015-05-11"
+      },
+      {
+        "card_no": "M-07",
+        "branch_id": 5,
+        "name": "Yusuf Olsen",
+        "email": "jamal.chen6@example.edu-7",
+        "joined": "2024-10-19"
+      }
+    ],
+    "Loan": [
+      {
+        "loan_id": 1,
+        "card_no": "M-07",
+        "isbn": "B-02",
+        "copy_no": 1,
+        "out_date": "2020-04-19",
+        "due_date": "2021-02-06"
+      },
+      {
+        "loan_id": 2,
+        "card_no": "M-02",
+        "isbn": "B-03",
+        "copy_no": 2,
+        "out_date": "2026-10-25",
+        "due_date": "2024-10-08"
+      },
+      {
+        "loan_id": 3,
+        "card_no": "M-05",
+        "isbn": "B-03",
+        "copy_no": 1,
+        "out_date": "2026-08-13",
+        "due_date": "2022-03-25"
+      },
+      {
+        "loan_id": 4,
+        "card_no": "M-07",
+        "isbn": "B-02",
+        "copy_no": 1,
+        "out_date": "2022-07-06",
+        "due_date": "2026-08-06"
+      }
+    ],
+    "BookAuthor": [
+      {
+        "isbn": "B-01",
+        "author_id": 5,
+        "role": "Oak"
+      },
+      {
+        "isbn": "B-01",
+        "author_id": 8,
+        "role": "North"
+      },
+      {
+        "isbn": "B-02",
+        "author_id": 4,
+        "role": "Delta"
+      },
+      {
+        "isbn": "B-04",
+        "author_id": 6,
+        "role": "Aurora"
+      },
+      {
+        "isbn": "B-05",
+        "author_id": 5,
+        "role": "Prairie"
+      },
+      {
+        "isbn": "B-06",
+        "author_id": 2,
+        "role": "Union"
+      },
+      {
+        "isbn": "B-06",
+        "author_id": 7,
+        "role": "Cedar"
+      },
+      {
+        "isbn": "B-06",
+        "author_id": 8,
+        "role": "Willow"
+      },
+      {
+        "isbn": "B-07",
+        "author_id": 5,
+        "role": "River"
+      },
+      {
+        "isbn": "B-07",
+        "author_id": 8,
+        "role": "Cedar"
+      },
+      {
+        "isbn": "B-08",
+        "author_id": 2,
+        "role": "Summit"
+      },
+      {
+        "isbn": "B-08",
+        "author_id": 5,
+        "role": "Oak"
+      }
+    ]
+  }
+}

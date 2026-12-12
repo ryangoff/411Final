@@ -1,0 +1,641 @@
+{
+  "name": "ecommerce",
+  "entities": {
+    "Customer": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "customer_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "name": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "email": {
+          "type": "str",
+          "nullable": true,
+          "unique": true
+        },
+        "signup": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "customer_id"
+      ]
+    },
+    "Product": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "sku": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        },
+        "title": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "price": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "category_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "sku"
+      ]
+    },
+    "Category": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "category_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "category_name": {
+          "type": "str",
+          "nullable": true,
+          "unique": true
+        }
+      },
+      "primary_key": [
+        "category_id"
+      ]
+    },
+    "Orders": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "order_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "placed_on": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "status": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "customer_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "order_id"
+      ]
+    },
+    "OrderLine": {
+      "weak": true,
+      "associative": false,
+      "attributes": {
+        "line_no": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "quantity": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "order_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "sku": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "order_id",
+        "line_no"
+      ]
+    },
+    "Review": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "review_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "rating": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "posted": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "customer_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "sku": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "review_id"
+      ]
+    },
+    "Cart": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "cart_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "updated": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "customer_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": true
+        }
+      },
+      "primary_key": [
+        "cart_id"
+      ]
+    }
+  },
+  "relationships": [
+    {
+      "name": "has_line",
+      "parent": "Orders",
+      "child": "OrderLine",
+      "cardinality": "1:N",
+      "parent_participation": "total",
+      "child_participation": "total",
+      "identifying": true,
+      "fk": {
+        "table": "OrderLine",
+        "columns": [
+          "order_id"
+        ],
+        "ref_table": "Orders",
+        "ref_columns": [
+          "order_id"
+        ]
+      }
+    },
+    {
+      "name": "places",
+      "parent": "Customer",
+      "child": "Orders",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Orders",
+        "columns": [
+          "customer_id"
+        ],
+        "ref_table": "Customer",
+        "ref_columns": [
+          "customer_id"
+        ]
+      }
+    },
+    {
+      "name": "line_product",
+      "parent": "Product",
+      "child": "OrderLine",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "OrderLine",
+        "columns": [
+          "sku"
+        ],
+        "ref_table": "Product",
+        "ref_columns": [
+          "sku"
+        ]
+      }
+    },
+    {
+      "name": "in_category",
+      "parent": "Category",
+      "child": "Product",
+      "cardinality": "1:N",
+      "parent_participation": "total",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Product",
+        "columns": [
+          "category_id"
+        ],
+        "ref_table": "Category",
+        "ref_columns": [
+          "category_id"
+        ]
+      }
+    },
+    {
+      "name": "writes",
+      "parent": "Customer",
+      "child": "Review",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Review",
+        "columns": [
+          "customer_id"
+        ],
+        "ref_table": "Customer",
+        "ref_columns": [
+          "customer_id"
+        ]
+      }
+    },
+    {
+      "name": "reviews",
+      "parent": "Product",
+      "child": "Review",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Review",
+        "columns": [
+          "sku"
+        ],
+        "ref_table": "Product",
+        "ref_columns": [
+          "sku"
+        ]
+      }
+    },
+    {
+      "name": "owns_cart",
+      "parent": "Customer",
+      "child": "Cart",
+      "cardinality": "1:1",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Cart",
+        "columns": [
+          "customer_id"
+        ],
+        "ref_table": "Customer",
+        "ref_columns": [
+          "customer_id"
+        ]
+      }
+    }
+  ],
+  "data": {
+    "Customer": [
+      {
+        "customer_id": 1,
+        "name": "Liam Ali",
+        "email": "yusuf.patel0@example.edu-1",
+        "signup": "2024-05-10"
+      },
+      {
+        "customer_id": 2,
+        "name": "Chloe Kim",
+        "email": "rosa.chen1@example.edu-2",
+        "signup": "2025-06-13"
+      },
+      {
+        "customer_id": 3,
+        "name": "Elena Kim",
+        "email": "priya.chen2@example.edu-3",
+        "signup": "2015-10-10"
+      },
+      {
+        "customer_id": 4,
+        "name": "Ava Kim",
+        "email": "omar.chen3@example.edu-4",
+        "signup": "2025-01-27"
+      },
+      {
+        "customer_id": 5,
+        "name": "Victor Ali",
+        "email": "zoe.kim4@example.edu-5",
+        "signup": "2017-03-14"
+      },
+      {
+        "customer_id": 6,
+        "name": "Maya Brown",
+        "email": "sam.kim5@example.edu-6",
+        "signup": "2017-05-26"
+      },
+      {
+        "customer_id": 7,
+        "name": "Uma Chen",
+        "email": "priya.lopez6@example.edu-7",
+        "signup": "2016-02-15"
+      }
+    ],
+    "Category": [
+      {
+        "category_id": 1,
+        "category_name": "Delta Center-1"
+      },
+      {
+        "category_id": 2,
+        "category_name": "Willow House-2"
+      },
+      {
+        "category_id": 3,
+        "category_name": "River Center-3"
+      },
+      {
+        "category_id": 4,
+        "category_name": "Summit Annex-4"
+      },
+      {
+        "category_id": 5,
+        "category_name": "Summit Plaza-5"
+      },
+      {
+        "category_id": 6,
+        "category_name": "North Plaza-6"
+      },
+      {
+        "category_id": 7,
+        "category_name": "Central Depot-7"
+      }
+    ],
+    "Product": [
+      {
+        "sku": "P-01",
+        "category_id": 2,
+        "title": "Prairie Annex",
+        "price": 183.19
+      },
+      {
+        "sku": "P-02",
+        "category_id": 7,
+        "title": "Maple Annex",
+        "price": 135.13
+      },
+      {
+        "sku": "P-03",
+        "category_id": 3,
+        "title": "Pioneer Depot",
+        "price": 567.46
+      },
+      {
+        "sku": "P-04",
+        "category_id": 5,
+        "title": "Granite House",
+        "price": 584.96
+      },
+      {
+        "sku": "P-05",
+        "category_id": 6,
+        "title": "Harbor House",
+        "price": 108.77
+      },
+      {
+        "sku": "P-06",
+        "category_id": 4,
+        "title": "Central Point",
+        "price": 694.73
+      },
+      {
+        "sku": "P-07",
+        "category_id": 1,
+        "title": "Willow Tower",
+        "price": 869.76
+      },
+      {
+        "sku": "P-08",
+        "category_id": 5,
+        "title": "Prairie Depot",
+        "price": 266.89
+      }
+    ],
+    "Orders": [
+      {
+        "order_id": 1,
+        "customer_id": 7,
+        "placed_on": "2017-01-14",
+        "status": "Prairie"
+      },
+      {
+        "order_id": 2,
+        "customer_id": 4,
+        "placed_on": "2017-03-11",
+        "status": "Granite"
+      },
+      {
+        "order_id": 3,
+        "customer_id": 2,
+        "placed_on": "2025-08-16",
+        "status": "Harbor"
+      },
+      {
+        "order_id": 4,
+        "customer_id": 2,
+        "placed_on": "2015-05-19",
+        "status": "Granite"
+      },
+      {
+        "order_id": 5,
+        "customer_id": 5,
+        "placed_on": "2024-12-08",
+        "status": "Maple"
+      }
+    ],
+    "OrderLine": [
+      {
+        "order_id": 1,
+        "line_no": 1,
+        "sku": "P-03",
+        "quantity": 59
+      },
+      {
+        "order_id": 2,
+        "line_no": 1,
+        "sku": "P-06",
+        "quantity": 302
+      },
+      {
+        "order_id": 2,
+        "line_no": 2,
+        "sku": "P-08",
+        "quantity": 166
+      },
+      {
+        "order_id": 3,
+        "line_no": 1,
+        "sku": "P-02",
+        "quantity": 468
+      },
+      {
+        "order_id": 3,
+        "line_no": 2,
+        "sku": "P-05",
+        "quantity": 147
+      },
+      {
+        "order_id": 3,
+        "line_no": 3,
+        "sku": "P-08",
+        "quantity": 189
+      },
+      {
+        "order_id": 4,
+        "line_no": 1,
+        "sku": "P-06",
+        "quantity": 44
+      },
+      {
+        "order_id": 4,
+        "line_no": 2,
+        "sku": "P-05",
+        "quantity": 393
+      },
+      {
+        "order_id": 4,
+        "line_no": 3,
+        "sku": "P-02",
+        "quantity": 10
+      },
+      {
+        "order_id": 5,
+        "line_no": 1,
+        "sku": "P-04",
+        "quantity": 32
+      },
+      {
+        "order_id": 5,
+        "line_no": 2,
+        "sku": "P-03",
+        "quantity": 420
+      }
+    ],
+    "Review": [
+      {
+        "review_id": 1,
+        "customer_id": 7,
+        "sku": "P-02",
+        "rating": 22,
+        "posted": "2022-01-02"
+      },
+      {
+        "review_id": 2,
+        "customer_id": 2,
+        "sku": "P-03",
+        "rating": 387,
+        "posted": "2025-12-13"
+      },
+      {
+        "review_id": 3,
+        "customer_id": 4,
+        "sku": "P-06",
+        "rating": 161,
+        "posted": "2023-12-20"
+      },
+      {
+        "review_id": 4,
+        "customer_id": 1,
+        "sku": "P-03",
+        "rating": 216,
+        "posted": "2017-02-28"
+      },
+      {
+        "review_id": 5,
+        "customer_id": 3,
+        "sku": "P-03",
+        "rating": 23,
+        "posted": "2025-08-05"
+      },
+      {
+        "review_id": 6,
+        "customer_id": 5,
+        "sku": "P-04",
+        "rating": 319,
+        "posted": "2018-05-16"
+      }
+    ],
+    "Cart": [
+      {
+        "cart_id": 1,
+        "customer_id": 2,
+        "updated": "2023-03-25"
+      },
+      {
+        "cart_id": 2,
+        "customer_id": 5,
+        "updated": "2023-06-12"
+      },
+      {
+        "cart_id": 3,
+        "customer_id": 7,
+        "updated": "2016-02-23"
+      },
+      {
+        "cart_id": 4,
+        "customer_id": 1,
+        "updated": "2025-10-17"
+      },
+      {
+        "cart_id": 5,
+        "customer_id": 3,
+        "updated": "2022-08-15"
+      },
+      {
+        "cart_id": 6,
+        "customer_id": 6,
+        "updated": "2017-03-07"
+      },
+      {
+        "cart_id": 7,
+        "customer_id": 4,
+        "updated": "2021-01-09"
+      }
+    ]
+  }
+}

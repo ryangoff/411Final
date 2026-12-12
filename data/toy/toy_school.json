@@ -1,0 +1,290 @@
+{
+  "name": "toy_school",
+  "entities": {
+    "Teacher": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "teacher_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "name": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "email": {
+          "type": "str",
+          "nullable": true,
+          "unique": true
+        }
+      },
+      "primary_key": [
+        "teacher_id"
+      ]
+    },
+    "Classroom": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "room_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        },
+        "building": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "seats": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "room_code"
+      ]
+    },
+    "Course": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "course_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        },
+        "title": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "teacher_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "room_code": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "course_code"
+      ]
+    },
+    "Lesson": {
+      "weak": true,
+      "associative": false,
+      "attributes": {
+        "lesson_no": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "topic": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "course_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "course_code",
+        "lesson_no"
+      ]
+    }
+  },
+  "relationships": [
+    {
+      "name": "has_lesson",
+      "parent": "Course",
+      "child": "Lesson",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": true,
+      "fk": {
+        "table": "Lesson",
+        "columns": [
+          "course_code"
+        ],
+        "ref_table": "Course",
+        "ref_columns": [
+          "course_code"
+        ]
+      }
+    },
+    {
+      "name": "teaches",
+      "parent": "Teacher",
+      "child": "Course",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Course",
+        "columns": [
+          "teacher_id"
+        ],
+        "ref_table": "Teacher",
+        "ref_columns": [
+          "teacher_id"
+        ]
+      }
+    },
+    {
+      "name": "held_in",
+      "parent": "Classroom",
+      "child": "Course",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "partial",
+      "identifying": false,
+      "fk": {
+        "table": "Course",
+        "columns": [
+          "room_code"
+        ],
+        "ref_table": "Classroom",
+        "ref_columns": [
+          "room_code"
+        ]
+      }
+    }
+  ],
+  "data": {
+    "Teacher": [
+      {
+        "teacher_id": 1,
+        "name": "Ava Nguyen",
+        "email": "grace.ali0@example.edu-1"
+      },
+      {
+        "teacher_id": 2,
+        "name": "Grace Patel",
+        "email": "priya.olsen1@example.edu-2"
+      },
+      {
+        "teacher_id": 3,
+        "name": "Grace Smith",
+        "email": "yusuf.lopez2@example.edu-3"
+      },
+      {
+        "teacher_id": 4,
+        "name": "Quinn Garcia",
+        "email": "yusuf.patel3@example.edu-4"
+      },
+      {
+        "teacher_id": 5,
+        "name": "Chloe Nguyen",
+        "email": "tara.lopez4@example.edu-5"
+      }
+    ],
+    "Classroom": [
+      {
+        "room_code": "C-01",
+        "building": "Union",
+        "seats": 301
+      },
+      {
+        "room_code": "C-02",
+        "building": "Central",
+        "seats": 25
+      },
+      {
+        "room_code": "C-03",
+        "building": "Pioneer",
+        "seats": 411
+      },
+      {
+        "room_code": "C-04",
+        "building": "Liberty",
+        "seats": 279
+      },
+      {
+        "room_code": "C-05",
+        "building": "Harbor",
+        "seats": 281
+      },
+      {
+        "room_code": "C-06",
+        "building": "Oak",
+        "seats": 6
+      }
+    ],
+    "Course": [
+      {
+        "course_code": "C-01",
+        "teacher_id": 2,
+        "room_code": "C-06",
+        "title": "Union Plaza"
+      },
+      {
+        "course_code": "C-02",
+        "teacher_id": 1,
+        "room_code": "C-02",
+        "title": "Pioneer Center"
+      },
+      {
+        "course_code": "C-03",
+        "teacher_id": 5,
+        "room_code": "C-02",
+        "title": "Aurora Hall"
+      },
+      {
+        "course_code": "C-04",
+        "teacher_id": 5,
+        "room_code": "C-04",
+        "title": "Pioneer Depot"
+      }
+    ],
+    "Lesson": [
+      {
+        "course_code": "C-01",
+        "lesson_no": 1,
+        "topic": "Granite"
+      },
+      {
+        "course_code": "C-01",
+        "lesson_no": 2,
+        "topic": "Lincoln"
+      },
+      {
+        "course_code": "C-01",
+        "lesson_no": 3,
+        "topic": "Harbor"
+      },
+      {
+        "course_code": "C-02",
+        "lesson_no": 1,
+        "topic": "Central"
+      },
+      {
+        "course_code": "C-03",
+        "lesson_no": 1,
+        "topic": "Liberty"
+      },
+      {
+        "course_code": "C-03",
+        "lesson_no": 2,
+        "topic": "Valley"
+      },
+      {
+        "course_code": "C-04",
+        "lesson_no": 1,
+        "topic": "Central"
+      }
+    ]
+  }
+}

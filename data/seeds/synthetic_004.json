@@ -1,0 +1,855 @@
+{
+  "name": "synthetic_004",
+  "entities": {
+    "Event": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "event_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "duration": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "category": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "event_id"
+      ]
+    },
+    "Client": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "client_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        },
+        "price": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "start_date": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "rating": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "event_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "client_code"
+      ]
+    },
+    "Clerk": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "clerk_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "due_date": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "cost": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "client_code": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "clerk_id"
+      ]
+    },
+    "Album": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "album_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "name": {
+          "type": "str",
+          "nullable": true,
+          "unique": true
+        },
+        "start_date": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "event_id": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "album_id"
+      ]
+    },
+    "Policy": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "policy_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "duration": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "start_date": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "clerk_id": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "policy_id"
+      ]
+    },
+    "Sensor": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "sensor_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        },
+        "price": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "city": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "album_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "sensor_code"
+      ]
+    },
+    "Store": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "store_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "capacity": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "price": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "clerk_id": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "store_id"
+      ]
+    },
+    "AlbumItem": {
+      "weak": true,
+      "associative": false,
+      "attributes": {
+        "item_no": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        },
+        "note": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "amount": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "album_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "album_id",
+        "item_no"
+      ]
+    },
+    "PolicyStoreLink": {
+      "weak": false,
+      "associative": true,
+      "attributes": {
+        "since": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "policy_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "store_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "policy_id",
+        "store_id"
+      ]
+    }
+  },
+  "relationships": [
+    {
+      "name": "has_album_item",
+      "parent": "Album",
+      "child": "AlbumItem",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": true,
+      "fk": {
+        "table": "AlbumItem",
+        "columns": [
+          "album_id"
+        ],
+        "ref_table": "Album",
+        "ref_columns": [
+          "album_id"
+        ]
+      }
+    },
+    {
+      "name": "policy_store_link_policy",
+      "parent": "Policy",
+      "child": "PolicyStoreLink",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "PolicyStoreLink",
+        "columns": [
+          "policy_id"
+        ],
+        "ref_table": "Policy",
+        "ref_columns": [
+          "policy_id"
+        ]
+      }
+    },
+    {
+      "name": "policy_store_link_store",
+      "parent": "Store",
+      "child": "PolicyStoreLink",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "PolicyStoreLink",
+        "columns": [
+          "store_id"
+        ],
+        "ref_table": "Store",
+        "ref_columns": [
+          "store_id"
+        ]
+      }
+    },
+    {
+      "name": "event_client",
+      "parent": "Event",
+      "child": "Client",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Client",
+        "columns": [
+          "event_id"
+        ],
+        "ref_table": "Event",
+        "ref_columns": [
+          "event_id"
+        ]
+      }
+    },
+    {
+      "name": "client_clerk",
+      "parent": "Client",
+      "child": "Clerk",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "partial",
+      "identifying": false,
+      "fk": {
+        "table": "Clerk",
+        "columns": [
+          "client_code"
+        ],
+        "ref_table": "Client",
+        "ref_columns": [
+          "client_code"
+        ]
+      }
+    },
+    {
+      "name": "event_album",
+      "parent": "Event",
+      "child": "Album",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "partial",
+      "identifying": false,
+      "fk": {
+        "table": "Album",
+        "columns": [
+          "event_id"
+        ],
+        "ref_table": "Event",
+        "ref_columns": [
+          "event_id"
+        ]
+      }
+    },
+    {
+      "name": "clerk_policy",
+      "parent": "Clerk",
+      "child": "Policy",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "partial",
+      "identifying": false,
+      "fk": {
+        "table": "Policy",
+        "columns": [
+          "clerk_id"
+        ],
+        "ref_table": "Clerk",
+        "ref_columns": [
+          "clerk_id"
+        ]
+      }
+    },
+    {
+      "name": "album_sensor",
+      "parent": "Album",
+      "child": "Sensor",
+      "cardinality": "1:N",
+      "parent_participation": "total",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Sensor",
+        "columns": [
+          "album_id"
+        ],
+        "ref_table": "Album",
+        "ref_columns": [
+          "album_id"
+        ]
+      }
+    },
+    {
+      "name": "clerk_store",
+      "parent": "Clerk",
+      "child": "Store",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "partial",
+      "identifying": false,
+      "fk": {
+        "table": "Store",
+        "columns": [
+          "clerk_id"
+        ],
+        "ref_table": "Clerk",
+        "ref_columns": [
+          "clerk_id"
+        ]
+      }
+    }
+  ],
+  "data": {
+    "Event": [
+      {
+        "event_id": 1,
+        "duration": 339,
+        "category": "Oak"
+      },
+      {
+        "event_id": 2,
+        "duration": 16,
+        "category": "Oak"
+      },
+      {
+        "event_id": 3,
+        "duration": 487,
+        "category": "Harbor"
+      },
+      {
+        "event_id": 4,
+        "duration": 234,
+        "category": "Union"
+      },
+      {
+        "event_id": 5,
+        "duration": 394,
+        "category": "Lincoln"
+      },
+      {
+        "event_id": 6,
+        "duration": 97,
+        "category": "River"
+      }
+    ],
+    "Client": [
+      {
+        "client_code": "C-01",
+        "event_id": 2,
+        "price": 286.2,
+        "start_date": "2017-03-10",
+        "rating": 471
+      },
+      {
+        "client_code": "C-02",
+        "event_id": 4,
+        "price": 619.34,
+        "start_date": "2018-11-06",
+        "rating": 226
+      },
+      {
+        "client_code": "C-03",
+        "event_id": 2,
+        "price": 650.37,
+        "start_date": "2015-09-15",
+        "rating": 16
+      },
+      {
+        "client_code": "C-04",
+        "event_id": 5,
+        "price": 659.71,
+        "start_date": "2025-06-23",
+        "rating": 149
+      },
+      {
+        "client_code": "C-05",
+        "event_id": 4,
+        "price": 133.97,
+        "start_date": "2024-05-13",
+        "rating": 291
+      }
+    ],
+    "Clerk": [
+      {
+        "clerk_id": 1,
+        "client_code": "C-04",
+        "due_date": "2018-01-24",
+        "cost": 614.77
+      },
+      {
+        "clerk_id": 2,
+        "client_code": "C-04",
+        "due_date": "2020-02-08",
+        "cost": 165.04
+      },
+      {
+        "clerk_id": 3,
+        "client_code": "C-01",
+        "due_date": "2025-05-17",
+        "cost": 731.3
+      },
+      {
+        "clerk_id": 4,
+        "client_code": "C-05",
+        "due_date": "2022-12-25",
+        "cost": 936.71
+      }
+    ],
+    "Album": [
+      {
+        "album_id": 1,
+        "event_id": 2,
+        "name": "Noah Olsen-1",
+        "start_date": "2017-11-22"
+      },
+      {
+        "album_id": 2,
+        "event_id": null,
+        "name": "Elena Kim-2",
+        "start_date": "2017-05-08"
+      },
+      {
+        "album_id": 3,
+        "event_id": null,
+        "name": "Omar Garcia-3",
+        "start_date": "2021-07-09"
+      },
+      {
+        "album_id": 4,
+        "event_id": 6,
+        "name": "Wen Garcia-4",
+        "start_date": "2019-05-04"
+      },
+      {
+        "album_id": 5,
+        "event_id": null,
+        "name": "Jamal Kim-5",
+        "start_date": "2026-09-06"
+      },
+      {
+        "album_id": 6,
+        "event_id": 2,
+        "name": "Farid Chen-6",
+        "start_date": "2018-12-27"
+      },
+      {
+        "album_id": 7,
+        "event_id": 6,
+        "name": "Kira Chen-7",
+        "start_date": "2021-02-02"
+      },
+      {
+        "album_id": 8,
+        "event_id": 2,
+        "name": "Hiro Garcia-8",
+        "start_date": "2019-05-20"
+      }
+    ],
+    "Policy": [
+      {
+        "policy_id": 1,
+        "clerk_id": 1,
+        "duration": 153,
+        "start_date": "2022-01-03"
+      },
+      {
+        "policy_id": 2,
+        "clerk_id": null,
+        "duration": 185,
+        "start_date": "2016-03-28"
+      },
+      {
+        "policy_id": 3,
+        "clerk_id": 3,
+        "duration": 273,
+        "start_date": "2026-08-05"
+      },
+      {
+        "policy_id": 4,
+        "clerk_id": null,
+        "duration": 128,
+        "start_date": "2017-10-21"
+      },
+      {
+        "policy_id": 5,
+        "clerk_id": 1,
+        "duration": 108,
+        "start_date": "2024-09-15"
+      }
+    ],
+    "Sensor": [
+      {
+        "sensor_code": "S-01",
+        "album_id": 3,
+        "price": 44.81,
+        "city": "Aurora"
+      },
+      {
+        "sensor_code": "S-02",
+        "album_id": 7,
+        "price": 552.07,
+        "city": "Delta"
+      },
+      {
+        "sensor_code": "S-03",
+        "album_id": 2,
+        "price": 614.27,
+        "city": "Harbor"
+      },
+      {
+        "sensor_code": "S-04",
+        "album_id": 6,
+        "price": 382.07,
+        "city": "Lincoln"
+      },
+      {
+        "sensor_code": "S-05",
+        "album_id": 1,
+        "price": 542.22,
+        "city": "Oak"
+      },
+      {
+        "sensor_code": "S-06",
+        "album_id": 5,
+        "price": 133.72,
+        "city": "Harbor"
+      },
+      {
+        "sensor_code": "S-07",
+        "album_id": 4,
+        "price": 880.63,
+        "city": "Aurora"
+      },
+      {
+        "sensor_code": "S-08",
+        "album_id": 8,
+        "price": 42.89,
+        "city": "River"
+      }
+    ],
+    "Store": [
+      {
+        "store_id": 1,
+        "clerk_id": 4,
+        "capacity": 91,
+        "price": 540.58
+      },
+      {
+        "store_id": 2,
+        "clerk_id": 1,
+        "capacity": 30,
+        "price": 942.66
+      },
+      {
+        "store_id": 3,
+        "clerk_id": 2,
+        "capacity": 225,
+        "price": 272.77
+      },
+      {
+        "store_id": 4,
+        "clerk_id": 2,
+        "capacity": 412,
+        "price": 505.26
+      }
+    ],
+    "AlbumItem": [
+      {
+        "album_id": 1,
+        "item_no": "A",
+        "note": "Harbor",
+        "amount": 830.7
+      },
+      {
+        "album_id": 1,
+        "item_no": "B",
+        "note": "Central",
+        "amount": 686.44
+      },
+      {
+        "album_id": 1,
+        "item_no": "C",
+        "note": "Valley",
+        "amount": 464.6
+      },
+      {
+        "album_id": 2,
+        "item_no": "A",
+        "note": "River",
+        "amount": 296.67
+      },
+      {
+        "album_id": 2,
+        "item_no": "B",
+        "note": "Aurora",
+        "amount": 411.31
+      },
+      {
+        "album_id": 2,
+        "item_no": "C",
+        "note": "Willow",
+        "amount": 633.25
+      },
+      {
+        "album_id": 3,
+        "item_no": "A",
+        "note": "Oak",
+        "amount": 484.46
+      },
+      {
+        "album_id": 3,
+        "item_no": "B",
+        "note": "Delta",
+        "amount": 767.91
+      },
+      {
+        "album_id": 4,
+        "item_no": "A",
+        "note": "Lincoln",
+        "amount": 626.75
+      },
+      {
+        "album_id": 4,
+        "item_no": "B",
+        "note": "Union",
+        "amount": 889.17
+      },
+      {
+        "album_id": 4,
+        "item_no": "C",
+        "note": "Lincoln",
+        "amount": 836.77
+      },
+      {
+        "album_id": 5,
+        "item_no": "A",
+        "note": "Granite",
+        "amount": 361.84
+      },
+      {
+        "album_id": 6,
+        "item_no": "A",
+        "note": "River",
+        "amount": 831.59
+      },
+      {
+        "album_id": 6,
+        "item_no": "B",
+        "note": "Prairie",
+        "amount": 531.03
+      },
+      {
+        "album_id": 6,
+        "item_no": "C",
+        "note": "Oak",
+        "amount": 163.54
+      },
+      {
+        "album_id": 7,
+        "item_no": "A",
+        "note": "Cedar",
+        "amount": 212.82
+      },
+      {
+        "album_id": 7,
+        "item_no": "B",
+        "note": "Harbor",
+        "amount": 208.24
+      },
+      {
+        "album_id": 8,
+        "item_no": "A",
+        "note": "Aurora",
+        "amount": 170.15
+      },
+      {
+        "album_id": 8,
+        "item_no": "B",
+        "note": "Maple",
+        "amount": 930.95
+      },
+      {
+        "album_id": 8,
+        "item_no": "C",
+        "note": "Prairie",
+        "amount": 241.97
+      }
+    ],
+    "PolicyStoreLink": [
+      {
+        "policy_id": 1,
+        "store_id": 2,
+        "since": "2021-03-04"
+      },
+      {
+        "policy_id": 2,
+        "store_id": 3,
+        "since": "2019-11-13"
+      },
+      {
+        "policy_id": 3,
+        "store_id": 2,
+        "since": "2023-04-05"
+      },
+      {
+        "policy_id": 3,
+        "store_id": 3,
+        "since": "2025-06-05"
+      },
+      {
+        "policy_id": 3,
+        "store_id": 4,
+        "since": "2024-07-27"
+      },
+      {
+        "policy_id": 4,
+        "store_id": 1,
+        "since": "2017-07-03"
+      },
+      {
+        "policy_id": 4,
+        "store_id": 3,
+        "since": "2016-11-26"
+      },
+      {
+        "policy_id": 5,
+        "store_id": 2,
+        "since": "2020-01-13"
+      }
+    ]
+  }
+}

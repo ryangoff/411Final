@@ -1,0 +1,522 @@
+{
+  "name": "airline",
+  "entities": {
+    "Airport": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "iata": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        },
+        "city": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "airport_name": {
+          "type": "str",
+          "nullable": true,
+          "unique": true
+        }
+      },
+      "primary_key": [
+        "iata"
+      ]
+    },
+    "Aircraft": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "tail_no": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        },
+        "model": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "seats": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "iata": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "tail_no"
+      ]
+    },
+    "Flight": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "flight_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "flight_no": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "dep_date": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "iata": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        },
+        "tail_no": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "flight_id"
+      ]
+    },
+    "Passenger": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "passenger_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "name": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "passport_no": {
+          "type": "str",
+          "nullable": true,
+          "unique": true
+        }
+      },
+      "primary_key": [
+        "passenger_id"
+      ]
+    },
+    "Booking": {
+      "weak": false,
+      "associative": true,
+      "attributes": {
+        "seat": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "fare": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "passenger_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "flight_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "passenger_id",
+        "flight_id"
+      ]
+    },
+    "Crew": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "crew_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "name": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "rank": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "iata": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "crew_id"
+      ]
+    }
+  },
+  "relationships": [
+    {
+      "name": "booking_passenger",
+      "parent": "Passenger",
+      "child": "Booking",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Booking",
+        "columns": [
+          "passenger_id"
+        ],
+        "ref_table": "Passenger",
+        "ref_columns": [
+          "passenger_id"
+        ]
+      }
+    },
+    {
+      "name": "booking_flight",
+      "parent": "Flight",
+      "child": "Booking",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Booking",
+        "columns": [
+          "flight_id"
+        ],
+        "ref_table": "Flight",
+        "ref_columns": [
+          "flight_id"
+        ]
+      }
+    },
+    {
+      "name": "departs_from",
+      "parent": "Airport",
+      "child": "Flight",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Flight",
+        "columns": [
+          "iata"
+        ],
+        "ref_table": "Airport",
+        "ref_columns": [
+          "iata"
+        ]
+      }
+    },
+    {
+      "name": "operated_by",
+      "parent": "Aircraft",
+      "child": "Flight",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Flight",
+        "columns": [
+          "tail_no"
+        ],
+        "ref_table": "Aircraft",
+        "ref_columns": [
+          "tail_no"
+        ]
+      }
+    },
+    {
+      "name": "based_at",
+      "parent": "Airport",
+      "child": "Crew",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Crew",
+        "columns": [
+          "iata"
+        ],
+        "ref_table": "Airport",
+        "ref_columns": [
+          "iata"
+        ]
+      }
+    },
+    {
+      "name": "home_hub",
+      "parent": "Airport",
+      "child": "Aircraft",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "partial",
+      "identifying": false,
+      "fk": {
+        "table": "Aircraft",
+        "columns": [
+          "iata"
+        ],
+        "ref_table": "Airport",
+        "ref_columns": [
+          "iata"
+        ]
+      }
+    }
+  ],
+  "data": {
+    "Airport": [
+      {
+        "iata": "A-01",
+        "city": "Pioneer",
+        "airport_name": "Prairie Annex-1"
+      },
+      {
+        "iata": "A-02",
+        "city": "Harbor",
+        "airport_name": "Delta Plaza-2"
+      },
+      {
+        "iata": "A-03",
+        "city": "River",
+        "airport_name": "Delta Hall-3"
+      },
+      {
+        "iata": "A-04",
+        "city": "Granite",
+        "airport_name": "Maple Annex-4"
+      },
+      {
+        "iata": "A-05",
+        "city": "River",
+        "airport_name": "North Tower-5"
+      },
+      {
+        "iata": "A-06",
+        "city": "Maple",
+        "airport_name": "River Plaza-6"
+      }
+    ],
+    "Aircraft": [
+      {
+        "tail_no": "A-01",
+        "iata": "A-04",
+        "model": "Lincoln",
+        "seats": 284
+      },
+      {
+        "tail_no": "A-02",
+        "iata": null,
+        "model": "Central",
+        "seats": 341
+      },
+      {
+        "tail_no": "A-03",
+        "iata": "A-04",
+        "model": "Granite",
+        "seats": 115
+      },
+      {
+        "tail_no": "A-04",
+        "iata": "A-03",
+        "model": "Union",
+        "seats": 141
+      },
+      {
+        "tail_no": "A-05",
+        "iata": "A-06",
+        "model": "Delta",
+        "seats": 286
+      },
+      {
+        "tail_no": "A-06",
+        "iata": "A-02",
+        "model": "Willow",
+        "seats": 255
+      }
+    ],
+    "Flight": [
+      {
+        "flight_id": 1,
+        "iata": "A-02",
+        "tail_no": "A-01",
+        "flight_no": "Delta",
+        "dep_date": "2021-02-13"
+      },
+      {
+        "flight_id": 2,
+        "iata": "A-02",
+        "tail_no": "A-05",
+        "flight_no": "Granite",
+        "dep_date": "2023-11-05"
+      },
+      {
+        "flight_id": 3,
+        "iata": "A-03",
+        "tail_no": "A-03",
+        "flight_no": "River",
+        "dep_date": "2018-01-15"
+      },
+      {
+        "flight_id": 4,
+        "iata": "A-06",
+        "tail_no": "A-05",
+        "flight_no": "Central",
+        "dep_date": "2018-03-04"
+      },
+      {
+        "flight_id": 5,
+        "iata": "A-03",
+        "tail_no": "A-04",
+        "flight_no": "Pioneer",
+        "dep_date": "2023-11-04"
+      }
+    ],
+    "Passenger": [
+      {
+        "passenger_id": 1,
+        "name": "Sam Olsen",
+        "passport_no": "North-1"
+      },
+      {
+        "passenger_id": 2,
+        "name": "Tara Chen",
+        "passport_no": "Oak-2"
+      },
+      {
+        "passenger_id": 3,
+        "name": "Jamal Patel",
+        "passport_no": "River-3"
+      },
+      {
+        "passenger_id": 4,
+        "name": "Farid Brown",
+        "passport_no": "Central-4"
+      }
+    ],
+    "Booking": [
+      {
+        "passenger_id": 1,
+        "flight_id": 1,
+        "seat": "Cedar",
+        "fare": 127.84
+      },
+      {
+        "passenger_id": 1,
+        "flight_id": 2,
+        "seat": "Granite",
+        "fare": 784.29
+      },
+      {
+        "passenger_id": 1,
+        "flight_id": 3,
+        "seat": "Central",
+        "fare": 583.86
+      },
+      {
+        "passenger_id": 1,
+        "flight_id": 4,
+        "seat": "Pioneer",
+        "fare": 59.43
+      },
+      {
+        "passenger_id": 1,
+        "flight_id": 5,
+        "seat": "Cedar",
+        "fare": 112.71
+      },
+      {
+        "passenger_id": 2,
+        "flight_id": 3,
+        "seat": "Union",
+        "fare": 861.21
+      },
+      {
+        "passenger_id": 2,
+        "flight_id": 4,
+        "seat": "Willow",
+        "fare": 328.28
+      },
+      {
+        "passenger_id": 3,
+        "flight_id": 3,
+        "seat": "Oak",
+        "fare": 496.4
+      },
+      {
+        "passenger_id": 3,
+        "flight_id": 4,
+        "seat": "Lincoln",
+        "fare": 563.06
+      },
+      {
+        "passenger_id": 3,
+        "flight_id": 5,
+        "seat": "Delta",
+        "fare": 780.41
+      },
+      {
+        "passenger_id": 4,
+        "flight_id": 4,
+        "seat": "River",
+        "fare": 872.09
+      }
+    ],
+    "Crew": [
+      {
+        "crew_id": 1,
+        "iata": "A-04",
+        "name": "Quinn Chen",
+        "rank": "Oak"
+      },
+      {
+        "crew_id": 2,
+        "iata": "A-06",
+        "name": "Jamal Nguyen",
+        "rank": "Granite"
+      },
+      {
+        "crew_id": 3,
+        "iata": "A-02",
+        "name": "Grace Nguyen",
+        "rank": "Union"
+      },
+      {
+        "crew_id": 4,
+        "iata": "A-02",
+        "name": "Rosa Kim",
+        "rank": "River"
+      },
+      {
+        "crew_id": 5,
+        "iata": "A-02",
+        "name": "Grace Nguyen",
+        "rank": "Union"
+      }
+    ]
+  }
+}

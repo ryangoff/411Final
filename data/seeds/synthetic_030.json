@@ -1,0 +1,693 @@
+{
+  "name": "synthetic_030",
+  "entities": {
+    "Warehouse": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "warehouse_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        },
+        "name": {
+          "type": "str",
+          "nullable": true,
+          "unique": true
+        },
+        "score": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "duration": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "warehouse_code"
+      ]
+    },
+    "Member": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "member_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        },
+        "status": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "duration": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "score": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "warehouse_code": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "member_code"
+      ]
+    },
+    "Sensor": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "sensor_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "name": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "weight": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "duration": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "member_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "sensor_id"
+      ]
+    },
+    "Garden": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "garden_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        },
+        "weight": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "quantity": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "due_date": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "warehouse_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "garden_code"
+      ]
+    },
+    "Site": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "site_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "rating": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "category": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "warehouse_code": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "site_id"
+      ]
+    },
+    "Agent": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "agent_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "created_on": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "level": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "phone": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "site_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "agent_id"
+      ]
+    },
+    "GardenSensorLink": {
+      "weak": false,
+      "associative": true,
+      "attributes": {
+        "since": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "garden_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        },
+        "sensor_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "garden_code",
+        "sensor_id"
+      ]
+    }
+  },
+  "relationships": [
+    {
+      "name": "garden_sensor_link_garden",
+      "parent": "Garden",
+      "child": "GardenSensorLink",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "GardenSensorLink",
+        "columns": [
+          "garden_code"
+        ],
+        "ref_table": "Garden",
+        "ref_columns": [
+          "garden_code"
+        ]
+      }
+    },
+    {
+      "name": "garden_sensor_link_sensor",
+      "parent": "Sensor",
+      "child": "GardenSensorLink",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "GardenSensorLink",
+        "columns": [
+          "sensor_id"
+        ],
+        "ref_table": "Sensor",
+        "ref_columns": [
+          "sensor_id"
+        ]
+      }
+    },
+    {
+      "name": "warehouse_member",
+      "parent": "Warehouse",
+      "child": "Member",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "partial",
+      "identifying": false,
+      "fk": {
+        "table": "Member",
+        "columns": [
+          "warehouse_code"
+        ],
+        "ref_table": "Warehouse",
+        "ref_columns": [
+          "warehouse_code"
+        ]
+      }
+    },
+    {
+      "name": "member_sensor",
+      "parent": "Member",
+      "child": "Sensor",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Sensor",
+        "columns": [
+          "member_code"
+        ],
+        "ref_table": "Member",
+        "ref_columns": [
+          "member_code"
+        ]
+      }
+    },
+    {
+      "name": "warehouse_garden",
+      "parent": "Warehouse",
+      "child": "Garden",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Garden",
+        "columns": [
+          "warehouse_code"
+        ],
+        "ref_table": "Warehouse",
+        "ref_columns": [
+          "warehouse_code"
+        ]
+      }
+    },
+    {
+      "name": "warehouse_site",
+      "parent": "Warehouse",
+      "child": "Site",
+      "cardinality": "1:N",
+      "parent_participation": "total",
+      "child_participation": "partial",
+      "identifying": false,
+      "fk": {
+        "table": "Site",
+        "columns": [
+          "warehouse_code"
+        ],
+        "ref_table": "Warehouse",
+        "ref_columns": [
+          "warehouse_code"
+        ]
+      }
+    },
+    {
+      "name": "site_agent",
+      "parent": "Site",
+      "child": "Agent",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Agent",
+        "columns": [
+          "site_id"
+        ],
+        "ref_table": "Site",
+        "ref_columns": [
+          "site_id"
+        ]
+      }
+    }
+  ],
+  "data": {
+    "Warehouse": [
+      {
+        "warehouse_code": "W-01",
+        "name": "Omar Olsen-1",
+        "score": 391.22,
+        "duration": 456
+      },
+      {
+        "warehouse_code": "W-02",
+        "name": "Uma Smith-2",
+        "score": 617.79,
+        "duration": 422
+      },
+      {
+        "warehouse_code": "W-03",
+        "name": "Quinn Garcia-3",
+        "score": 327.12,
+        "duration": 385
+      },
+      {
+        "warehouse_code": "W-04",
+        "name": "Dev Garcia-4",
+        "score": 479.13,
+        "duration": 240
+      },
+      {
+        "warehouse_code": "W-05",
+        "name": "Ben Kim-5",
+        "score": 152.43,
+        "duration": 98
+      },
+      {
+        "warehouse_code": "W-06",
+        "name": "Farid Olsen-6",
+        "score": 995.59,
+        "duration": 316
+      },
+      {
+        "warehouse_code": "W-07",
+        "name": "Rosa Ali-7",
+        "score": 551.47,
+        "duration": 346
+      }
+    ],
+    "Member": [
+      {
+        "member_code": "M-01",
+        "warehouse_code": "W-06",
+        "status": "Lincoln",
+        "duration": 420,
+        "score": 168.21
+      },
+      {
+        "member_code": "M-02",
+        "warehouse_code": "W-07",
+        "status": "Valley",
+        "duration": 402,
+        "score": 90.13
+      },
+      {
+        "member_code": "M-03",
+        "warehouse_code": "W-04",
+        "status": "Willow",
+        "duration": 370,
+        "score": 559.9
+      },
+      {
+        "member_code": "M-04",
+        "warehouse_code": "W-02",
+        "status": "Granite",
+        "duration": 322,
+        "score": 36.88
+      },
+      {
+        "member_code": "M-05",
+        "warehouse_code": "W-06",
+        "status": "Pioneer",
+        "duration": 232,
+        "score": 546.15
+      },
+      {
+        "member_code": "M-06",
+        "warehouse_code": "W-01",
+        "status": "Oak",
+        "duration": 128,
+        "score": 785.8
+      },
+      {
+        "member_code": "M-07",
+        "warehouse_code": "W-01",
+        "status": "Harbor",
+        "duration": 140,
+        "score": 620.05
+      }
+    ],
+    "Sensor": [
+      {
+        "sensor_id": 1,
+        "member_code": "M-07",
+        "name": "Omar Lopez",
+        "weight": 652.79,
+        "duration": 89
+      },
+      {
+        "sensor_id": 2,
+        "member_code": "M-06",
+        "name": "Ava Smith",
+        "weight": 720.1,
+        "duration": 1
+      },
+      {
+        "sensor_id": 3,
+        "member_code": "M-07",
+        "name": "Ines Kim",
+        "weight": 974.62,
+        "duration": 343
+      },
+      {
+        "sensor_id": 4,
+        "member_code": "M-05",
+        "name": "Hiro Nguyen",
+        "weight": 347.68,
+        "duration": 330
+      },
+      {
+        "sensor_id": 5,
+        "member_code": "M-07",
+        "name": "Chloe Brown",
+        "weight": 386.55,
+        "duration": 140
+      },
+      {
+        "sensor_id": 6,
+        "member_code": "M-03",
+        "name": "Hiro Kim",
+        "weight": 77.56,
+        "duration": 376
+      },
+      {
+        "sensor_id": 7,
+        "member_code": "M-02",
+        "name": "Chloe Olsen",
+        "weight": 435.8,
+        "duration": 207
+      },
+      {
+        "sensor_id": 8,
+        "member_code": "M-07",
+        "name": "Chloe Smith",
+        "weight": 50.82,
+        "duration": 388
+      }
+    ],
+    "Garden": [
+      {
+        "garden_code": "G-01",
+        "warehouse_code": "W-05",
+        "weight": 448.13,
+        "quantity": 412,
+        "due_date": "2016-12-08"
+      },
+      {
+        "garden_code": "G-02",
+        "warehouse_code": "W-03",
+        "weight": 878.61,
+        "quantity": 437,
+        "due_date": "2023-10-18"
+      },
+      {
+        "garden_code": "G-03",
+        "warehouse_code": "W-02",
+        "weight": 284.18,
+        "quantity": 458,
+        "due_date": "2015-09-26"
+      },
+      {
+        "garden_code": "G-04",
+        "warehouse_code": "W-02",
+        "weight": 861.88,
+        "quantity": 298,
+        "due_date": "2022-02-19"
+      }
+    ],
+    "Site": [
+      {
+        "site_id": 1,
+        "warehouse_code": "W-02",
+        "rating": 192,
+        "category": "Aurora"
+      },
+      {
+        "site_id": 2,
+        "warehouse_code": "W-07",
+        "rating": 42,
+        "category": "Willow"
+      },
+      {
+        "site_id": 3,
+        "warehouse_code": "W-01",
+        "rating": 332,
+        "category": "Prairie"
+      },
+      {
+        "site_id": 4,
+        "warehouse_code": "W-03",
+        "rating": 60,
+        "category": "River"
+      },
+      {
+        "site_id": 5,
+        "warehouse_code": "W-06",
+        "rating": 289,
+        "category": "Summit"
+      },
+      {
+        "site_id": 6,
+        "warehouse_code": "W-05",
+        "rating": 78,
+        "category": "Lincoln"
+      },
+      {
+        "site_id": 7,
+        "warehouse_code": "W-04",
+        "rating": 399,
+        "category": "Liberty"
+      },
+      {
+        "site_id": 8,
+        "warehouse_code": "W-01",
+        "rating": 168,
+        "category": "Willow"
+      }
+    ],
+    "Agent": [
+      {
+        "agent_id": 1,
+        "site_id": 4,
+        "created_on": "2018-10-04",
+        "level": 45,
+        "phone": "402-555-1926"
+      },
+      {
+        "agent_id": 2,
+        "site_id": 1,
+        "created_on": "2022-01-26",
+        "level": 496,
+        "phone": "402-555-3753"
+      },
+      {
+        "agent_id": 3,
+        "site_id": 3,
+        "created_on": "2022-09-02",
+        "level": 91,
+        "phone": "402-555-4319"
+      },
+      {
+        "agent_id": 4,
+        "site_id": 1,
+        "created_on": "2017-11-19",
+        "level": 195,
+        "phone": "402-555-2840"
+      },
+      {
+        "agent_id": 5,
+        "site_id": 5,
+        "created_on": "2018-11-19",
+        "level": 251,
+        "phone": "402-555-3786"
+      }
+    ],
+    "GardenSensorLink": [
+      {
+        "garden_code": "G-01",
+        "sensor_id": 1,
+        "since": "2023-01-05"
+      },
+      {
+        "garden_code": "G-01",
+        "sensor_id": 6,
+        "since": "2024-02-04"
+      },
+      {
+        "garden_code": "G-01",
+        "sensor_id": 7,
+        "since": "2021-08-28"
+      },
+      {
+        "garden_code": "G-01",
+        "sensor_id": 8,
+        "since": "2019-11-19"
+      },
+      {
+        "garden_code": "G-02",
+        "sensor_id": 1,
+        "since": "2016-12-12"
+      },
+      {
+        "garden_code": "G-02",
+        "sensor_id": 4,
+        "since": "2020-05-26"
+      },
+      {
+        "garden_code": "G-02",
+        "sensor_id": 8,
+        "since": "2023-10-05"
+      },
+      {
+        "garden_code": "G-03",
+        "sensor_id": 3,
+        "since": "2016-03-16"
+      },
+      {
+        "garden_code": "G-03",
+        "sensor_id": 6,
+        "since": "2018-09-16"
+      },
+      {
+        "garden_code": "G-03",
+        "sensor_id": 7,
+        "since": "2025-03-21"
+      },
+      {
+        "garden_code": "G-04",
+        "sensor_id": 4,
+        "since": "2022-08-26"
+      },
+      {
+        "garden_code": "G-04",
+        "sensor_id": 7,
+        "since": "2019-06-27"
+      }
+    ]
+  }
+}

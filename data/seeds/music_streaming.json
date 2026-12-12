@@ -1,0 +1,597 @@
+{
+  "name": "music_streaming",
+  "entities": {
+    "Artist": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "artist_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "stage_name": {
+          "type": "str",
+          "nullable": true,
+          "unique": true
+        },
+        "country": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "label_id": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "artist_id"
+      ]
+    },
+    "Album": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "album_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "title": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "released": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "artist_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "album_id"
+      ]
+    },
+    "Track": {
+      "weak": true,
+      "associative": false,
+      "attributes": {
+        "track_no": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "title": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "seconds": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "album_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "album_id",
+        "track_no"
+      ]
+    },
+    "Listener": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "username": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        },
+        "email": {
+          "type": "str",
+          "nullable": true,
+          "unique": true
+        },
+        "joined": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "username"
+      ]
+    },
+    "Playlist": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "playlist_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "title": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "username": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "playlist_id"
+      ]
+    },
+    "Label": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "label_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "label_name": {
+          "type": "str",
+          "nullable": true,
+          "unique": true
+        }
+      },
+      "primary_key": [
+        "label_id"
+      ]
+    },
+    "Follows": {
+      "weak": false,
+      "associative": true,
+      "attributes": {
+        "since": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "username": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        },
+        "artist_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "username",
+        "artist_id"
+      ]
+    }
+  },
+  "relationships": [
+    {
+      "name": "contains_track",
+      "parent": "Album",
+      "child": "Track",
+      "cardinality": "1:N",
+      "parent_participation": "total",
+      "child_participation": "total",
+      "identifying": true,
+      "fk": {
+        "table": "Track",
+        "columns": [
+          "album_id"
+        ],
+        "ref_table": "Album",
+        "ref_columns": [
+          "album_id"
+        ]
+      }
+    },
+    {
+      "name": "follows_listener",
+      "parent": "Listener",
+      "child": "Follows",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Follows",
+        "columns": [
+          "username"
+        ],
+        "ref_table": "Listener",
+        "ref_columns": [
+          "username"
+        ]
+      }
+    },
+    {
+      "name": "follows_artist",
+      "parent": "Artist",
+      "child": "Follows",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Follows",
+        "columns": [
+          "artist_id"
+        ],
+        "ref_table": "Artist",
+        "ref_columns": [
+          "artist_id"
+        ]
+      }
+    },
+    {
+      "name": "records",
+      "parent": "Artist",
+      "child": "Album",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Album",
+        "columns": [
+          "artist_id"
+        ],
+        "ref_table": "Artist",
+        "ref_columns": [
+          "artist_id"
+        ]
+      }
+    },
+    {
+      "name": "creates",
+      "parent": "Listener",
+      "child": "Playlist",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Playlist",
+        "columns": [
+          "username"
+        ],
+        "ref_table": "Listener",
+        "ref_columns": [
+          "username"
+        ]
+      }
+    },
+    {
+      "name": "signed_to",
+      "parent": "Label",
+      "child": "Artist",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "partial",
+      "identifying": false,
+      "fk": {
+        "table": "Artist",
+        "columns": [
+          "label_id"
+        ],
+        "ref_table": "Label",
+        "ref_columns": [
+          "label_id"
+        ]
+      }
+    }
+  ],
+  "data": {
+    "Label": [
+      {
+        "label_id": 1,
+        "label_name": "River Hall-1"
+      },
+      {
+        "label_id": 2,
+        "label_name": "Valley Tower-2"
+      },
+      {
+        "label_id": 3,
+        "label_name": "Central House-3"
+      },
+      {
+        "label_id": 4,
+        "label_name": "North Studio-4"
+      },
+      {
+        "label_id": 5,
+        "label_name": "North Lab-5"
+      },
+      {
+        "label_id": 6,
+        "label_name": "River Hall-6"
+      },
+      {
+        "label_id": 7,
+        "label_name": "Union Lab-7"
+      },
+      {
+        "label_id": 8,
+        "label_name": "North Tower-8"
+      }
+    ],
+    "Artist": [
+      {
+        "artist_id": 1,
+        "label_id": 7,
+        "stage_name": "Prairie House-1",
+        "country": "Oak"
+      },
+      {
+        "artist_id": 2,
+        "label_id": 2,
+        "stage_name": "Oak Lab-2",
+        "country": "Aurora"
+      },
+      {
+        "artist_id": 3,
+        "label_id": 1,
+        "stage_name": "Liberty Point-3",
+        "country": "Prairie"
+      },
+      {
+        "artist_id": 4,
+        "label_id": 1,
+        "stage_name": "Cedar Plaza-4",
+        "country": "Union"
+      }
+    ],
+    "Album": [
+      {
+        "album_id": 1,
+        "artist_id": 3,
+        "title": "Willow House",
+        "released": "2026-11-22"
+      },
+      {
+        "album_id": 2,
+        "artist_id": 2,
+        "title": "Harbor Point",
+        "released": "2020-05-22"
+      },
+      {
+        "album_id": 3,
+        "artist_id": 1,
+        "title": "Pioneer House",
+        "released": "2015-02-01"
+      },
+      {
+        "album_id": 4,
+        "artist_id": 1,
+        "title": "Lincoln Annex",
+        "released": "2021-07-04"
+      },
+      {
+        "album_id": 5,
+        "artist_id": 1,
+        "title": "Central Annex",
+        "released": "2025-02-15"
+      },
+      {
+        "album_id": 6,
+        "artist_id": 2,
+        "title": "Maple Center",
+        "released": "2025-05-03"
+      }
+    ],
+    "Track": [
+      {
+        "album_id": 1,
+        "track_no": 1,
+        "title": "Maple Plaza",
+        "seconds": 470
+      },
+      {
+        "album_id": 1,
+        "track_no": 2,
+        "title": "Central Center",
+        "seconds": 413
+      },
+      {
+        "album_id": 2,
+        "track_no": 1,
+        "title": "Liberty Plaza",
+        "seconds": 37
+      },
+      {
+        "album_id": 2,
+        "track_no": 2,
+        "title": "Harbor Tower",
+        "seconds": 366
+      },
+      {
+        "album_id": 3,
+        "track_no": 1,
+        "title": "Granite Lab",
+        "seconds": 256
+      },
+      {
+        "album_id": 3,
+        "track_no": 2,
+        "title": "Lincoln House",
+        "seconds": 237
+      },
+      {
+        "album_id": 4,
+        "track_no": 1,
+        "title": "Aurora Tower",
+        "seconds": 394
+      },
+      {
+        "album_id": 4,
+        "track_no": 2,
+        "title": "Aurora Center",
+        "seconds": 255
+      },
+      {
+        "album_id": 4,
+        "track_no": 3,
+        "title": "Oak Center",
+        "seconds": 288
+      },
+      {
+        "album_id": 5,
+        "track_no": 1,
+        "title": "Central Lab",
+        "seconds": 303
+      },
+      {
+        "album_id": 6,
+        "track_no": 1,
+        "title": "Union Hall",
+        "seconds": 24
+      },
+      {
+        "album_id": 6,
+        "track_no": 2,
+        "title": "Cedar Point",
+        "seconds": 157
+      },
+      {
+        "album_id": 6,
+        "track_no": 3,
+        "title": "Prairie Annex",
+        "seconds": 98
+      }
+    ],
+    "Listener": [
+      {
+        "username": "L-01",
+        "email": "chloe.smith0@example.edu-1",
+        "joined": "2020-04-18"
+      },
+      {
+        "username": "L-02",
+        "email": "wen.kim1@example.edu-2",
+        "joined": "2017-02-04"
+      },
+      {
+        "username": "L-03",
+        "email": "grace.olsen2@example.edu-3",
+        "joined": "2021-02-03"
+      },
+      {
+        "username": "L-04",
+        "email": "jamal.chen3@example.edu-4",
+        "joined": "2016-02-24"
+      },
+      {
+        "username": "L-05",
+        "email": "ava.nguyen4@example.edu-5",
+        "joined": "2021-06-08"
+      },
+      {
+        "username": "L-06",
+        "email": "sam.patel5@example.edu-6",
+        "joined": "2021-03-09"
+      },
+      {
+        "username": "L-07",
+        "email": "wen.ali6@example.edu-7",
+        "joined": "2015-01-06"
+      }
+    ],
+    "Playlist": [
+      {
+        "playlist_id": 1,
+        "username": "L-01",
+        "title": "Granite Point"
+      },
+      {
+        "playlist_id": 2,
+        "username": "L-06",
+        "title": "Granite Plaza"
+      },
+      {
+        "playlist_id": 3,
+        "username": "L-06",
+        "title": "Maple House"
+      },
+      {
+        "playlist_id": 4,
+        "username": "L-01",
+        "title": "Central Hall"
+      },
+      {
+        "playlist_id": 5,
+        "username": "L-04",
+        "title": "Union Plaza"
+      },
+      {
+        "playlist_id": 6,
+        "username": "L-05",
+        "title": "Union Center"
+      }
+    ],
+    "Follows": [
+      {
+        "username": "L-01",
+        "artist_id": 3,
+        "since": "2020-11-06"
+      },
+      {
+        "username": "L-03",
+        "artist_id": 1,
+        "since": "2017-08-07"
+      },
+      {
+        "username": "L-03",
+        "artist_id": 2,
+        "since": "2021-01-17"
+      },
+      {
+        "username": "L-03",
+        "artist_id": 4,
+        "since": "2017-04-15"
+      },
+      {
+        "username": "L-04",
+        "artist_id": 1,
+        "since": "2022-12-25"
+      },
+      {
+        "username": "L-05",
+        "artist_id": 4,
+        "since": "2024-02-01"
+      },
+      {
+        "username": "L-07",
+        "artist_id": 1,
+        "since": "2026-04-18"
+      },
+      {
+        "username": "L-07",
+        "artist_id": 2,
+        "since": "2017-03-22"
+      },
+      {
+        "username": "L-07",
+        "artist_id": 4,
+        "since": "2024-12-07"
+      }
+    ]
+  }
+}

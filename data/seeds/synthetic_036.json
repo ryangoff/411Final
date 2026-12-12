@@ -1,0 +1,654 @@
+{
+  "name": "synthetic_036",
+  "entities": {
+    "Clinic": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "clinic_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        },
+        "created_on": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "priority": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "clinic_code"
+      ]
+    },
+    "Crop": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "crop_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "score": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "status": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "clinic_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "crop_id"
+      ]
+    },
+    "Reading": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "reading_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "phone": {
+          "type": "str",
+          "nullable": true,
+          "unique": true
+        },
+        "cost": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "clinic_code": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "reading_id"
+      ]
+    },
+    "Farm": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "farm_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "label": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "due_date": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "score": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "clinic_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        },
+        "reading_id": {
+          "type": "int",
+          "nullable": true,
+          "unique": true
+        }
+      },
+      "primary_key": [
+        "farm_id"
+      ]
+    },
+    "FarmItem": {
+      "weak": true,
+      "associative": false,
+      "attributes": {
+        "item_no": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "note": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "amount": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "farm_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "farm_id",
+        "item_no"
+      ]
+    },
+    "FarmCropLink": {
+      "weak": false,
+      "associative": true,
+      "attributes": {
+        "since": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "farm_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "crop_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "farm_id",
+        "crop_id"
+      ]
+    }
+  },
+  "relationships": [
+    {
+      "name": "has_farm_item",
+      "parent": "Farm",
+      "child": "FarmItem",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": true,
+      "fk": {
+        "table": "FarmItem",
+        "columns": [
+          "farm_id"
+        ],
+        "ref_table": "Farm",
+        "ref_columns": [
+          "farm_id"
+        ]
+      }
+    },
+    {
+      "name": "farm_crop_link_farm",
+      "parent": "Farm",
+      "child": "FarmCropLink",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "FarmCropLink",
+        "columns": [
+          "farm_id"
+        ],
+        "ref_table": "Farm",
+        "ref_columns": [
+          "farm_id"
+        ]
+      }
+    },
+    {
+      "name": "farm_crop_link_crop",
+      "parent": "Crop",
+      "child": "FarmCropLink",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "FarmCropLink",
+        "columns": [
+          "crop_id"
+        ],
+        "ref_table": "Crop",
+        "ref_columns": [
+          "crop_id"
+        ]
+      }
+    },
+    {
+      "name": "clinic_crop",
+      "parent": "Clinic",
+      "child": "Crop",
+      "cardinality": "1:N",
+      "parent_participation": "total",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Crop",
+        "columns": [
+          "clinic_code"
+        ],
+        "ref_table": "Clinic",
+        "ref_columns": [
+          "clinic_code"
+        ]
+      }
+    },
+    {
+      "name": "clinic_reading",
+      "parent": "Clinic",
+      "child": "Reading",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "partial",
+      "identifying": false,
+      "fk": {
+        "table": "Reading",
+        "columns": [
+          "clinic_code"
+        ],
+        "ref_table": "Clinic",
+        "ref_columns": [
+          "clinic_code"
+        ]
+      }
+    },
+    {
+      "name": "clinic_farm",
+      "parent": "Clinic",
+      "child": "Farm",
+      "cardinality": "1:N",
+      "parent_participation": "total",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Farm",
+        "columns": [
+          "clinic_code"
+        ],
+        "ref_table": "Clinic",
+        "ref_columns": [
+          "clinic_code"
+        ]
+      }
+    },
+    {
+      "name": "reading_one_farm",
+      "parent": "Reading",
+      "child": "Farm",
+      "cardinality": "1:1",
+      "parent_participation": "partial",
+      "child_participation": "partial",
+      "identifying": false,
+      "fk": {
+        "table": "Farm",
+        "columns": [
+          "reading_id"
+        ],
+        "ref_table": "Reading",
+        "ref_columns": [
+          "reading_id"
+        ]
+      }
+    }
+  ],
+  "data": {
+    "Clinic": [
+      {
+        "clinic_code": "C-01",
+        "created_on": "2025-02-27",
+        "priority": 496
+      },
+      {
+        "clinic_code": "C-02",
+        "created_on": "2021-12-06",
+        "priority": 14
+      },
+      {
+        "clinic_code": "C-03",
+        "created_on": "2016-01-22",
+        "priority": 304
+      },
+      {
+        "clinic_code": "C-04",
+        "created_on": "2019-12-25",
+        "priority": 432
+      },
+      {
+        "clinic_code": "C-05",
+        "created_on": "2026-05-06",
+        "priority": 187
+      },
+      {
+        "clinic_code": "C-06",
+        "created_on": "2026-01-07",
+        "priority": 96
+      },
+      {
+        "clinic_code": "C-07",
+        "created_on": "2021-06-27",
+        "priority": 108
+      },
+      {
+        "clinic_code": "C-08",
+        "created_on": "2021-01-17",
+        "priority": 44
+      }
+    ],
+    "Crop": [
+      {
+        "crop_id": 1,
+        "clinic_code": "C-01",
+        "score": 825.66,
+        "status": "Central"
+      },
+      {
+        "crop_id": 2,
+        "clinic_code": "C-04",
+        "score": 262.18,
+        "status": "Prairie"
+      },
+      {
+        "crop_id": 3,
+        "clinic_code": "C-06",
+        "score": 98.59,
+        "status": "Granite"
+      },
+      {
+        "crop_id": 4,
+        "clinic_code": "C-08",
+        "score": 244.43,
+        "status": "Prairie"
+      },
+      {
+        "crop_id": 5,
+        "clinic_code": "C-03",
+        "score": 234.79,
+        "status": "Lincoln"
+      },
+      {
+        "crop_id": 6,
+        "clinic_code": "C-07",
+        "score": 925.09,
+        "status": "Union"
+      },
+      {
+        "crop_id": 7,
+        "clinic_code": "C-02",
+        "score": 997.55,
+        "status": "Willow"
+      },
+      {
+        "crop_id": 8,
+        "clinic_code": "C-05",
+        "score": 163.01,
+        "status": "Central"
+      }
+    ],
+    "Reading": [
+      {
+        "reading_id": 1,
+        "clinic_code": "C-08",
+        "phone": "402-555-9535-1",
+        "cost": 591.81
+      },
+      {
+        "reading_id": 2,
+        "clinic_code": "C-02",
+        "phone": "402-555-7273-2",
+        "cost": 144.82
+      },
+      {
+        "reading_id": 3,
+        "clinic_code": "C-01",
+        "phone": "402-555-1296-3",
+        "cost": 915.74
+      },
+      {
+        "reading_id": 4,
+        "clinic_code": "C-06",
+        "phone": "402-555-6806-4",
+        "cost": 462.89
+      }
+    ],
+    "Farm": [
+      {
+        "farm_id": 1,
+        "clinic_code": "C-01",
+        "reading_id": null,
+        "label": "Aurora",
+        "due_date": "2022-12-27",
+        "score": 301.02
+      },
+      {
+        "farm_id": 2,
+        "clinic_code": "C-05",
+        "reading_id": null,
+        "label": "Union",
+        "due_date": "2026-06-19",
+        "score": 292.57
+      },
+      {
+        "farm_id": 3,
+        "clinic_code": "C-08",
+        "reading_id": null,
+        "label": "Liberty",
+        "due_date": "2022-11-04",
+        "score": 922.64
+      },
+      {
+        "farm_id": 4,
+        "clinic_code": "C-03",
+        "reading_id": 1,
+        "label": "Granite",
+        "due_date": "2024-11-27",
+        "score": 590.45
+      },
+      {
+        "farm_id": 5,
+        "clinic_code": "C-06",
+        "reading_id": null,
+        "label": "Pioneer",
+        "due_date": "2024-11-09",
+        "score": 81.02
+      },
+      {
+        "farm_id": 6,
+        "clinic_code": "C-02",
+        "reading_id": 3,
+        "label": "River",
+        "due_date": "2022-07-05",
+        "score": 222.5
+      },
+      {
+        "farm_id": 7,
+        "clinic_code": "C-07",
+        "reading_id": 2,
+        "label": "Maple",
+        "due_date": "2020-09-19",
+        "score": 143.45
+      },
+      {
+        "farm_id": 8,
+        "clinic_code": "C-04",
+        "reading_id": 4,
+        "label": "Liberty",
+        "due_date": "2017-02-27",
+        "score": 904.71
+      }
+    ],
+    "FarmItem": [
+      {
+        "farm_id": 1,
+        "item_no": 1,
+        "note": "Willow",
+        "amount": 134.8
+      },
+      {
+        "farm_id": 2,
+        "item_no": 1,
+        "note": "Central",
+        "amount": 962.51
+      },
+      {
+        "farm_id": 2,
+        "item_no": 2,
+        "note": "Cedar",
+        "amount": 602.29
+      },
+      {
+        "farm_id": 2,
+        "item_no": 3,
+        "note": "Maple",
+        "amount": 989.75
+      },
+      {
+        "farm_id": 3,
+        "item_no": 1,
+        "note": "Maple",
+        "amount": 329.01
+      },
+      {
+        "farm_id": 3,
+        "item_no": 2,
+        "note": "Maple",
+        "amount": 283.57
+      },
+      {
+        "farm_id": 4,
+        "item_no": 1,
+        "note": "Oak",
+        "amount": 737.05
+      },
+      {
+        "farm_id": 4,
+        "item_no": 2,
+        "note": "Granite",
+        "amount": 419.37
+      },
+      {
+        "farm_id": 5,
+        "item_no": 1,
+        "note": "North",
+        "amount": 123.61
+      },
+      {
+        "farm_id": 5,
+        "item_no": 2,
+        "note": "Pioneer",
+        "amount": 667.55
+      },
+      {
+        "farm_id": 6,
+        "item_no": 1,
+        "note": "River",
+        "amount": 589.45
+      },
+      {
+        "farm_id": 7,
+        "item_no": 1,
+        "note": "Valley",
+        "amount": 26.92
+      },
+      {
+        "farm_id": 8,
+        "item_no": 1,
+        "note": "Pioneer",
+        "amount": 443.2
+      }
+    ],
+    "FarmCropLink": [
+      {
+        "farm_id": 1,
+        "crop_id": 3,
+        "since": "2015-08-09"
+      },
+      {
+        "farm_id": 1,
+        "crop_id": 5,
+        "since": "2015-04-05"
+      },
+      {
+        "farm_id": 2,
+        "crop_id": 1,
+        "since": "2019-11-18"
+      },
+      {
+        "farm_id": 2,
+        "crop_id": 3,
+        "since": "2015-11-18"
+      },
+      {
+        "farm_id": 2,
+        "crop_id": 7,
+        "since": "2019-01-24"
+      },
+      {
+        "farm_id": 3,
+        "crop_id": 4,
+        "since": "2021-11-17"
+      },
+      {
+        "farm_id": 4,
+        "crop_id": 4,
+        "since": "2017-10-13"
+      },
+      {
+        "farm_id": 4,
+        "crop_id": 6,
+        "since": "2016-03-11"
+      },
+      {
+        "farm_id": 5,
+        "crop_id": 2,
+        "since": "2024-06-09"
+      },
+      {
+        "farm_id": 6,
+        "crop_id": 4,
+        "since": "2023-05-09"
+      },
+      {
+        "farm_id": 6,
+        "crop_id": 7,
+        "since": "2026-07-17"
+      },
+      {
+        "farm_id": 6,
+        "crop_id": 8,
+        "since": "2026-06-18"
+      },
+      {
+        "farm_id": 7,
+        "crop_id": 6,
+        "since": "2015-11-17"
+      },
+      {
+        "farm_id": 8,
+        "crop_id": 6,
+        "since": "2016-11-28"
+      }
+    ]
+  }
+}

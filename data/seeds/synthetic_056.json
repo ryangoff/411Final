@@ -1,0 +1,673 @@
+{
+  "name": "synthetic_056",
+  "entities": {
+    "Task": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "task_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "priority": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "cost": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "task_id"
+      ]
+    },
+    "Crop": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "crop_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "level": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "status": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "score": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "task_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "crop_id"
+      ]
+    },
+    "Garden": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "garden_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        },
+        "duration": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "price": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "title": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "crop_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "garden_code"
+      ]
+    },
+    "Farm": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "farm_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "priority": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "start_date": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "task_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "farm_id"
+      ]
+    },
+    "Album": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "album_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "level": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "category": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "weight": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "garden_code": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "album_id"
+      ]
+    },
+    "Project": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "project_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "price": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "code_name": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "album_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "project_id"
+      ]
+    },
+    "Mentor": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "mentor_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "start_date": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "status": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "score": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "project_id": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "mentor_id"
+      ]
+    }
+  },
+  "relationships": [
+    {
+      "name": "task_crop",
+      "parent": "Task",
+      "child": "Crop",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Crop",
+        "columns": [
+          "task_id"
+        ],
+        "ref_table": "Task",
+        "ref_columns": [
+          "task_id"
+        ]
+      }
+    },
+    {
+      "name": "crop_garden",
+      "parent": "Crop",
+      "child": "Garden",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Garden",
+        "columns": [
+          "crop_id"
+        ],
+        "ref_table": "Crop",
+        "ref_columns": [
+          "crop_id"
+        ]
+      }
+    },
+    {
+      "name": "task_farm",
+      "parent": "Task",
+      "child": "Farm",
+      "cardinality": "1:N",
+      "parent_participation": "total",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Farm",
+        "columns": [
+          "task_id"
+        ],
+        "ref_table": "Task",
+        "ref_columns": [
+          "task_id"
+        ]
+      }
+    },
+    {
+      "name": "garden_album",
+      "parent": "Garden",
+      "child": "Album",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "partial",
+      "identifying": false,
+      "fk": {
+        "table": "Album",
+        "columns": [
+          "garden_code"
+        ],
+        "ref_table": "Garden",
+        "ref_columns": [
+          "garden_code"
+        ]
+      }
+    },
+    {
+      "name": "album_project",
+      "parent": "Album",
+      "child": "Project",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Project",
+        "columns": [
+          "album_id"
+        ],
+        "ref_table": "Album",
+        "ref_columns": [
+          "album_id"
+        ]
+      }
+    },
+    {
+      "name": "project_mentor",
+      "parent": "Project",
+      "child": "Mentor",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "partial",
+      "identifying": false,
+      "fk": {
+        "table": "Mentor",
+        "columns": [
+          "project_id"
+        ],
+        "ref_table": "Project",
+        "ref_columns": [
+          "project_id"
+        ]
+      }
+    }
+  ],
+  "data": {
+    "Task": [
+      {
+        "task_id": 1,
+        "priority": 305,
+        "cost": 301.29
+      },
+      {
+        "task_id": 2,
+        "priority": 214,
+        "cost": 643.16
+      },
+      {
+        "task_id": 3,
+        "priority": 297,
+        "cost": 532.28
+      },
+      {
+        "task_id": 4,
+        "priority": 340,
+        "cost": 732.17
+      },
+      {
+        "task_id": 5,
+        "priority": 402,
+        "cost": 918.0
+      },
+      {
+        "task_id": 6,
+        "priority": 129,
+        "cost": 174.4
+      },
+      {
+        "task_id": 7,
+        "priority": 297,
+        "cost": 227.5
+      },
+      {
+        "task_id": 8,
+        "priority": 369,
+        "cost": 203.45
+      }
+    ],
+    "Crop": [
+      {
+        "crop_id": 1,
+        "task_id": 7,
+        "level": 397,
+        "status": "Prairie",
+        "score": 85.35
+      },
+      {
+        "crop_id": 2,
+        "task_id": 8,
+        "level": 423,
+        "status": "Aurora",
+        "score": 620.68
+      },
+      {
+        "crop_id": 3,
+        "task_id": 6,
+        "level": 185,
+        "status": "River",
+        "score": 18.33
+      },
+      {
+        "crop_id": 4,
+        "task_id": 7,
+        "level": 376,
+        "status": "River",
+        "score": 506.47
+      },
+      {
+        "crop_id": 5,
+        "task_id": 7,
+        "level": 357,
+        "status": "River",
+        "score": 617.81
+      },
+      {
+        "crop_id": 6,
+        "task_id": 1,
+        "level": 330,
+        "status": "Union",
+        "score": 668.79
+      }
+    ],
+    "Garden": [
+      {
+        "garden_code": "G-01",
+        "crop_id": 3,
+        "duration": 122,
+        "price": 832.83,
+        "title": "Valley Depot"
+      },
+      {
+        "garden_code": "G-02",
+        "crop_id": 6,
+        "duration": 15,
+        "price": 181.11,
+        "title": "River House"
+      },
+      {
+        "garden_code": "G-03",
+        "crop_id": 6,
+        "duration": 461,
+        "price": 666.94,
+        "title": "Valley Tower"
+      },
+      {
+        "garden_code": "G-04",
+        "crop_id": 2,
+        "duration": 61,
+        "price": 535.99,
+        "title": "Valley Tower"
+      },
+      {
+        "garden_code": "G-05",
+        "crop_id": 6,
+        "duration": 170,
+        "price": 410.44,
+        "title": "Willow Point"
+      },
+      {
+        "garden_code": "G-06",
+        "crop_id": 6,
+        "duration": 317,
+        "price": 859.06,
+        "title": "Valley Tower"
+      },
+      {
+        "garden_code": "G-07",
+        "crop_id": 1,
+        "duration": 313,
+        "price": 489.44,
+        "title": "River Plaza"
+      }
+    ],
+    "Farm": [
+      {
+        "farm_id": 1,
+        "task_id": 6,
+        "priority": 23,
+        "start_date": "2016-05-05"
+      },
+      {
+        "farm_id": 2,
+        "task_id": 5,
+        "priority": 445,
+        "start_date": "2023-12-12"
+      },
+      {
+        "farm_id": 3,
+        "task_id": 8,
+        "priority": 459,
+        "start_date": "2025-04-06"
+      },
+      {
+        "farm_id": 4,
+        "task_id": 7,
+        "priority": 276,
+        "start_date": "2021-07-19"
+      },
+      {
+        "farm_id": 5,
+        "task_id": 4,
+        "priority": 91,
+        "start_date": "2017-11-25"
+      },
+      {
+        "farm_id": 6,
+        "task_id": 2,
+        "priority": 276,
+        "start_date": "2016-08-11"
+      },
+      {
+        "farm_id": 7,
+        "task_id": 3,
+        "priority": 336,
+        "start_date": "2015-11-08"
+      },
+      {
+        "farm_id": 8,
+        "task_id": 1,
+        "priority": 307,
+        "start_date": "2021-10-15"
+      }
+    ],
+    "Album": [
+      {
+        "album_id": 1,
+        "garden_code": "G-04",
+        "level": 275,
+        "category": "Valley",
+        "weight": 564.92
+      },
+      {
+        "album_id": 2,
+        "garden_code": null,
+        "level": 129,
+        "category": "Aurora",
+        "weight": 992.53
+      },
+      {
+        "album_id": 3,
+        "garden_code": null,
+        "level": 84,
+        "category": "Willow",
+        "weight": 69.27
+      },
+      {
+        "album_id": 4,
+        "garden_code": "G-07",
+        "level": 425,
+        "category": "Lincoln",
+        "weight": 139.84
+      },
+      {
+        "album_id": 5,
+        "garden_code": "G-04",
+        "level": 392,
+        "category": "Valley",
+        "weight": 743.68
+      }
+    ],
+    "Project": [
+      {
+        "project_id": 1,
+        "album_id": 4,
+        "price": 495.85,
+        "code_name": "North Lab"
+      },
+      {
+        "project_id": 2,
+        "album_id": 5,
+        "price": 980.23,
+        "code_name": "Central Lab"
+      },
+      {
+        "project_id": 3,
+        "album_id": 2,
+        "price": 975.55,
+        "code_name": "North Tower"
+      },
+      {
+        "project_id": 4,
+        "album_id": 5,
+        "price": 663.78,
+        "code_name": "River Lab"
+      },
+      {
+        "project_id": 5,
+        "album_id": 3,
+        "price": 523.57,
+        "code_name": "Oak Point"
+      },
+      {
+        "project_id": 6,
+        "album_id": 4,
+        "price": 904.02,
+        "code_name": "Willow Studio"
+      },
+      {
+        "project_id": 7,
+        "album_id": 1,
+        "price": 868.7,
+        "code_name": "Pioneer Hall"
+      },
+      {
+        "project_id": 8,
+        "album_id": 2,
+        "price": 37.06,
+        "code_name": "Central Studio"
+      }
+    ],
+    "Mentor": [
+      {
+        "mentor_id": 1,
+        "project_id": null,
+        "start_date": "2026-05-23",
+        "status": "Central",
+        "score": 247.27
+      },
+      {
+        "mentor_id": 2,
+        "project_id": 1,
+        "start_date": "2026-09-17",
+        "status": "North",
+        "score": 258.77
+      },
+      {
+        "mentor_id": 3,
+        "project_id": 7,
+        "start_date": "2019-09-24",
+        "status": "North",
+        "score": 37.27
+      },
+      {
+        "mentor_id": 4,
+        "project_id": 2,
+        "start_date": "2015-05-14",
+        "status": "Union",
+        "score": 755.88
+      },
+      {
+        "mentor_id": 5,
+        "project_id": null,
+        "start_date": "2026-09-09",
+        "status": "Cedar",
+        "score": 543.15
+      },
+      {
+        "mentor_id": 6,
+        "project_id": 5,
+        "start_date": "2021-09-13",
+        "status": "Union",
+        "score": 254.81
+      },
+      {
+        "mentor_id": 7,
+        "project_id": 8,
+        "start_date": "2016-09-27",
+        "status": "Pioneer",
+        "score": 333.83
+      },
+      {
+        "mentor_id": 8,
+        "project_id": 8,
+        "start_date": "2020-06-03",
+        "status": "Harbor",
+        "score": 323.0
+      }
+    ]
+  }
+}

@@ -1,0 +1,606 @@
+{
+  "name": "synthetic_057",
+  "entities": {
+    "Invoice": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "invoice_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "price": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "due_date": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "invoice_id"
+      ]
+    },
+    "Warehouse": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "warehouse_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "priority": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "price": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "invoice_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "warehouse_id"
+      ]
+    },
+    "Product": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "product_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "due_date": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "name": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "rating": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "invoice_id": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "product_id"
+      ]
+    },
+    "Clerk": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "clerk_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "start_date": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "level": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "weight": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "product_id": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "clerk_id"
+      ]
+    },
+    "Clinic": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "clinic_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "priority": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "price": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "name": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "invoice_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "clinic_id"
+      ]
+    },
+    "ClinicItem": {
+      "weak": true,
+      "associative": false,
+      "attributes": {
+        "item_no": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "note": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "amount": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "clinic_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "clinic_id",
+        "item_no"
+      ]
+    }
+  },
+  "relationships": [
+    {
+      "name": "has_clinic_item",
+      "parent": "Clinic",
+      "child": "ClinicItem",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": true,
+      "fk": {
+        "table": "ClinicItem",
+        "columns": [
+          "clinic_id"
+        ],
+        "ref_table": "Clinic",
+        "ref_columns": [
+          "clinic_id"
+        ]
+      }
+    },
+    {
+      "name": "invoice_warehouse",
+      "parent": "Invoice",
+      "child": "Warehouse",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Warehouse",
+        "columns": [
+          "invoice_id"
+        ],
+        "ref_table": "Invoice",
+        "ref_columns": [
+          "invoice_id"
+        ]
+      }
+    },
+    {
+      "name": "invoice_product",
+      "parent": "Invoice",
+      "child": "Product",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "partial",
+      "identifying": false,
+      "fk": {
+        "table": "Product",
+        "columns": [
+          "invoice_id"
+        ],
+        "ref_table": "Invoice",
+        "ref_columns": [
+          "invoice_id"
+        ]
+      }
+    },
+    {
+      "name": "product_clerk",
+      "parent": "Product",
+      "child": "Clerk",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "partial",
+      "identifying": false,
+      "fk": {
+        "table": "Clerk",
+        "columns": [
+          "product_id"
+        ],
+        "ref_table": "Product",
+        "ref_columns": [
+          "product_id"
+        ]
+      }
+    },
+    {
+      "name": "invoice_clinic",
+      "parent": "Invoice",
+      "child": "Clinic",
+      "cardinality": "1:N",
+      "parent_participation": "total",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Clinic",
+        "columns": [
+          "invoice_id"
+        ],
+        "ref_table": "Invoice",
+        "ref_columns": [
+          "invoice_id"
+        ]
+      }
+    }
+  ],
+  "data": {
+    "Invoice": [
+      {
+        "invoice_id": 1,
+        "price": 677.13,
+        "due_date": "2024-06-09"
+      },
+      {
+        "invoice_id": 2,
+        "price": 83.12,
+        "due_date": "2015-09-27"
+      },
+      {
+        "invoice_id": 3,
+        "price": 609.36,
+        "due_date": "2020-04-08"
+      },
+      {
+        "invoice_id": 4,
+        "price": 679.77,
+        "due_date": "2016-05-17"
+      },
+      {
+        "invoice_id": 5,
+        "price": 574.76,
+        "due_date": "2023-03-10"
+      },
+      {
+        "invoice_id": 6,
+        "price": 254.72,
+        "due_date": "2016-12-26"
+      },
+      {
+        "invoice_id": 7,
+        "price": 460.53,
+        "due_date": "2021-07-27"
+      },
+      {
+        "invoice_id": 8,
+        "price": 17.11,
+        "due_date": "2016-11-26"
+      }
+    ],
+    "Warehouse": [
+      {
+        "warehouse_id": 1,
+        "invoice_id": 8,
+        "priority": 91,
+        "price": 856.41
+      },
+      {
+        "warehouse_id": 2,
+        "invoice_id": 2,
+        "priority": 7,
+        "price": 90.38
+      },
+      {
+        "warehouse_id": 3,
+        "invoice_id": 4,
+        "priority": 268,
+        "price": 664.53
+      },
+      {
+        "warehouse_id": 4,
+        "invoice_id": 3,
+        "priority": 129,
+        "price": 163.9
+      }
+    ],
+    "Product": [
+      {
+        "product_id": 1,
+        "invoice_id": 3,
+        "due_date": "2016-09-12",
+        "name": "Maya Nguyen",
+        "rating": 100
+      },
+      {
+        "product_id": 2,
+        "invoice_id": null,
+        "due_date": "2020-07-15",
+        "name": "Rosa Chen",
+        "rating": 338
+      },
+      {
+        "product_id": 3,
+        "invoice_id": 2,
+        "due_date": "2017-03-25",
+        "name": "Dev Patel",
+        "rating": 351
+      },
+      {
+        "product_id": 4,
+        "invoice_id": null,
+        "due_date": "2025-08-04",
+        "name": "Priya Nguyen",
+        "rating": 339
+      },
+      {
+        "product_id": 5,
+        "invoice_id": 8,
+        "due_date": "2019-11-11",
+        "name": "Omar Brown",
+        "rating": 446
+      },
+      {
+        "product_id": 6,
+        "invoice_id": 8,
+        "due_date": "2015-01-01",
+        "name": "Rosa Brown",
+        "rating": 269
+      }
+    ],
+    "Clerk": [
+      {
+        "clerk_id": 1,
+        "product_id": 4,
+        "start_date": "2016-04-28",
+        "level": 142,
+        "weight": 372.97
+      },
+      {
+        "clerk_id": 2,
+        "product_id": 6,
+        "start_date": "2017-12-05",
+        "level": 132,
+        "weight": 925.49
+      },
+      {
+        "clerk_id": 3,
+        "product_id": null,
+        "start_date": "2025-11-14",
+        "level": 107,
+        "weight": 907.94
+      },
+      {
+        "clerk_id": 4,
+        "product_id": 4,
+        "start_date": "2026-06-13",
+        "level": 288,
+        "weight": 501.71
+      },
+      {
+        "clerk_id": 5,
+        "product_id": 2,
+        "start_date": "2020-05-01",
+        "level": 51,
+        "weight": 392.43
+      }
+    ],
+    "Clinic": [
+      {
+        "clinic_id": 1,
+        "invoice_id": 6,
+        "priority": 205,
+        "price": 28.57,
+        "name": "Omar Olsen"
+      },
+      {
+        "clinic_id": 2,
+        "invoice_id": 5,
+        "priority": 196,
+        "price": 662.98,
+        "name": "Quinn Chen"
+      },
+      {
+        "clinic_id": 3,
+        "invoice_id": 4,
+        "priority": 33,
+        "price": 259.85,
+        "name": "Yusuf Lopez"
+      },
+      {
+        "clinic_id": 4,
+        "invoice_id": 1,
+        "priority": 338,
+        "price": 301.66,
+        "name": "Ines Chen"
+      },
+      {
+        "clinic_id": 5,
+        "invoice_id": 7,
+        "priority": 105,
+        "price": 798.94,
+        "name": "Wen Nguyen"
+      },
+      {
+        "clinic_id": 6,
+        "invoice_id": 2,
+        "priority": 140,
+        "price": 813.74,
+        "name": "Noah Chen"
+      },
+      {
+        "clinic_id": 7,
+        "invoice_id": 8,
+        "priority": 35,
+        "price": 375.86,
+        "name": "Jamal Lopez"
+      },
+      {
+        "clinic_id": 8,
+        "invoice_id": 3,
+        "priority": 394,
+        "price": 421.49,
+        "name": "Ben Chen"
+      }
+    ],
+    "ClinicItem": [
+      {
+        "clinic_id": 1,
+        "item_no": 1,
+        "note": "Lincoln",
+        "amount": 279.73
+      },
+      {
+        "clinic_id": 1,
+        "item_no": 2,
+        "note": "Harbor",
+        "amount": 242.62
+      },
+      {
+        "clinic_id": 2,
+        "item_no": 1,
+        "note": "Harbor",
+        "amount": 501.88
+      },
+      {
+        "clinic_id": 2,
+        "item_no": 2,
+        "note": "Maple",
+        "amount": 185.17
+      },
+      {
+        "clinic_id": 3,
+        "item_no": 1,
+        "note": "Delta",
+        "amount": 95.97
+      },
+      {
+        "clinic_id": 4,
+        "item_no": 1,
+        "note": "Union",
+        "amount": 215.81
+      },
+      {
+        "clinic_id": 4,
+        "item_no": 2,
+        "note": "Aurora",
+        "amount": 433.29
+      },
+      {
+        "clinic_id": 5,
+        "item_no": 1,
+        "note": "North",
+        "amount": 110.3
+      },
+      {
+        "clinic_id": 5,
+        "item_no": 2,
+        "note": "Maple",
+        "amount": 133.0
+      },
+      {
+        "clinic_id": 6,
+        "item_no": 1,
+        "note": "Summit",
+        "amount": 853.04
+      },
+      {
+        "clinic_id": 6,
+        "item_no": 2,
+        "note": "Maple",
+        "amount": 967.2
+      },
+      {
+        "clinic_id": 6,
+        "item_no": 3,
+        "note": "Lincoln",
+        "amount": 17.7
+      },
+      {
+        "clinic_id": 7,
+        "item_no": 1,
+        "note": "Union",
+        "amount": 476.79
+      },
+      {
+        "clinic_id": 7,
+        "item_no": 2,
+        "note": "Maple",
+        "amount": 584.86
+      },
+      {
+        "clinic_id": 7,
+        "item_no": 3,
+        "note": "North",
+        "amount": 827.85
+      },
+      {
+        "clinic_id": 8,
+        "item_no": 1,
+        "note": "Harbor",
+        "amount": 888.37
+      },
+      {
+        "clinic_id": 8,
+        "item_no": 2,
+        "note": "Granite",
+        "amount": 144.43
+      },
+      {
+        "clinic_id": 8,
+        "item_no": 3,
+        "note": "Prairie",
+        "amount": 110.14
+      }
+    ]
+  }
+}

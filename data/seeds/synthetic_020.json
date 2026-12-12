@@ -1,0 +1,565 @@
+{
+  "name": "synthetic_020",
+  "entities": {
+    "Claim": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "claim_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        },
+        "name": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "capacity": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "claim_code"
+      ]
+    },
+    "Contract": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "contract_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        },
+        "city": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "due_date": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "price": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "claim_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "contract_code"
+      ]
+    },
+    "Sample": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "sample_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "due_date": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "price": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "duration": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "contract_code": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "sample_id"
+      ]
+    },
+    "Project": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "project_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "quantity": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "due_date": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "claim_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "project_id"
+      ]
+    },
+    "Garden": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "garden_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        },
+        "phone": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "score": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "priority": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "project_id": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "garden_code"
+      ]
+    },
+    "Site": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "site_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "rating": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "score": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "claim_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "site_id"
+      ]
+    }
+  },
+  "relationships": [
+    {
+      "name": "claim_contract",
+      "parent": "Claim",
+      "child": "Contract",
+      "cardinality": "1:N",
+      "parent_participation": "total",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Contract",
+        "columns": [
+          "claim_code"
+        ],
+        "ref_table": "Claim",
+        "ref_columns": [
+          "claim_code"
+        ]
+      }
+    },
+    {
+      "name": "contract_sample",
+      "parent": "Contract",
+      "child": "Sample",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "partial",
+      "identifying": false,
+      "fk": {
+        "table": "Sample",
+        "columns": [
+          "contract_code"
+        ],
+        "ref_table": "Contract",
+        "ref_columns": [
+          "contract_code"
+        ]
+      }
+    },
+    {
+      "name": "claim_project",
+      "parent": "Claim",
+      "child": "Project",
+      "cardinality": "1:N",
+      "parent_participation": "total",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Project",
+        "columns": [
+          "claim_code"
+        ],
+        "ref_table": "Claim",
+        "ref_columns": [
+          "claim_code"
+        ]
+      }
+    },
+    {
+      "name": "project_garden",
+      "parent": "Project",
+      "child": "Garden",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "partial",
+      "identifying": false,
+      "fk": {
+        "table": "Garden",
+        "columns": [
+          "project_id"
+        ],
+        "ref_table": "Project",
+        "ref_columns": [
+          "project_id"
+        ]
+      }
+    },
+    {
+      "name": "claim_site",
+      "parent": "Claim",
+      "child": "Site",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Site",
+        "columns": [
+          "claim_code"
+        ],
+        "ref_table": "Claim",
+        "ref_columns": [
+          "claim_code"
+        ]
+      }
+    }
+  ],
+  "data": {
+    "Claim": [
+      {
+        "claim_code": "C-01",
+        "name": "Zoe Lopez",
+        "capacity": 350
+      },
+      {
+        "claim_code": "C-02",
+        "name": "Uma Ali",
+        "capacity": 336
+      },
+      {
+        "claim_code": "C-03",
+        "name": "Grace Chen",
+        "capacity": 72
+      },
+      {
+        "claim_code": "C-04",
+        "name": "Zoe Olsen",
+        "capacity": 314
+      },
+      {
+        "claim_code": "C-05",
+        "name": "Grace Olsen",
+        "capacity": 4
+      },
+      {
+        "claim_code": "C-06",
+        "name": "Sam Patel",
+        "capacity": 141
+      },
+      {
+        "claim_code": "C-07",
+        "name": "Dev Chen",
+        "capacity": 498
+      }
+    ],
+    "Contract": [
+      {
+        "contract_code": "C-01",
+        "claim_code": "C-06",
+        "city": "Harbor",
+        "due_date": "2019-08-07",
+        "price": 325.59
+      },
+      {
+        "contract_code": "C-02",
+        "claim_code": "C-04",
+        "city": "North",
+        "due_date": "2018-04-14",
+        "price": 308.69
+      },
+      {
+        "contract_code": "C-03",
+        "claim_code": "C-03",
+        "city": "Union",
+        "due_date": "2026-11-21",
+        "price": 796.64
+      },
+      {
+        "contract_code": "C-04",
+        "claim_code": "C-02",
+        "city": "Aurora",
+        "due_date": "2017-06-24",
+        "price": 350.58
+      },
+      {
+        "contract_code": "C-05",
+        "claim_code": "C-05",
+        "city": "Central",
+        "due_date": "2017-01-07",
+        "price": 521.99
+      },
+      {
+        "contract_code": "C-06",
+        "claim_code": "C-07",
+        "city": "Maple",
+        "due_date": "2019-06-20",
+        "price": 182.2
+      },
+      {
+        "contract_code": "C-07",
+        "claim_code": "C-01",
+        "city": "Liberty",
+        "due_date": "2025-12-21",
+        "price": 485.18
+      }
+    ],
+    "Sample": [
+      {
+        "sample_id": 1,
+        "contract_code": "C-05",
+        "due_date": "2021-08-13",
+        "price": 727.12,
+        "duration": 247
+      },
+      {
+        "sample_id": 2,
+        "contract_code": "C-01",
+        "due_date": "2026-10-14",
+        "price": 93.42,
+        "duration": 234
+      },
+      {
+        "sample_id": 3,
+        "contract_code": null,
+        "due_date": "2026-06-19",
+        "price": 528.05,
+        "duration": 158
+      },
+      {
+        "sample_id": 4,
+        "contract_code": "C-05",
+        "due_date": "2022-02-11",
+        "price": 932.48,
+        "duration": 94
+      },
+      {
+        "sample_id": 5,
+        "contract_code": "C-01",
+        "due_date": "2017-07-12",
+        "price": 435.14,
+        "duration": 104
+      },
+      {
+        "sample_id": 6,
+        "contract_code": "C-01",
+        "due_date": "2017-12-17",
+        "price": 859.9,
+        "duration": 268
+      },
+      {
+        "sample_id": 7,
+        "contract_code": "C-02",
+        "due_date": "2024-08-27",
+        "price": 518.29,
+        "duration": 321
+      },
+      {
+        "sample_id": 8,
+        "contract_code": "C-01",
+        "due_date": "2019-09-19",
+        "price": 627.86,
+        "duration": 384
+      }
+    ],
+    "Project": [
+      {
+        "project_id": 1,
+        "claim_code": "C-03",
+        "quantity": 413,
+        "due_date": "2021-10-02"
+      },
+      {
+        "project_id": 2,
+        "claim_code": "C-06",
+        "quantity": 420,
+        "due_date": "2018-11-01"
+      },
+      {
+        "project_id": 3,
+        "claim_code": "C-07",
+        "quantity": 287,
+        "due_date": "2017-11-23"
+      },
+      {
+        "project_id": 4,
+        "claim_code": "C-01",
+        "quantity": 67,
+        "due_date": "2016-07-11"
+      },
+      {
+        "project_id": 5,
+        "claim_code": "C-05",
+        "quantity": 175,
+        "due_date": "2022-11-12"
+      },
+      {
+        "project_id": 6,
+        "claim_code": "C-04",
+        "quantity": 496,
+        "due_date": "2024-03-11"
+      },
+      {
+        "project_id": 7,
+        "claim_code": "C-06",
+        "quantity": 426,
+        "due_date": "2021-08-15"
+      },
+      {
+        "project_id": 8,
+        "claim_code": "C-02",
+        "quantity": 307,
+        "due_date": "2019-06-25"
+      }
+    ],
+    "Garden": [
+      {
+        "garden_code": "G-01",
+        "project_id": 2,
+        "phone": "402-555-4618",
+        "score": 261.93,
+        "priority": 395
+      },
+      {
+        "garden_code": "G-02",
+        "project_id": 4,
+        "phone": "402-555-9445",
+        "score": 616.09,
+        "priority": 226
+      },
+      {
+        "garden_code": "G-03",
+        "project_id": 6,
+        "phone": "402-555-2870",
+        "score": 75.37,
+        "priority": 140
+      },
+      {
+        "garden_code": "G-04",
+        "project_id": 5,
+        "phone": "402-555-5790",
+        "score": 66.31,
+        "priority": 295
+      },
+      {
+        "garden_code": "G-05",
+        "project_id": 5,
+        "phone": "402-555-1977",
+        "score": 162.05,
+        "priority": 389
+      }
+    ],
+    "Site": [
+      {
+        "site_id": 1,
+        "claim_code": "C-04",
+        "rating": 221,
+        "score": 759.19
+      },
+      {
+        "site_id": 2,
+        "claim_code": "C-04",
+        "rating": 106,
+        "score": 358.14
+      },
+      {
+        "site_id": 3,
+        "claim_code": "C-01",
+        "rating": 444,
+        "score": 791.48
+      },
+      {
+        "site_id": 4,
+        "claim_code": "C-01",
+        "rating": 5,
+        "score": 757.49
+      },
+      {
+        "site_id": 5,
+        "claim_code": "C-02",
+        "rating": 199,
+        "score": 701.94
+      },
+      {
+        "site_id": 6,
+        "claim_code": "C-04",
+        "rating": 375,
+        "score": 660.2
+      },
+      {
+        "site_id": 7,
+        "claim_code": "C-07",
+        "rating": 492,
+        "score": 952.32
+      }
+    ]
+  }
+}

@@ -1,0 +1,733 @@
+{
+  "name": "synthetic_033",
+  "entities": {
+    "Album": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "album_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        },
+        "quantity": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "created_on": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "album_code"
+      ]
+    },
+    "Client": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "client_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "created_on": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "score": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "rating": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "album_code": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "client_id"
+      ]
+    },
+    "Sponsor": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "sponsor_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "due_date": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "rating": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "album_code": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "sponsor_id"
+      ]
+    },
+    "Site": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "site_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "label": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "start_date": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "capacity": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "album_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "site_id"
+      ]
+    },
+    "Mentor": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "mentor_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "created_on": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "price": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "level": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "site_id": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "mentor_id"
+      ]
+    },
+    "Venue": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "venue_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "cost": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "rating": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "mentor_id": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "venue_id"
+      ]
+    },
+    "Project": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "project_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "level": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "title": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "site_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "project_id"
+      ]
+    },
+    "ClientSponsorLink": {
+      "weak": false,
+      "associative": true,
+      "attributes": {
+        "since": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "client_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "sponsor_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "client_id",
+        "sponsor_id"
+      ]
+    }
+  },
+  "relationships": [
+    {
+      "name": "client_sponsor_link_client",
+      "parent": "Client",
+      "child": "ClientSponsorLink",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "ClientSponsorLink",
+        "columns": [
+          "client_id"
+        ],
+        "ref_table": "Client",
+        "ref_columns": [
+          "client_id"
+        ]
+      }
+    },
+    {
+      "name": "client_sponsor_link_sponsor",
+      "parent": "Sponsor",
+      "child": "ClientSponsorLink",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "ClientSponsorLink",
+        "columns": [
+          "sponsor_id"
+        ],
+        "ref_table": "Sponsor",
+        "ref_columns": [
+          "sponsor_id"
+        ]
+      }
+    },
+    {
+      "name": "album_client",
+      "parent": "Album",
+      "child": "Client",
+      "cardinality": "1:N",
+      "parent_participation": "total",
+      "child_participation": "partial",
+      "identifying": false,
+      "fk": {
+        "table": "Client",
+        "columns": [
+          "album_code"
+        ],
+        "ref_table": "Album",
+        "ref_columns": [
+          "album_code"
+        ]
+      }
+    },
+    {
+      "name": "album_sponsor",
+      "parent": "Album",
+      "child": "Sponsor",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "partial",
+      "identifying": false,
+      "fk": {
+        "table": "Sponsor",
+        "columns": [
+          "album_code"
+        ],
+        "ref_table": "Album",
+        "ref_columns": [
+          "album_code"
+        ]
+      }
+    },
+    {
+      "name": "album_site",
+      "parent": "Album",
+      "child": "Site",
+      "cardinality": "1:N",
+      "parent_participation": "total",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Site",
+        "columns": [
+          "album_code"
+        ],
+        "ref_table": "Album",
+        "ref_columns": [
+          "album_code"
+        ]
+      }
+    },
+    {
+      "name": "site_mentor",
+      "parent": "Site",
+      "child": "Mentor",
+      "cardinality": "1:N",
+      "parent_participation": "total",
+      "child_participation": "partial",
+      "identifying": false,
+      "fk": {
+        "table": "Mentor",
+        "columns": [
+          "site_id"
+        ],
+        "ref_table": "Site",
+        "ref_columns": [
+          "site_id"
+        ]
+      }
+    },
+    {
+      "name": "mentor_venue",
+      "parent": "Mentor",
+      "child": "Venue",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "partial",
+      "identifying": false,
+      "fk": {
+        "table": "Venue",
+        "columns": [
+          "mentor_id"
+        ],
+        "ref_table": "Mentor",
+        "ref_columns": [
+          "mentor_id"
+        ]
+      }
+    },
+    {
+      "name": "site_project",
+      "parent": "Site",
+      "child": "Project",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Project",
+        "columns": [
+          "site_id"
+        ],
+        "ref_table": "Site",
+        "ref_columns": [
+          "site_id"
+        ]
+      }
+    }
+  ],
+  "data": {
+    "Album": [
+      {
+        "album_code": "A-01",
+        "quantity": 205,
+        "created_on": "2026-01-06"
+      },
+      {
+        "album_code": "A-02",
+        "quantity": 465,
+        "created_on": "2022-07-28"
+      },
+      {
+        "album_code": "A-03",
+        "quantity": 172,
+        "created_on": "2019-02-12"
+      },
+      {
+        "album_code": "A-04",
+        "quantity": 406,
+        "created_on": "2018-09-20"
+      },
+      {
+        "album_code": "A-05",
+        "quantity": 391,
+        "created_on": "2024-12-15"
+      }
+    ],
+    "Client": [
+      {
+        "client_id": 1,
+        "album_code": "A-05",
+        "created_on": "2021-08-19",
+        "score": 732.46,
+        "rating": 388
+      },
+      {
+        "client_id": 2,
+        "album_code": "A-02",
+        "created_on": "2018-12-17",
+        "score": 508.46,
+        "rating": 321
+      },
+      {
+        "client_id": 3,
+        "album_code": "A-03",
+        "created_on": "2024-02-08",
+        "score": 270.39,
+        "rating": 327
+      },
+      {
+        "client_id": 4,
+        "album_code": "A-04",
+        "created_on": "2023-07-15",
+        "score": 198.79,
+        "rating": 357
+      },
+      {
+        "client_id": 5,
+        "album_code": "A-01",
+        "created_on": "2023-01-18",
+        "score": 736.22,
+        "rating": 424
+      }
+    ],
+    "Sponsor": [
+      {
+        "sponsor_id": 1,
+        "album_code": null,
+        "due_date": "2023-07-01",
+        "rating": 323
+      },
+      {
+        "sponsor_id": 2,
+        "album_code": "A-04",
+        "due_date": "2018-08-07",
+        "rating": 294
+      },
+      {
+        "sponsor_id": 3,
+        "album_code": null,
+        "due_date": "2020-02-10",
+        "rating": 191
+      },
+      {
+        "sponsor_id": 4,
+        "album_code": "A-05",
+        "due_date": "2021-02-01",
+        "rating": 138
+      },
+      {
+        "sponsor_id": 5,
+        "album_code": "A-02",
+        "due_date": "2020-06-24",
+        "rating": 223
+      },
+      {
+        "sponsor_id": 6,
+        "album_code": "A-02",
+        "due_date": "2015-06-28",
+        "rating": 454
+      },
+      {
+        "sponsor_id": 7,
+        "album_code": "A-02",
+        "due_date": "2018-02-06",
+        "rating": 11
+      }
+    ],
+    "Site": [
+      {
+        "site_id": 1,
+        "album_code": "A-01",
+        "label": "Willow",
+        "start_date": "2017-12-22",
+        "capacity": 435
+      },
+      {
+        "site_id": 2,
+        "album_code": "A-04",
+        "label": "Willow",
+        "start_date": "2021-06-01",
+        "capacity": 493
+      },
+      {
+        "site_id": 3,
+        "album_code": "A-03",
+        "label": "Lincoln",
+        "start_date": "2015-02-13",
+        "capacity": 486
+      },
+      {
+        "site_id": 4,
+        "album_code": "A-01",
+        "label": "Summit",
+        "start_date": "2021-06-04",
+        "capacity": 341
+      },
+      {
+        "site_id": 5,
+        "album_code": "A-02",
+        "label": "Pioneer",
+        "start_date": "2026-12-04",
+        "capacity": 455
+      },
+      {
+        "site_id": 6,
+        "album_code": "A-05",
+        "label": "Summit",
+        "start_date": "2020-07-15",
+        "capacity": 74
+      }
+    ],
+    "Mentor": [
+      {
+        "mentor_id": 1,
+        "site_id": 2,
+        "created_on": "2024-05-15",
+        "price": 895.29,
+        "level": 109
+      },
+      {
+        "mentor_id": 2,
+        "site_id": 1,
+        "created_on": "2021-04-24",
+        "price": 958.35,
+        "level": 467
+      },
+      {
+        "mentor_id": 3,
+        "site_id": 6,
+        "created_on": "2017-10-15",
+        "price": 392.19,
+        "level": 146
+      },
+      {
+        "mentor_id": 4,
+        "site_id": 5,
+        "created_on": "2017-02-22",
+        "price": 956.04,
+        "level": 19
+      },
+      {
+        "mentor_id": 5,
+        "site_id": 4,
+        "created_on": "2016-02-08",
+        "price": 420.46,
+        "level": 398
+      },
+      {
+        "mentor_id": 6,
+        "site_id": 3,
+        "created_on": "2026-03-19",
+        "price": 498.87,
+        "level": 477
+      }
+    ],
+    "Venue": [
+      {
+        "venue_id": 1,
+        "mentor_id": 5,
+        "cost": 330.34,
+        "rating": 324
+      },
+      {
+        "venue_id": 2,
+        "mentor_id": 2,
+        "cost": 759.74,
+        "rating": 247
+      },
+      {
+        "venue_id": 3,
+        "mentor_id": 5,
+        "cost": 845.09,
+        "rating": 28
+      },
+      {
+        "venue_id": 4,
+        "mentor_id": 6,
+        "cost": 210.17,
+        "rating": 73
+      },
+      {
+        "venue_id": 5,
+        "mentor_id": 6,
+        "cost": 125.41,
+        "rating": 332
+      },
+      {
+        "venue_id": 6,
+        "mentor_id": 3,
+        "cost": 608.3,
+        "rating": 269
+      },
+      {
+        "venue_id": 7,
+        "mentor_id": 6,
+        "cost": 96.07,
+        "rating": 303
+      }
+    ],
+    "Project": [
+      {
+        "project_id": 1,
+        "site_id": 3,
+        "level": 52,
+        "title": "Union Tower"
+      },
+      {
+        "project_id": 2,
+        "site_id": 2,
+        "level": 489,
+        "title": "Delta Studio"
+      },
+      {
+        "project_id": 3,
+        "site_id": 4,
+        "level": 423,
+        "title": "Granite Studio"
+      },
+      {
+        "project_id": 4,
+        "site_id": 4,
+        "level": 393,
+        "title": "Granite Studio"
+      },
+      {
+        "project_id": 5,
+        "site_id": 4,
+        "level": 253,
+        "title": "Oak Center"
+      }
+    ],
+    "ClientSponsorLink": [
+      {
+        "client_id": 1,
+        "sponsor_id": 1,
+        "since": "2015-10-14"
+      },
+      {
+        "client_id": 1,
+        "sponsor_id": 2,
+        "since": "2025-10-09"
+      },
+      {
+        "client_id": 2,
+        "sponsor_id": 6,
+        "since": "2022-05-26"
+      },
+      {
+        "client_id": 2,
+        "sponsor_id": 7,
+        "since": "2025-07-20"
+      },
+      {
+        "client_id": 3,
+        "sponsor_id": 1,
+        "since": "2024-06-23"
+      },
+      {
+        "client_id": 3,
+        "sponsor_id": 2,
+        "since": "2023-04-02"
+      },
+      {
+        "client_id": 3,
+        "sponsor_id": 3,
+        "since": "2021-02-11"
+      },
+      {
+        "client_id": 3,
+        "sponsor_id": 4,
+        "since": "2021-12-03"
+      },
+      {
+        "client_id": 4,
+        "sponsor_id": 3,
+        "since": "2022-11-03"
+      },
+      {
+        "client_id": 4,
+        "sponsor_id": 7,
+        "since": "2023-06-22"
+      },
+      {
+        "client_id": 5,
+        "sponsor_id": 2,
+        "since": "2017-09-21"
+      },
+      {
+        "client_id": 5,
+        "sponsor_id": 6,
+        "since": "2019-03-09"
+      }
+    ]
+  }
+}

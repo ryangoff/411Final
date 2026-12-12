@@ -1,0 +1,604 @@
+{
+  "name": "social_network",
+  "entities": {
+    "UserAccount": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "user_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "handle": {
+          "type": "str",
+          "nullable": true,
+          "unique": true
+        },
+        "email": {
+          "type": "str",
+          "nullable": true,
+          "unique": true
+        },
+        "joined": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "user_id"
+      ]
+    },
+    "Post": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "post_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "posted": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "title": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "user_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "group_id": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "post_id"
+      ]
+    },
+    "Comment": {
+      "weak": true,
+      "associative": false,
+      "attributes": {
+        "comment_no": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "posted": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "post_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "user_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "post_id",
+        "comment_no"
+      ]
+    },
+    "GroupPage": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "group_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "group_name": {
+          "type": "str",
+          "nullable": true,
+          "unique": true
+        }
+      },
+      "primary_key": [
+        "group_id"
+      ]
+    },
+    "Membership": {
+      "weak": false,
+      "associative": true,
+      "attributes": {
+        "role": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "user_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "group_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "user_id",
+        "group_id"
+      ]
+    },
+    "Profile": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "profile_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "city": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "user_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": true
+        }
+      },
+      "primary_key": [
+        "profile_id"
+      ]
+    }
+  },
+  "relationships": [
+    {
+      "name": "has_comment",
+      "parent": "Post",
+      "child": "Comment",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": true,
+      "fk": {
+        "table": "Comment",
+        "columns": [
+          "post_id"
+        ],
+        "ref_table": "Post",
+        "ref_columns": [
+          "post_id"
+        ]
+      }
+    },
+    {
+      "name": "membership_user_account",
+      "parent": "UserAccount",
+      "child": "Membership",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Membership",
+        "columns": [
+          "user_id"
+        ],
+        "ref_table": "UserAccount",
+        "ref_columns": [
+          "user_id"
+        ]
+      }
+    },
+    {
+      "name": "membership_group_page",
+      "parent": "GroupPage",
+      "child": "Membership",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Membership",
+        "columns": [
+          "group_id"
+        ],
+        "ref_table": "GroupPage",
+        "ref_columns": [
+          "group_id"
+        ]
+      }
+    },
+    {
+      "name": "authors",
+      "parent": "UserAccount",
+      "child": "Post",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Post",
+        "columns": [
+          "user_id"
+        ],
+        "ref_table": "UserAccount",
+        "ref_columns": [
+          "user_id"
+        ]
+      }
+    },
+    {
+      "name": "comment_by",
+      "parent": "UserAccount",
+      "child": "Comment",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Comment",
+        "columns": [
+          "user_id"
+        ],
+        "ref_table": "UserAccount",
+        "ref_columns": [
+          "user_id"
+        ]
+      }
+    },
+    {
+      "name": "posted_in",
+      "parent": "GroupPage",
+      "child": "Post",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "partial",
+      "identifying": false,
+      "fk": {
+        "table": "Post",
+        "columns": [
+          "group_id"
+        ],
+        "ref_table": "GroupPage",
+        "ref_columns": [
+          "group_id"
+        ]
+      }
+    },
+    {
+      "name": "has_profile",
+      "parent": "UserAccount",
+      "child": "Profile",
+      "cardinality": "1:1",
+      "parent_participation": "total",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Profile",
+        "columns": [
+          "user_id"
+        ],
+        "ref_table": "UserAccount",
+        "ref_columns": [
+          "user_id"
+        ]
+      }
+    }
+  ],
+  "data": {
+    "UserAccount": [
+      {
+        "user_id": 1,
+        "handle": "Lincoln-1",
+        "email": "ava.nguyen0@example.edu-1",
+        "joined": "2023-10-03"
+      },
+      {
+        "user_id": 2,
+        "handle": "Harbor-2",
+        "email": "jamal.smith1@example.edu-2",
+        "joined": "2022-05-26"
+      },
+      {
+        "user_id": 3,
+        "handle": "Oak-3",
+        "email": "ben.brown2@example.edu-3",
+        "joined": "2020-09-26"
+      },
+      {
+        "user_id": 4,
+        "handle": "Valley-4",
+        "email": "victor.patel3@example.edu-4",
+        "joined": "2017-04-14"
+      },
+      {
+        "user_id": 5,
+        "handle": "Lincoln-5",
+        "email": "maya.kim4@example.edu-5",
+        "joined": "2019-01-04"
+      },
+      {
+        "user_id": 6,
+        "handle": "North-6",
+        "email": "uma.olsen5@example.edu-6",
+        "joined": "2015-06-13"
+      },
+      {
+        "user_id": 7,
+        "handle": "Willow-7",
+        "email": "chloe.lopez6@example.edu-7",
+        "joined": "2023-05-03"
+      }
+    ],
+    "GroupPage": [
+      {
+        "group_id": 1,
+        "group_name": "Willow Hall-1"
+      },
+      {
+        "group_id": 2,
+        "group_name": "Maple Center-2"
+      },
+      {
+        "group_id": 3,
+        "group_name": "Central Hall-3"
+      },
+      {
+        "group_id": 4,
+        "group_name": "Central Depot-4"
+      },
+      {
+        "group_id": 5,
+        "group_name": "Union Lab-5"
+      },
+      {
+        "group_id": 6,
+        "group_name": "Harbor Lab-6"
+      },
+      {
+        "group_id": 7,
+        "group_name": "Delta Center-7"
+      }
+    ],
+    "Post": [
+      {
+        "post_id": 1,
+        "user_id": 4,
+        "group_id": null,
+        "posted": "2024-11-28",
+        "title": "Harbor House"
+      },
+      {
+        "post_id": 2,
+        "user_id": 7,
+        "group_id": 1,
+        "posted": "2025-09-03",
+        "title": "Oak Hall"
+      },
+      {
+        "post_id": 3,
+        "user_id": 4,
+        "group_id": 2,
+        "posted": "2020-05-26",
+        "title": "Harbor Annex"
+      },
+      {
+        "post_id": 4,
+        "user_id": 3,
+        "group_id": 7,
+        "posted": "2024-10-12",
+        "title": "Oak Studio"
+      },
+      {
+        "post_id": 5,
+        "user_id": 1,
+        "group_id": 3,
+        "posted": "2025-01-08",
+        "title": "Harbor Annex"
+      },
+      {
+        "post_id": 6,
+        "user_id": 5,
+        "group_id": 2,
+        "posted": "2016-06-18",
+        "title": "Oak Point"
+      },
+      {
+        "post_id": 7,
+        "user_id": 7,
+        "group_id": 5,
+        "posted": "2020-04-08",
+        "title": "North Tower"
+      }
+    ],
+    "Comment": [
+      {
+        "post_id": 1,
+        "comment_no": 1,
+        "user_id": 2,
+        "posted": "2018-08-27"
+      },
+      {
+        "post_id": 2,
+        "comment_no": 1,
+        "user_id": 4,
+        "posted": "2015-01-27"
+      },
+      {
+        "post_id": 2,
+        "comment_no": 2,
+        "user_id": 2,
+        "posted": "2022-05-11"
+      },
+      {
+        "post_id": 2,
+        "comment_no": 3,
+        "user_id": 3,
+        "posted": "2016-06-13"
+      },
+      {
+        "post_id": 3,
+        "comment_no": 1,
+        "user_id": 1,
+        "posted": "2024-10-08"
+      },
+      {
+        "post_id": 3,
+        "comment_no": 2,
+        "user_id": 4,
+        "posted": "2023-10-27"
+      },
+      {
+        "post_id": 3,
+        "comment_no": 3,
+        "user_id": 3,
+        "posted": "2025-06-18"
+      },
+      {
+        "post_id": 4,
+        "comment_no": 1,
+        "user_id": 4,
+        "posted": "2026-12-04"
+      },
+      {
+        "post_id": 4,
+        "comment_no": 2,
+        "user_id": 3,
+        "posted": "2015-02-04"
+      },
+      {
+        "post_id": 4,
+        "comment_no": 3,
+        "user_id": 5,
+        "posted": "2021-09-06"
+      },
+      {
+        "post_id": 5,
+        "comment_no": 1,
+        "user_id": 2,
+        "posted": "2026-04-04"
+      },
+      {
+        "post_id": 5,
+        "comment_no": 2,
+        "user_id": 1,
+        "posted": "2026-09-20"
+      },
+      {
+        "post_id": 6,
+        "comment_no": 1,
+        "user_id": 1,
+        "posted": "2021-02-08"
+      },
+      {
+        "post_id": 6,
+        "comment_no": 2,
+        "user_id": 1,
+        "posted": "2017-10-03"
+      },
+      {
+        "post_id": 7,
+        "comment_no": 1,
+        "user_id": 1,
+        "posted": "2025-01-24"
+      }
+    ],
+    "Membership": [
+      {
+        "user_id": 1,
+        "group_id": 1,
+        "role": "Lincoln"
+      },
+      {
+        "user_id": 2,
+        "group_id": 6,
+        "role": "Delta"
+      },
+      {
+        "user_id": 3,
+        "group_id": 5,
+        "role": "Oak"
+      },
+      {
+        "user_id": 5,
+        "group_id": 1,
+        "role": "Union"
+      },
+      {
+        "user_id": 5,
+        "group_id": 2,
+        "role": "Liberty"
+      },
+      {
+        "user_id": 5,
+        "group_id": 5,
+        "role": "Harbor"
+      },
+      {
+        "user_id": 5,
+        "group_id": 6,
+        "role": "Summit"
+      },
+      {
+        "user_id": 6,
+        "group_id": 6,
+        "role": "Oak"
+      },
+      {
+        "user_id": 6,
+        "group_id": 7,
+        "role": "River"
+      }
+    ],
+    "Profile": [
+      {
+        "profile_id": 1,
+        "user_id": 3,
+        "city": "Valley"
+      },
+      {
+        "profile_id": 2,
+        "user_id": 1,
+        "city": "Cedar"
+      },
+      {
+        "profile_id": 3,
+        "user_id": 5,
+        "city": "Prairie"
+      },
+      {
+        "profile_id": 4,
+        "user_id": 4,
+        "city": "Prairie"
+      },
+      {
+        "profile_id": 5,
+        "user_id": 2,
+        "city": "Cedar"
+      },
+      {
+        "profile_id": 6,
+        "user_id": 7,
+        "city": "Central"
+      },
+      {
+        "profile_id": 7,
+        "user_id": 6,
+        "city": "Aurora"
+      }
+    ]
+  }
+}

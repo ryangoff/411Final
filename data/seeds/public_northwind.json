@@ -1,0 +1,1056 @@
+{
+  "name": "public_northwind",
+  "entities": {
+    "Category": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "category_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "category_name": {
+          "type": "str",
+          "nullable": true,
+          "unique": true
+        },
+        "description": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "category_id"
+      ]
+    },
+    "Supplier": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "supplier_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "company_name": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "contact_name": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "city": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "country": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "supplier_id"
+      ]
+    },
+    "Product": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "product_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "product_name": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "unit_price": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "units_in_stock": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "discontinued": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "supplier_id": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "category_id": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "product_id"
+      ]
+    },
+    "Customer": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "customer_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        },
+        "company_name": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "contact_name": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "city": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "country": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "customer_code"
+      ]
+    },
+    "Employee": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "employee_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "last_name": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "first_name": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "title": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "hire_date": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "reports_to_employee_id": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "employee_id"
+      ]
+    },
+    "Shipper": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "shipper_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "company_name": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "phone": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "shipper_id"
+      ]
+    },
+    "Orders": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "order_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "order_date": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "shipped_date": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "freight": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "ship_city": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "customer_code": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "employee_id": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "shipper_id": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "order_id"
+      ]
+    },
+    "OrderDetail": {
+      "weak": false,
+      "associative": true,
+      "attributes": {
+        "unit_price": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "quantity": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "discount": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "order_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "product_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "order_id",
+        "product_id"
+      ]
+    },
+    "Region": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "region_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "region_description": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "region_id"
+      ]
+    },
+    "Territory": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "territory_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        },
+        "territory_description": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "region_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "territory_code"
+      ]
+    },
+    "EmployeeTerritory": {
+      "weak": false,
+      "associative": true,
+      "attributes": {
+        "employee_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "territory_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "employee_id",
+        "territory_code"
+      ]
+    }
+  },
+  "relationships": [
+    {
+      "name": "order_detail_orders",
+      "parent": "Orders",
+      "child": "OrderDetail",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "OrderDetail",
+        "columns": [
+          "order_id"
+        ],
+        "ref_table": "Orders",
+        "ref_columns": [
+          "order_id"
+        ]
+      }
+    },
+    {
+      "name": "order_detail_product",
+      "parent": "Product",
+      "child": "OrderDetail",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "OrderDetail",
+        "columns": [
+          "product_id"
+        ],
+        "ref_table": "Product",
+        "ref_columns": [
+          "product_id"
+        ]
+      }
+    },
+    {
+      "name": "employee_territory_employee",
+      "parent": "Employee",
+      "child": "EmployeeTerritory",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "EmployeeTerritory",
+        "columns": [
+          "employee_id"
+        ],
+        "ref_table": "Employee",
+        "ref_columns": [
+          "employee_id"
+        ]
+      }
+    },
+    {
+      "name": "employee_territory_territory",
+      "parent": "Territory",
+      "child": "EmployeeTerritory",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "EmployeeTerritory",
+        "columns": [
+          "territory_code"
+        ],
+        "ref_table": "Territory",
+        "ref_columns": [
+          "territory_code"
+        ]
+      }
+    },
+    {
+      "name": "supplies",
+      "parent": "Supplier",
+      "child": "Product",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "partial",
+      "identifying": false,
+      "fk": {
+        "table": "Product",
+        "columns": [
+          "supplier_id"
+        ],
+        "ref_table": "Supplier",
+        "ref_columns": [
+          "supplier_id"
+        ]
+      }
+    },
+    {
+      "name": "in_category",
+      "parent": "Category",
+      "child": "Product",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "partial",
+      "identifying": false,
+      "fk": {
+        "table": "Product",
+        "columns": [
+          "category_id"
+        ],
+        "ref_table": "Category",
+        "ref_columns": [
+          "category_id"
+        ]
+      }
+    },
+    {
+      "name": "reports_to",
+      "parent": "Employee",
+      "child": "Employee",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "partial",
+      "identifying": false,
+      "fk": {
+        "table": "Employee",
+        "columns": [
+          "reports_to_employee_id"
+        ],
+        "ref_table": "Employee",
+        "ref_columns": [
+          "employee_id"
+        ]
+      }
+    },
+    {
+      "name": "orders_of",
+      "parent": "Customer",
+      "child": "Orders",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "partial",
+      "identifying": false,
+      "fk": {
+        "table": "Orders",
+        "columns": [
+          "customer_code"
+        ],
+        "ref_table": "Customer",
+        "ref_columns": [
+          "customer_code"
+        ]
+      }
+    },
+    {
+      "name": "handled_by",
+      "parent": "Employee",
+      "child": "Orders",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "partial",
+      "identifying": false,
+      "fk": {
+        "table": "Orders",
+        "columns": [
+          "employee_id"
+        ],
+        "ref_table": "Employee",
+        "ref_columns": [
+          "employee_id"
+        ]
+      }
+    },
+    {
+      "name": "ship_via",
+      "parent": "Shipper",
+      "child": "Orders",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "partial",
+      "identifying": false,
+      "fk": {
+        "table": "Orders",
+        "columns": [
+          "shipper_id"
+        ],
+        "ref_table": "Shipper",
+        "ref_columns": [
+          "shipper_id"
+        ]
+      }
+    },
+    {
+      "name": "in_region",
+      "parent": "Region",
+      "child": "Territory",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Territory",
+        "columns": [
+          "region_id"
+        ],
+        "ref_table": "Region",
+        "ref_columns": [
+          "region_id"
+        ]
+      }
+    }
+  ],
+  "data": {
+    "Category": [
+      {
+        "category_id": 1,
+        "category_name": "River Plaza-1",
+        "description": "Cedar"
+      },
+      {
+        "category_id": 2,
+        "category_name": "Central Point-2",
+        "description": "Delta"
+      },
+      {
+        "category_id": 3,
+        "category_name": "Delta Annex-3",
+        "description": "Pioneer"
+      },
+      {
+        "category_id": 4,
+        "category_name": "Cedar Lab-4",
+        "description": "Delta"
+      },
+      {
+        "category_id": 5,
+        "category_name": "Delta Hall-5",
+        "description": "Harbor"
+      },
+      {
+        "category_id": 6,
+        "category_name": "Cedar Depot-6",
+        "description": "Willow"
+      },
+      {
+        "category_id": 7,
+        "category_name": "Summit Depot-7",
+        "description": "Central"
+      }
+    ],
+    "Supplier": [
+      {
+        "supplier_id": 1,
+        "company_name": "Liberty Studio",
+        "contact_name": "Harbor Tower",
+        "city": "Union",
+        "country": "Granite"
+      },
+      {
+        "supplier_id": 2,
+        "company_name": "Maple Lab",
+        "contact_name": "Cedar Lab",
+        "city": "Summit",
+        "country": "Willow"
+      },
+      {
+        "supplier_id": 3,
+        "company_name": "Liberty Annex",
+        "contact_name": "Delta Hall",
+        "city": "Union",
+        "country": "Harbor"
+      },
+      {
+        "supplier_id": 4,
+        "company_name": "Lincoln Point",
+        "contact_name": "Lincoln Lab",
+        "city": "Valley",
+        "country": "Cedar"
+      }
+    ],
+    "Product": [
+      {
+        "product_id": 1,
+        "supplier_id": 2,
+        "category_id": 2,
+        "product_name": "Aurora Center",
+        "unit_price": 544.33,
+        "units_in_stock": 62,
+        "discontinued": 206
+      },
+      {
+        "product_id": 2,
+        "supplier_id": 3,
+        "category_id": 7,
+        "product_name": "Harbor Point",
+        "unit_price": 302.43,
+        "units_in_stock": 322,
+        "discontinued": 418
+      },
+      {
+        "product_id": 3,
+        "supplier_id": 3,
+        "category_id": 4,
+        "product_name": "Liberty Lab",
+        "unit_price": 864.51,
+        "units_in_stock": 377,
+        "discontinued": 307
+      },
+      {
+        "product_id": 4,
+        "supplier_id": null,
+        "category_id": 7,
+        "product_name": "River Center",
+        "unit_price": 237.73,
+        "units_in_stock": 370,
+        "discontinued": 473
+      },
+      {
+        "product_id": 5,
+        "supplier_id": 1,
+        "category_id": 3,
+        "product_name": "River Annex",
+        "unit_price": 257.56,
+        "units_in_stock": 36,
+        "discontinued": 307
+      }
+    ],
+    "Customer": [
+      {
+        "customer_code": "C-01",
+        "company_name": "River Hall",
+        "contact_name": "Prairie Studio",
+        "city": "North",
+        "country": "River"
+      },
+      {
+        "customer_code": "C-02",
+        "company_name": "Pioneer Lab",
+        "contact_name": "Cedar Annex",
+        "city": "Lincoln",
+        "country": "Summit"
+      },
+      {
+        "customer_code": "C-03",
+        "company_name": "Delta Plaza",
+        "contact_name": "Maple Lab",
+        "city": "Delta",
+        "country": "Cedar"
+      },
+      {
+        "customer_code": "C-04",
+        "company_name": "Summit Center",
+        "contact_name": "Valley Plaza",
+        "city": "Union",
+        "country": "North"
+      }
+    ],
+    "Employee": [
+      {
+        "employee_id": 1,
+        "reports_to_employee_id": 4,
+        "last_name": "Dev Garcia",
+        "first_name": "Rosa Olsen",
+        "title": "Valley Lab",
+        "hire_date": "2023-03-01"
+      },
+      {
+        "employee_id": 2,
+        "reports_to_employee_id": 1,
+        "last_name": "Ines Ali",
+        "first_name": "Hiro Brown",
+        "title": "North Tower",
+        "hire_date": "2023-06-18"
+      },
+      {
+        "employee_id": 3,
+        "reports_to_employee_id": 5,
+        "last_name": "Dev Lopez",
+        "first_name": "Omar Chen",
+        "title": "Harbor Depot",
+        "hire_date": "2019-11-17"
+      },
+      {
+        "employee_id": 4,
+        "reports_to_employee_id": null,
+        "last_name": "Noah Ali",
+        "first_name": "Wen Garcia",
+        "title": "Willow Lab",
+        "hire_date": "2016-11-27"
+      },
+      {
+        "employee_id": 5,
+        "reports_to_employee_id": 7,
+        "last_name": "Hiro Chen",
+        "first_name": "Hiro Kim",
+        "title": "Prairie Lab",
+        "hire_date": "2019-09-20"
+      },
+      {
+        "employee_id": 6,
+        "reports_to_employee_id": null,
+        "last_name": "Jamal Smith",
+        "first_name": "Ben Smith",
+        "title": "Aurora Annex",
+        "hire_date": "2018-09-16"
+      },
+      {
+        "employee_id": 7,
+        "reports_to_employee_id": null,
+        "last_name": "Ines Lopez",
+        "first_name": "Noah Smith",
+        "title": "Oak Depot",
+        "hire_date": "2026-01-14"
+      }
+    ],
+    "Shipper": [
+      {
+        "shipper_id": 1,
+        "company_name": "Lincoln Center",
+        "phone": "402-555-1693"
+      },
+      {
+        "shipper_id": 2,
+        "company_name": "Prairie Point",
+        "phone": "402-555-5337"
+      },
+      {
+        "shipper_id": 3,
+        "company_name": "North Annex",
+        "phone": "402-555-5403"
+      },
+      {
+        "shipper_id": 4,
+        "company_name": "Maple Annex",
+        "phone": "402-555-1144"
+      },
+      {
+        "shipper_id": 5,
+        "company_name": "Central House",
+        "phone": "402-555-8901"
+      },
+      {
+        "shipper_id": 6,
+        "company_name": "River Tower",
+        "phone": "402-555-1687"
+      }
+    ],
+    "Orders": [
+      {
+        "order_id": 1,
+        "customer_code": "C-01",
+        "employee_id": 2,
+        "shipper_id": 3,
+        "order_date": "2020-10-02",
+        "shipped_date": "2026-10-01",
+        "freight": 701.84,
+        "ship_city": "Oak"
+      },
+      {
+        "order_id": 2,
+        "customer_code": "C-03",
+        "employee_id": 1,
+        "shipper_id": 4,
+        "order_date": "2018-07-04",
+        "shipped_date": "2018-05-03",
+        "freight": 504.61,
+        "ship_city": "Willow"
+      },
+      {
+        "order_id": 3,
+        "customer_code": "C-04",
+        "employee_id": 4,
+        "shipper_id": 6,
+        "order_date": "2019-04-07",
+        "shipped_date": "2019-02-20",
+        "freight": 463.73,
+        "ship_city": "Aurora"
+      },
+      {
+        "order_id": 4,
+        "customer_code": "C-04",
+        "employee_id": null,
+        "shipper_id": 5,
+        "order_date": "2016-04-07",
+        "shipped_date": "2022-11-02",
+        "freight": 469.18,
+        "ship_city": "Delta"
+      },
+      {
+        "order_id": 5,
+        "customer_code": null,
+        "employee_id": null,
+        "shipper_id": null,
+        "order_date": "2015-04-22",
+        "shipped_date": "2023-06-11",
+        "freight": 431.39,
+        "ship_city": "Aurora"
+      },
+      {
+        "order_id": 6,
+        "customer_code": null,
+        "employee_id": 5,
+        "shipper_id": 6,
+        "order_date": "2020-09-23",
+        "shipped_date": "2023-03-25",
+        "freight": 151.72,
+        "ship_city": "Harbor"
+      },
+      {
+        "order_id": 7,
+        "customer_code": "C-03",
+        "employee_id": 7,
+        "shipper_id": 3,
+        "order_date": "2015-06-26",
+        "shipped_date": "2016-11-19",
+        "freight": 512.88,
+        "ship_city": "Liberty"
+      },
+      {
+        "order_id": 8,
+        "customer_code": "C-03",
+        "employee_id": 3,
+        "shipper_id": null,
+        "order_date": "2021-09-05",
+        "shipped_date": "2026-03-05",
+        "freight": 866.92,
+        "ship_city": "Valley"
+      }
+    ],
+    "OrderDetail": [
+      {
+        "order_id": 2,
+        "product_id": 3,
+        "unit_price": 607.85,
+        "quantity": 442,
+        "discount": 233.3
+      },
+      {
+        "order_id": 2,
+        "product_id": 4,
+        "unit_price": 998.17,
+        "quantity": 223,
+        "discount": 134.29
+      },
+      {
+        "order_id": 3,
+        "product_id": 1,
+        "unit_price": 743.43,
+        "quantity": 320,
+        "discount": 557.87
+      },
+      {
+        "order_id": 4,
+        "product_id": 3,
+        "unit_price": 219.8,
+        "quantity": 81,
+        "discount": 70.47
+      },
+      {
+        "order_id": 5,
+        "product_id": 2,
+        "unit_price": 806.61,
+        "quantity": 47,
+        "discount": 528.26
+      },
+      {
+        "order_id": 5,
+        "product_id": 4,
+        "unit_price": 120.98,
+        "quantity": 2,
+        "discount": 311.48
+      },
+      {
+        "order_id": 6,
+        "product_id": 1,
+        "unit_price": 921.26,
+        "quantity": 461,
+        "discount": 92.46
+      },
+      {
+        "order_id": 6,
+        "product_id": 2,
+        "unit_price": 305.29,
+        "quantity": 236,
+        "discount": 65.84
+      },
+      {
+        "order_id": 8,
+        "product_id": 1,
+        "unit_price": 109.94,
+        "quantity": 217,
+        "discount": 756.5
+      },
+      {
+        "order_id": 8,
+        "product_id": 3,
+        "unit_price": 207.04,
+        "quantity": 231,
+        "discount": 489.38
+      }
+    ],
+    "Region": [
+      {
+        "region_id": 1,
+        "region_description": "River"
+      },
+      {
+        "region_id": 2,
+        "region_description": "Aurora"
+      },
+      {
+        "region_id": 3,
+        "region_description": "Valley"
+      },
+      {
+        "region_id": 4,
+        "region_description": "Pioneer"
+      },
+      {
+        "region_id": 5,
+        "region_description": "Liberty"
+      },
+      {
+        "region_id": 6,
+        "region_description": "Lincoln"
+      },
+      {
+        "region_id": 7,
+        "region_description": "Liberty"
+      }
+    ],
+    "Territory": [
+      {
+        "territory_code": "T-01",
+        "region_id": 1,
+        "territory_description": "Granite"
+      },
+      {
+        "territory_code": "T-02",
+        "region_id": 6,
+        "territory_description": "Pioneer"
+      },
+      {
+        "territory_code": "T-03",
+        "region_id": 6,
+        "territory_description": "North"
+      },
+      {
+        "territory_code": "T-04",
+        "region_id": 4,
+        "territory_description": "Cedar"
+      },
+      {
+        "territory_code": "T-05",
+        "region_id": 7,
+        "territory_description": "North"
+      },
+      {
+        "territory_code": "T-06",
+        "region_id": 2,
+        "territory_description": "Prairie"
+      }
+    ],
+    "EmployeeTerritory": [
+      {
+        "employee_id": 2,
+        "territory_code": "T-04"
+      },
+      {
+        "employee_id": 3,
+        "territory_code": "T-06"
+      },
+      {
+        "employee_id": 4,
+        "territory_code": "T-02"
+      },
+      {
+        "employee_id": 4,
+        "territory_code": "T-03"
+      },
+      {
+        "employee_id": 5,
+        "territory_code": "T-05"
+      },
+      {
+        "employee_id": 6,
+        "territory_code": "T-04"
+      },
+      {
+        "employee_id": 6,
+        "territory_code": "T-05"
+      },
+      {
+        "employee_id": 7,
+        "territory_code": "T-02"
+      },
+      {
+        "employee_id": 7,
+        "territory_code": "T-03"
+      },
+      {
+        "employee_id": 7,
+        "territory_code": "T-06"
+      }
+    ]
+  }
+}

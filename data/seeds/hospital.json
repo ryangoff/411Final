@@ -1,0 +1,640 @@
+{
+  "name": "hospital",
+  "entities": {
+    "Ward": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "ward_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        },
+        "ward_name": {
+          "type": "str",
+          "nullable": true,
+          "unique": true
+        },
+        "floor": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "physician_id": {
+          "type": "int",
+          "nullable": true,
+          "unique": true
+        }
+      },
+      "primary_key": [
+        "ward_code"
+      ]
+    },
+    "Physician": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "physician_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "name": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "specialty": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "phone": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "ward_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "physician_id"
+      ]
+    },
+    "Patient": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "mrn": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        },
+        "name": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "birth_date": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "physician_id": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "mrn"
+      ]
+    },
+    "Bed": {
+      "weak": true,
+      "associative": false,
+      "attributes": {
+        "bed_no": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "bed_type": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "ward_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "ward_code",
+        "bed_no"
+      ]
+    },
+    "Admission": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "admission_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "admitted_on": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "reason": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "mrn": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        },
+        "ward_code": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "bed_no": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "admission_id"
+      ]
+    },
+    "Treats": {
+      "weak": false,
+      "associative": true,
+      "attributes": {
+        "since": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "physician_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "mrn": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "physician_id",
+        "mrn"
+      ]
+    }
+  },
+  "relationships": [
+    {
+      "name": "contains_bed",
+      "parent": "Ward",
+      "child": "Bed",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": true,
+      "fk": {
+        "table": "Bed",
+        "columns": [
+          "ward_code"
+        ],
+        "ref_table": "Ward",
+        "ref_columns": [
+          "ward_code"
+        ]
+      }
+    },
+    {
+      "name": "treats_physician",
+      "parent": "Physician",
+      "child": "Treats",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Treats",
+        "columns": [
+          "physician_id"
+        ],
+        "ref_table": "Physician",
+        "ref_columns": [
+          "physician_id"
+        ]
+      }
+    },
+    {
+      "name": "treats_patient",
+      "parent": "Patient",
+      "child": "Treats",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Treats",
+        "columns": [
+          "mrn"
+        ],
+        "ref_table": "Patient",
+        "ref_columns": [
+          "mrn"
+        ]
+      }
+    },
+    {
+      "name": "staffs",
+      "parent": "Ward",
+      "child": "Physician",
+      "cardinality": "1:N",
+      "parent_participation": "total",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Physician",
+        "columns": [
+          "ward_code"
+        ],
+        "ref_table": "Ward",
+        "ref_columns": [
+          "ward_code"
+        ]
+      }
+    },
+    {
+      "name": "admitted",
+      "parent": "Patient",
+      "child": "Admission",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Admission",
+        "columns": [
+          "mrn"
+        ],
+        "ref_table": "Patient",
+        "ref_columns": [
+          "mrn"
+        ]
+      }
+    },
+    {
+      "name": "assigned_bed",
+      "parent": "Bed",
+      "child": "Admission",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "partial",
+      "identifying": false,
+      "fk": {
+        "table": "Admission",
+        "columns": [
+          "ward_code",
+          "bed_no"
+        ],
+        "ref_table": "Bed",
+        "ref_columns": [
+          "ward_code",
+          "bed_no"
+        ]
+      }
+    },
+    {
+      "name": "primary_care",
+      "parent": "Physician",
+      "child": "Patient",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "partial",
+      "identifying": false,
+      "fk": {
+        "table": "Patient",
+        "columns": [
+          "physician_id"
+        ],
+        "ref_table": "Physician",
+        "ref_columns": [
+          "physician_id"
+        ]
+      }
+    },
+    {
+      "name": "heads",
+      "parent": "Physician",
+      "child": "Ward",
+      "cardinality": "1:1",
+      "parent_participation": "partial",
+      "child_participation": "partial",
+      "identifying": false,
+      "fk": {
+        "table": "Ward",
+        "columns": [
+          "physician_id"
+        ],
+        "ref_table": "Physician",
+        "ref_columns": [
+          "physician_id"
+        ]
+      }
+    }
+  ],
+  "data": {
+    "Ward": [
+      {
+        "ward_code": "W-01",
+        "physician_id": 2,
+        "ward_name": "Maple Center-1",
+        "floor": 282
+      },
+      {
+        "ward_code": "W-02",
+        "physician_id": 5,
+        "ward_name": "Lincoln Plaza-2",
+        "floor": 337
+      },
+      {
+        "ward_code": "W-03",
+        "physician_id": 7,
+        "ward_name": "Delta Plaza-3",
+        "floor": 130
+      },
+      {
+        "ward_code": "W-04",
+        "physician_id": 3,
+        "ward_name": "Granite Tower-4",
+        "floor": 55
+      },
+      {
+        "ward_code": "W-05",
+        "physician_id": 4,
+        "ward_name": "Delta Studio-5",
+        "floor": 129
+      },
+      {
+        "ward_code": "W-06",
+        "physician_id": 6,
+        "ward_name": "Lincoln House-6",
+        "floor": 294
+      },
+      {
+        "ward_code": "W-07",
+        "physician_id": 1,
+        "ward_name": "Summit Studio-7",
+        "floor": 391
+      }
+    ],
+    "Physician": [
+      {
+        "physician_id": 1,
+        "ward_code": "W-04",
+        "name": "Hiro Brown",
+        "specialty": "Central",
+        "phone": "402-555-6423"
+      },
+      {
+        "physician_id": 2,
+        "ward_code": "W-06",
+        "name": "Ben Garcia",
+        "specialty": "Willow",
+        "phone": "402-555-9141"
+      },
+      {
+        "physician_id": 3,
+        "ward_code": "W-01",
+        "name": "Uma Chen",
+        "specialty": "Aurora",
+        "phone": "402-555-3313"
+      },
+      {
+        "physician_id": 4,
+        "ward_code": "W-02",
+        "name": "Omar Nguyen",
+        "specialty": "Summit",
+        "phone": "402-555-8048"
+      },
+      {
+        "physician_id": 5,
+        "ward_code": "W-05",
+        "name": "Farid Nguyen",
+        "specialty": "Central",
+        "phone": "402-555-5953"
+      },
+      {
+        "physician_id": 6,
+        "ward_code": "W-03",
+        "name": "Jamal Ali",
+        "specialty": "Granite",
+        "phone": "402-555-8985"
+      },
+      {
+        "physician_id": 7,
+        "ward_code": "W-07",
+        "name": "Chloe Nguyen",
+        "specialty": "Prairie",
+        "phone": "402-555-7203"
+      }
+    ],
+    "Patient": [
+      {
+        "mrn": "P-01",
+        "physician_id": 4,
+        "name": "Jamal Olsen",
+        "birth_date": "2015-06-28"
+      },
+      {
+        "mrn": "P-02",
+        "physician_id": 5,
+        "name": "Grace Nguyen",
+        "birth_date": "2016-08-24"
+      },
+      {
+        "mrn": "P-03",
+        "physician_id": 7,
+        "name": "Grace Kim",
+        "birth_date": "2025-01-22"
+      },
+      {
+        "mrn": "P-04",
+        "physician_id": 6,
+        "name": "Hiro Nguyen",
+        "birth_date": "2018-10-23"
+      },
+      {
+        "mrn": "P-05",
+        "physician_id": 6,
+        "name": "Elena Kim",
+        "birth_date": "2017-02-18"
+      },
+      {
+        "mrn": "P-06",
+        "physician_id": 2,
+        "name": "Tara Garcia",
+        "birth_date": "2022-06-28"
+      },
+      {
+        "mrn": "P-07",
+        "physician_id": 1,
+        "name": "Victor Olsen",
+        "birth_date": "2019-07-15"
+      },
+      {
+        "mrn": "P-08",
+        "physician_id": 4,
+        "name": "Maya Garcia",
+        "birth_date": "2016-08-23"
+      }
+    ],
+    "Bed": [
+      {
+        "ward_code": "W-01",
+        "bed_no": 1,
+        "bed_type": "Lincoln"
+      },
+      {
+        "ward_code": "W-01",
+        "bed_no": 2,
+        "bed_type": "Oak"
+      },
+      {
+        "ward_code": "W-02",
+        "bed_no": 1,
+        "bed_type": "Delta"
+      },
+      {
+        "ward_code": "W-03",
+        "bed_no": 1,
+        "bed_type": "Maple"
+      },
+      {
+        "ward_code": "W-03",
+        "bed_no": 2,
+        "bed_type": "Delta"
+      },
+      {
+        "ward_code": "W-03",
+        "bed_no": 3,
+        "bed_type": "Valley"
+      },
+      {
+        "ward_code": "W-04",
+        "bed_no": 1,
+        "bed_type": "Pioneer"
+      },
+      {
+        "ward_code": "W-05",
+        "bed_no": 1,
+        "bed_type": "Liberty"
+      },
+      {
+        "ward_code": "W-06",
+        "bed_no": 1,
+        "bed_type": "Harbor"
+      },
+      {
+        "ward_code": "W-07",
+        "bed_no": 1,
+        "bed_type": "Summit"
+      }
+    ],
+    "Admission": [
+      {
+        "admission_id": 1,
+        "mrn": "P-04",
+        "ward_code": "W-06",
+        "bed_no": 1,
+        "admitted_on": "2021-06-25",
+        "reason": "Cedar"
+      },
+      {
+        "admission_id": 2,
+        "mrn": "P-01",
+        "ward_code": "W-01",
+        "bed_no": 2,
+        "admitted_on": "2017-01-02",
+        "reason": "Aurora"
+      },
+      {
+        "admission_id": 3,
+        "mrn": "P-06",
+        "ward_code": "W-03",
+        "bed_no": 2,
+        "admitted_on": "2016-05-28",
+        "reason": "Prairie"
+      },
+      {
+        "admission_id": 4,
+        "mrn": "P-06",
+        "ward_code": "W-03",
+        "bed_no": 3,
+        "admitted_on": "2017-06-16",
+        "reason": "North"
+      },
+      {
+        "admission_id": 5,
+        "mrn": "P-03",
+        "ward_code": "W-03",
+        "bed_no": 2,
+        "admitted_on": "2019-09-26",
+        "reason": "Granite"
+      }
+    ],
+    "Treats": [
+      {
+        "physician_id": 1,
+        "mrn": "P-04",
+        "since": "2023-11-01"
+      },
+      {
+        "physician_id": 1,
+        "mrn": "P-07",
+        "since": "2015-09-13"
+      },
+      {
+        "physician_id": 2,
+        "mrn": "P-02",
+        "since": "2025-12-22"
+      },
+      {
+        "physician_id": 3,
+        "mrn": "P-01",
+        "since": "2022-07-04"
+      },
+      {
+        "physician_id": 4,
+        "mrn": "P-04",
+        "since": "2018-05-04"
+      },
+      {
+        "physician_id": 5,
+        "mrn": "P-02",
+        "since": "2024-12-25"
+      },
+      {
+        "physician_id": 6,
+        "mrn": "P-02",
+        "since": "2021-01-18"
+      },
+      {
+        "physician_id": 6,
+        "mrn": "P-04",
+        "since": "2021-07-20"
+      },
+      {
+        "physician_id": 6,
+        "mrn": "P-06",
+        "since": "2015-12-24"
+      },
+      {
+        "physician_id": 7,
+        "mrn": "P-07",
+        "since": "2023-01-23"
+      },
+      {
+        "physician_id": 7,
+        "mrn": "P-08",
+        "since": "2023-04-12"
+      }
+    ]
+  }
+}

@@ -1,0 +1,548 @@
+{
+  "name": "synthetic_039",
+  "entities": {
+    "Shipment": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "shipment_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        },
+        "weight": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "status": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "rating": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "shipment_code"
+      ]
+    },
+    "Sensor": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "sensor_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        },
+        "score": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "priority": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "shipment_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "sensor_code"
+      ]
+    },
+    "Album": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "album_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "created_on": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "status": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "sensor_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "album_id"
+      ]
+    },
+    "Plot": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "plot_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "duration": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "code_name": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "shipment_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "plot_id"
+      ]
+    },
+    "Route": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "route_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "price": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "city": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "due_date": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "plot_id": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "route_id"
+      ]
+    },
+    "PlotItem": {
+      "weak": true,
+      "associative": false,
+      "attributes": {
+        "item_no": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        },
+        "note": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "amount": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "plot_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "plot_id",
+        "item_no"
+      ]
+    }
+  },
+  "relationships": [
+    {
+      "name": "has_plot_item",
+      "parent": "Plot",
+      "child": "PlotItem",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": true,
+      "fk": {
+        "table": "PlotItem",
+        "columns": [
+          "plot_id"
+        ],
+        "ref_table": "Plot",
+        "ref_columns": [
+          "plot_id"
+        ]
+      }
+    },
+    {
+      "name": "shipment_sensor",
+      "parent": "Shipment",
+      "child": "Sensor",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Sensor",
+        "columns": [
+          "shipment_code"
+        ],
+        "ref_table": "Shipment",
+        "ref_columns": [
+          "shipment_code"
+        ]
+      }
+    },
+    {
+      "name": "sensor_album",
+      "parent": "Sensor",
+      "child": "Album",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Album",
+        "columns": [
+          "sensor_code"
+        ],
+        "ref_table": "Sensor",
+        "ref_columns": [
+          "sensor_code"
+        ]
+      }
+    },
+    {
+      "name": "shipment_plot",
+      "parent": "Shipment",
+      "child": "Plot",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Plot",
+        "columns": [
+          "shipment_code"
+        ],
+        "ref_table": "Shipment",
+        "ref_columns": [
+          "shipment_code"
+        ]
+      }
+    },
+    {
+      "name": "plot_route",
+      "parent": "Plot",
+      "child": "Route",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "partial",
+      "identifying": false,
+      "fk": {
+        "table": "Route",
+        "columns": [
+          "plot_id"
+        ],
+        "ref_table": "Plot",
+        "ref_columns": [
+          "plot_id"
+        ]
+      }
+    }
+  ],
+  "data": {
+    "Shipment": [
+      {
+        "shipment_code": "S-01",
+        "weight": 963.08,
+        "status": "Central",
+        "rating": 427
+      },
+      {
+        "shipment_code": "S-02",
+        "weight": 648.58,
+        "status": "Maple",
+        "rating": 117
+      },
+      {
+        "shipment_code": "S-03",
+        "weight": 808.27,
+        "status": "Maple",
+        "rating": 202
+      },
+      {
+        "shipment_code": "S-04",
+        "weight": 87.28,
+        "status": "Harbor",
+        "rating": 427
+      },
+      {
+        "shipment_code": "S-05",
+        "weight": 491.97,
+        "status": "Pioneer",
+        "rating": 125
+      }
+    ],
+    "Sensor": [
+      {
+        "sensor_code": "S-01",
+        "shipment_code": "S-03",
+        "score": 521.2,
+        "priority": 340
+      },
+      {
+        "sensor_code": "S-02",
+        "shipment_code": "S-05",
+        "score": 664.28,
+        "priority": 27
+      },
+      {
+        "sensor_code": "S-03",
+        "shipment_code": "S-04",
+        "score": 480.15,
+        "priority": 447
+      },
+      {
+        "sensor_code": "S-04",
+        "shipment_code": "S-05",
+        "score": 454.94,
+        "priority": 70
+      },
+      {
+        "sensor_code": "S-05",
+        "shipment_code": "S-04",
+        "score": 622.26,
+        "priority": 375
+      }
+    ],
+    "Album": [
+      {
+        "album_id": 1,
+        "sensor_code": "S-01",
+        "created_on": "2025-02-14",
+        "status": "Union"
+      },
+      {
+        "album_id": 2,
+        "sensor_code": "S-03",
+        "created_on": "2017-03-12",
+        "status": "Oak"
+      },
+      {
+        "album_id": 3,
+        "sensor_code": "S-01",
+        "created_on": "2024-09-28",
+        "status": "Central"
+      },
+      {
+        "album_id": 4,
+        "sensor_code": "S-01",
+        "created_on": "2021-12-18",
+        "status": "Granite"
+      },
+      {
+        "album_id": 5,
+        "sensor_code": "S-05",
+        "created_on": "2019-02-14",
+        "status": "Aurora"
+      },
+      {
+        "album_id": 6,
+        "sensor_code": "S-05",
+        "created_on": "2022-09-07",
+        "status": "Union"
+      },
+      {
+        "album_id": 7,
+        "sensor_code": "S-02",
+        "created_on": "2021-09-22",
+        "status": "Aurora"
+      }
+    ],
+    "Plot": [
+      {
+        "plot_id": 1,
+        "shipment_code": "S-02",
+        "duration": 442,
+        "code_name": "River Studio"
+      },
+      {
+        "plot_id": 2,
+        "shipment_code": "S-02",
+        "duration": 211,
+        "code_name": "Prairie House"
+      },
+      {
+        "plot_id": 3,
+        "shipment_code": "S-01",
+        "duration": 367,
+        "code_name": "Liberty Hall"
+      },
+      {
+        "plot_id": 4,
+        "shipment_code": "S-04",
+        "duration": 417,
+        "code_name": "Maple Center"
+      },
+      {
+        "plot_id": 5,
+        "shipment_code": "S-05",
+        "duration": 179,
+        "code_name": "Aurora Center"
+      },
+      {
+        "plot_id": 6,
+        "shipment_code": "S-04",
+        "duration": 160,
+        "code_name": "Granite Studio"
+      }
+    ],
+    "Route": [
+      {
+        "route_id": 1,
+        "plot_id": null,
+        "price": 810.13,
+        "city": "Harbor",
+        "due_date": "2025-03-13"
+      },
+      {
+        "route_id": 2,
+        "plot_id": null,
+        "price": 680.77,
+        "city": "Lincoln",
+        "due_date": "2022-10-10"
+      },
+      {
+        "route_id": 3,
+        "plot_id": 4,
+        "price": 141.33,
+        "city": "River",
+        "due_date": "2015-10-01"
+      },
+      {
+        "route_id": 4,
+        "plot_id": 4,
+        "price": 54.73,
+        "city": "Prairie",
+        "due_date": "2025-01-21"
+      },
+      {
+        "route_id": 5,
+        "plot_id": null,
+        "price": 35.68,
+        "city": "River",
+        "due_date": "2018-08-14"
+      },
+      {
+        "route_id": 6,
+        "plot_id": 5,
+        "price": 378.7,
+        "city": "River",
+        "due_date": "2025-03-04"
+      }
+    ],
+    "PlotItem": [
+      {
+        "plot_id": 1,
+        "item_no": "A",
+        "note": "Prairie",
+        "amount": 452.89
+      },
+      {
+        "plot_id": 1,
+        "item_no": "B",
+        "note": "Delta",
+        "amount": 408.33
+      },
+      {
+        "plot_id": 2,
+        "item_no": "A",
+        "note": "Granite",
+        "amount": 257.21
+      },
+      {
+        "plot_id": 2,
+        "item_no": "B",
+        "note": "Willow",
+        "amount": 825.86
+      },
+      {
+        "plot_id": 3,
+        "item_no": "A",
+        "note": "Harbor",
+        "amount": 615.57
+      },
+      {
+        "plot_id": 3,
+        "item_no": "B",
+        "note": "Cedar",
+        "amount": 988.06
+      },
+      {
+        "plot_id": 3,
+        "item_no": "C",
+        "note": "Prairie",
+        "amount": 366.85
+      },
+      {
+        "plot_id": 4,
+        "item_no": "A",
+        "note": "Summit",
+        "amount": 698.86
+      },
+      {
+        "plot_id": 4,
+        "item_no": "B",
+        "note": "Summit",
+        "amount": 336.72
+      },
+      {
+        "plot_id": 4,
+        "item_no": "C",
+        "note": "Pioneer",
+        "amount": 880.42
+      },
+      {
+        "plot_id": 5,
+        "item_no": "A",
+        "note": "Cedar",
+        "amount": 955.98
+      },
+      {
+        "plot_id": 6,
+        "item_no": "A",
+        "note": "Union",
+        "amount": 643.88
+      }
+    ]
+  }
+}

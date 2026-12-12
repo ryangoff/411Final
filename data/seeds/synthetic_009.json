@@ -1,0 +1,556 @@
+{
+  "name": "synthetic_009",
+  "entities": {
+    "Supplier": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "supplier_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "price": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "due_date": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "supplier_id"
+      ]
+    },
+    "Project": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "project_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "weight": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "created_on": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "priority": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "supplier_id": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "project_id"
+      ]
+    },
+    "Sensor": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "sensor_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        },
+        "cost": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "phone": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "project_id": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "sensor_code"
+      ]
+    },
+    "Clinic": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "clinic_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "duration": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "weight": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "supplier_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "clinic_id"
+      ]
+    },
+    "Vendor": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "vendor_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        },
+        "phone": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "cost": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "start_date": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "clinic_id": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "vendor_code"
+      ]
+    },
+    "VendorSupplierLink": {
+      "weak": false,
+      "associative": true,
+      "attributes": {
+        "since": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "vendor_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        },
+        "supplier_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "vendor_code",
+        "supplier_id"
+      ]
+    }
+  },
+  "relationships": [
+    {
+      "name": "vendor_supplier_link_vendor",
+      "parent": "Vendor",
+      "child": "VendorSupplierLink",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "VendorSupplierLink",
+        "columns": [
+          "vendor_code"
+        ],
+        "ref_table": "Vendor",
+        "ref_columns": [
+          "vendor_code"
+        ]
+      }
+    },
+    {
+      "name": "vendor_supplier_link_supplier",
+      "parent": "Supplier",
+      "child": "VendorSupplierLink",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "VendorSupplierLink",
+        "columns": [
+          "supplier_id"
+        ],
+        "ref_table": "Supplier",
+        "ref_columns": [
+          "supplier_id"
+        ]
+      }
+    },
+    {
+      "name": "supplier_project",
+      "parent": "Supplier",
+      "child": "Project",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "partial",
+      "identifying": false,
+      "fk": {
+        "table": "Project",
+        "columns": [
+          "supplier_id"
+        ],
+        "ref_table": "Supplier",
+        "ref_columns": [
+          "supplier_id"
+        ]
+      }
+    },
+    {
+      "name": "project_sensor",
+      "parent": "Project",
+      "child": "Sensor",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "partial",
+      "identifying": false,
+      "fk": {
+        "table": "Sensor",
+        "columns": [
+          "project_id"
+        ],
+        "ref_table": "Project",
+        "ref_columns": [
+          "project_id"
+        ]
+      }
+    },
+    {
+      "name": "supplier_clinic",
+      "parent": "Supplier",
+      "child": "Clinic",
+      "cardinality": "1:N",
+      "parent_participation": "total",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Clinic",
+        "columns": [
+          "supplier_id"
+        ],
+        "ref_table": "Supplier",
+        "ref_columns": [
+          "supplier_id"
+        ]
+      }
+    },
+    {
+      "name": "clinic_vendor",
+      "parent": "Clinic",
+      "child": "Vendor",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "partial",
+      "identifying": false,
+      "fk": {
+        "table": "Vendor",
+        "columns": [
+          "clinic_id"
+        ],
+        "ref_table": "Clinic",
+        "ref_columns": [
+          "clinic_id"
+        ]
+      }
+    }
+  ],
+  "data": {
+    "Supplier": [
+      {
+        "supplier_id": 1,
+        "price": 516.97,
+        "due_date": "2019-01-19"
+      },
+      {
+        "supplier_id": 2,
+        "price": 613.89,
+        "due_date": "2026-08-11"
+      },
+      {
+        "supplier_id": 3,
+        "price": 545.97,
+        "due_date": "2023-03-03"
+      },
+      {
+        "supplier_id": 4,
+        "price": 965.44,
+        "due_date": "2019-04-03"
+      },
+      {
+        "supplier_id": 5,
+        "price": 465.17,
+        "due_date": "2025-07-08"
+      }
+    ],
+    "Project": [
+      {
+        "project_id": 1,
+        "supplier_id": 5,
+        "weight": 571.72,
+        "created_on": "2025-11-15",
+        "priority": 445
+      },
+      {
+        "project_id": 2,
+        "supplier_id": 1,
+        "weight": 812.32,
+        "created_on": "2026-11-02",
+        "priority": 174
+      },
+      {
+        "project_id": 3,
+        "supplier_id": 3,
+        "weight": 506.29,
+        "created_on": "2025-01-03",
+        "priority": 169
+      },
+      {
+        "project_id": 4,
+        "supplier_id": null,
+        "weight": 963.04,
+        "created_on": "2021-10-08",
+        "priority": 323
+      },
+      {
+        "project_id": 5,
+        "supplier_id": 4,
+        "weight": 369.23,
+        "created_on": "2021-12-19",
+        "priority": 31
+      },
+      {
+        "project_id": 6,
+        "supplier_id": 1,
+        "weight": 966.6,
+        "created_on": "2019-03-12",
+        "priority": 407
+      },
+      {
+        "project_id": 7,
+        "supplier_id": null,
+        "weight": 969.87,
+        "created_on": "2016-12-03",
+        "priority": 75
+      },
+      {
+        "project_id": 8,
+        "supplier_id": 1,
+        "weight": 69.58,
+        "created_on": "2021-04-10",
+        "priority": 46
+      }
+    ],
+    "Sensor": [
+      {
+        "sensor_code": "S-01",
+        "project_id": 2,
+        "cost": 500.66,
+        "phone": "402-555-7672"
+      },
+      {
+        "sensor_code": "S-02",
+        "project_id": 6,
+        "cost": 578.33,
+        "phone": "402-555-6093"
+      },
+      {
+        "sensor_code": "S-03",
+        "project_id": 6,
+        "cost": 753.16,
+        "phone": "402-555-2958"
+      },
+      {
+        "sensor_code": "S-04",
+        "project_id": 3,
+        "cost": 407.96,
+        "phone": "402-555-1612"
+      },
+      {
+        "sensor_code": "S-05",
+        "project_id": 4,
+        "cost": 874.98,
+        "phone": "402-555-2163"
+      },
+      {
+        "sensor_code": "S-06",
+        "project_id": null,
+        "cost": 598.86,
+        "phone": "402-555-2335"
+      },
+      {
+        "sensor_code": "S-07",
+        "project_id": 6,
+        "cost": 256.11,
+        "phone": "402-555-2865"
+      },
+      {
+        "sensor_code": "S-08",
+        "project_id": 5,
+        "cost": 359.14,
+        "phone": "402-555-1539"
+      }
+    ],
+    "Clinic": [
+      {
+        "clinic_id": 1,
+        "supplier_id": 3,
+        "duration": 440,
+        "weight": 189.87
+      },
+      {
+        "clinic_id": 2,
+        "supplier_id": 4,
+        "duration": 335,
+        "weight": 488.16
+      },
+      {
+        "clinic_id": 3,
+        "supplier_id": 1,
+        "duration": 223,
+        "weight": 324.0
+      },
+      {
+        "clinic_id": 4,
+        "supplier_id": 2,
+        "duration": 73,
+        "weight": 525.43
+      },
+      {
+        "clinic_id": 5,
+        "supplier_id": 1,
+        "duration": 439,
+        "weight": 644.67
+      },
+      {
+        "clinic_id": 6,
+        "supplier_id": 5,
+        "duration": 424,
+        "weight": 420.5
+      },
+      {
+        "clinic_id": 7,
+        "supplier_id": 5,
+        "duration": 451,
+        "weight": 927.23
+      }
+    ],
+    "Vendor": [
+      {
+        "vendor_code": "V-01",
+        "clinic_id": null,
+        "phone": "402-555-2457",
+        "cost": 552.08,
+        "start_date": "2016-08-04"
+      },
+      {
+        "vendor_code": "V-02",
+        "clinic_id": 3,
+        "phone": "402-555-9378",
+        "cost": 725.28,
+        "start_date": "2022-01-23"
+      },
+      {
+        "vendor_code": "V-03",
+        "clinic_id": null,
+        "phone": "402-555-1777",
+        "cost": 761.57,
+        "start_date": "2020-05-10"
+      },
+      {
+        "vendor_code": "V-04",
+        "clinic_id": 7,
+        "phone": "402-555-9772",
+        "cost": 404.79,
+        "start_date": "2020-10-08"
+      },
+      {
+        "vendor_code": "V-05",
+        "clinic_id": null,
+        "phone": "402-555-7432",
+        "cost": 23.89,
+        "start_date": "2022-12-24"
+      }
+    ],
+    "VendorSupplierLink": [
+      {
+        "vendor_code": "V-01",
+        "supplier_id": 2,
+        "since": "2021-05-16"
+      },
+      {
+        "vendor_code": "V-01",
+        "supplier_id": 5,
+        "since": "2016-08-21"
+      },
+      {
+        "vendor_code": "V-02",
+        "supplier_id": 1,
+        "since": "2023-02-25"
+      },
+      {
+        "vendor_code": "V-02",
+        "supplier_id": 2,
+        "since": "2025-12-02"
+      },
+      {
+        "vendor_code": "V-02",
+        "supplier_id": 4,
+        "since": "2022-03-26"
+      },
+      {
+        "vendor_code": "V-03",
+        "supplier_id": 1,
+        "since": "2020-08-17"
+      },
+      {
+        "vendor_code": "V-04",
+        "supplier_id": 3,
+        "since": "2015-11-04"
+      },
+      {
+        "vendor_code": "V-05",
+        "supplier_id": 2,
+        "since": "2025-01-23"
+      }
+    ]
+  }
+}

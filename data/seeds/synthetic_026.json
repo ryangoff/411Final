@@ -1,0 +1,863 @@
+{
+  "name": "synthetic_026",
+  "entities": {
+    "Supplier": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "supplier_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "start_date": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "rating": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "supplier_id"
+      ]
+    },
+    "Team": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "team_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "code_name": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "weight": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "supplier_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "team_id"
+      ]
+    },
+    "Ticket": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "ticket_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "title": {
+          "type": "str",
+          "nullable": true,
+          "unique": true
+        },
+        "price": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "team_id": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "ticket_id"
+      ]
+    },
+    "Album": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "album_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "phone": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "priority": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "supplier_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "album_id"
+      ]
+    },
+    "Clerk": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "clerk_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "rating": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "weight": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "team_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "supplier_id": {
+          "type": "int",
+          "nullable": true,
+          "unique": true
+        }
+      },
+      "primary_key": [
+        "clerk_id"
+      ]
+    },
+    "Member": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "member_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        },
+        "status": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "cost": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "clerk_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "member_code"
+      ]
+    },
+    "Policy": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "policy_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "due_date": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "quantity": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "cost": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "ticket_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "policy_id"
+      ]
+    },
+    "SupplierItem": {
+      "weak": true,
+      "associative": false,
+      "attributes": {
+        "item_no": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "note": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "amount": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "supplier_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "supplier_id",
+        "item_no"
+      ]
+    },
+    "TicketClerkLink": {
+      "weak": false,
+      "associative": true,
+      "attributes": {
+        "since": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "ticket_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "clerk_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "ticket_id",
+        "clerk_id"
+      ]
+    }
+  },
+  "relationships": [
+    {
+      "name": "has_supplier_item",
+      "parent": "Supplier",
+      "child": "SupplierItem",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": true,
+      "fk": {
+        "table": "SupplierItem",
+        "columns": [
+          "supplier_id"
+        ],
+        "ref_table": "Supplier",
+        "ref_columns": [
+          "supplier_id"
+        ]
+      }
+    },
+    {
+      "name": "ticket_clerk_link_ticket",
+      "parent": "Ticket",
+      "child": "TicketClerkLink",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "TicketClerkLink",
+        "columns": [
+          "ticket_id"
+        ],
+        "ref_table": "Ticket",
+        "ref_columns": [
+          "ticket_id"
+        ]
+      }
+    },
+    {
+      "name": "ticket_clerk_link_clerk",
+      "parent": "Clerk",
+      "child": "TicketClerkLink",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "TicketClerkLink",
+        "columns": [
+          "clerk_id"
+        ],
+        "ref_table": "Clerk",
+        "ref_columns": [
+          "clerk_id"
+        ]
+      }
+    },
+    {
+      "name": "supplier_team",
+      "parent": "Supplier",
+      "child": "Team",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Team",
+        "columns": [
+          "supplier_id"
+        ],
+        "ref_table": "Supplier",
+        "ref_columns": [
+          "supplier_id"
+        ]
+      }
+    },
+    {
+      "name": "team_ticket",
+      "parent": "Team",
+      "child": "Ticket",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "partial",
+      "identifying": false,
+      "fk": {
+        "table": "Ticket",
+        "columns": [
+          "team_id"
+        ],
+        "ref_table": "Team",
+        "ref_columns": [
+          "team_id"
+        ]
+      }
+    },
+    {
+      "name": "supplier_album",
+      "parent": "Supplier",
+      "child": "Album",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Album",
+        "columns": [
+          "supplier_id"
+        ],
+        "ref_table": "Supplier",
+        "ref_columns": [
+          "supplier_id"
+        ]
+      }
+    },
+    {
+      "name": "team_clerk",
+      "parent": "Team",
+      "child": "Clerk",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Clerk",
+        "columns": [
+          "team_id"
+        ],
+        "ref_table": "Team",
+        "ref_columns": [
+          "team_id"
+        ]
+      }
+    },
+    {
+      "name": "clerk_member",
+      "parent": "Clerk",
+      "child": "Member",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Member",
+        "columns": [
+          "clerk_id"
+        ],
+        "ref_table": "Clerk",
+        "ref_columns": [
+          "clerk_id"
+        ]
+      }
+    },
+    {
+      "name": "ticket_policy",
+      "parent": "Ticket",
+      "child": "Policy",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Policy",
+        "columns": [
+          "ticket_id"
+        ],
+        "ref_table": "Ticket",
+        "ref_columns": [
+          "ticket_id"
+        ]
+      }
+    },
+    {
+      "name": "supplier_one_clerk",
+      "parent": "Supplier",
+      "child": "Clerk",
+      "cardinality": "1:1",
+      "parent_participation": "partial",
+      "child_participation": "partial",
+      "identifying": false,
+      "fk": {
+        "table": "Clerk",
+        "columns": [
+          "supplier_id"
+        ],
+        "ref_table": "Supplier",
+        "ref_columns": [
+          "supplier_id"
+        ]
+      }
+    }
+  ],
+  "data": {
+    "Supplier": [
+      {
+        "supplier_id": 1,
+        "start_date": "2020-11-22",
+        "rating": 381
+      },
+      {
+        "supplier_id": 2,
+        "start_date": "2019-06-03",
+        "rating": 160
+      },
+      {
+        "supplier_id": 3,
+        "start_date": "2016-04-18",
+        "rating": 267
+      },
+      {
+        "supplier_id": 4,
+        "start_date": "2026-09-28",
+        "rating": 447
+      },
+      {
+        "supplier_id": 5,
+        "start_date": "2024-12-16",
+        "rating": 29
+      },
+      {
+        "supplier_id": 6,
+        "start_date": "2024-08-05",
+        "rating": 143
+      }
+    ],
+    "Team": [
+      {
+        "team_id": 1,
+        "supplier_id": 3,
+        "code_name": "Lincoln House",
+        "weight": 625.53
+      },
+      {
+        "team_id": 2,
+        "supplier_id": 4,
+        "code_name": "River Point",
+        "weight": 713.49
+      },
+      {
+        "team_id": 3,
+        "supplier_id": 2,
+        "code_name": "Oak House",
+        "weight": 209.75
+      },
+      {
+        "team_id": 4,
+        "supplier_id": 4,
+        "code_name": "Harbor Center",
+        "weight": 258.06
+      },
+      {
+        "team_id": 5,
+        "supplier_id": 4,
+        "code_name": "Union Point",
+        "weight": 420.98
+      },
+      {
+        "team_id": 6,
+        "supplier_id": 3,
+        "code_name": "Pioneer Point",
+        "weight": 793.71
+      },
+      {
+        "team_id": 7,
+        "supplier_id": 2,
+        "code_name": "Central Lab",
+        "weight": 403.07
+      },
+      {
+        "team_id": 8,
+        "supplier_id": 3,
+        "code_name": "Oak Lab",
+        "weight": 650.34
+      }
+    ],
+    "Ticket": [
+      {
+        "ticket_id": 1,
+        "team_id": 4,
+        "title": "Lincoln Center-1",
+        "price": 312.5
+      },
+      {
+        "ticket_id": 2,
+        "team_id": 3,
+        "title": "North Studio-2",
+        "price": 995.07
+      },
+      {
+        "ticket_id": 3,
+        "team_id": 1,
+        "title": "Valley Lab-3",
+        "price": 796.29
+      },
+      {
+        "ticket_id": 4,
+        "team_id": null,
+        "title": "Willow Depot-4",
+        "price": 508.06
+      },
+      {
+        "ticket_id": 5,
+        "team_id": 1,
+        "title": "Harbor Tower-5",
+        "price": 149.36
+      },
+      {
+        "ticket_id": 6,
+        "team_id": 6,
+        "title": "Willow Tower-6",
+        "price": 343.81
+      }
+    ],
+    "Album": [
+      {
+        "album_id": 1,
+        "supplier_id": 3,
+        "phone": "402-555-6549",
+        "priority": 270
+      },
+      {
+        "album_id": 2,
+        "supplier_id": 1,
+        "phone": "402-555-9237",
+        "priority": 33
+      },
+      {
+        "album_id": 3,
+        "supplier_id": 5,
+        "phone": "402-555-8172",
+        "priority": 143
+      },
+      {
+        "album_id": 4,
+        "supplier_id": 1,
+        "phone": "402-555-5635",
+        "priority": 10
+      },
+      {
+        "album_id": 5,
+        "supplier_id": 3,
+        "phone": "402-555-5006",
+        "priority": 214
+      },
+      {
+        "album_id": 6,
+        "supplier_id": 5,
+        "phone": "402-555-2395",
+        "priority": 354
+      }
+    ],
+    "Clerk": [
+      {
+        "clerk_id": 1,
+        "team_id": 6,
+        "supplier_id": 5,
+        "rating": 83,
+        "weight": 462.05
+      },
+      {
+        "clerk_id": 2,
+        "team_id": 4,
+        "supplier_id": 2,
+        "rating": 243,
+        "weight": 904.94
+      },
+      {
+        "clerk_id": 3,
+        "team_id": 7,
+        "supplier_id": 4,
+        "rating": 392,
+        "weight": 461.42
+      },
+      {
+        "clerk_id": 4,
+        "team_id": 8,
+        "supplier_id": 6,
+        "rating": 104,
+        "weight": 612.54
+      },
+      {
+        "clerk_id": 5,
+        "team_id": 5,
+        "supplier_id": 3,
+        "rating": 455,
+        "weight": 457.35
+      },
+      {
+        "clerk_id": 6,
+        "team_id": 8,
+        "supplier_id": 1,
+        "rating": 490,
+        "weight": 835.6
+      }
+    ],
+    "Member": [
+      {
+        "member_code": "M-01",
+        "clerk_id": 2,
+        "status": "Granite",
+        "cost": 62.29
+      },
+      {
+        "member_code": "M-02",
+        "clerk_id": 4,
+        "status": "Willow",
+        "cost": 662.64
+      },
+      {
+        "member_code": "M-03",
+        "clerk_id": 3,
+        "status": "Cedar",
+        "cost": 402.79
+      },
+      {
+        "member_code": "M-04",
+        "clerk_id": 1,
+        "status": "River",
+        "cost": 629.46
+      },
+      {
+        "member_code": "M-05",
+        "clerk_id": 1,
+        "status": "Aurora",
+        "cost": 834.93
+      },
+      {
+        "member_code": "M-06",
+        "clerk_id": 5,
+        "status": "Delta",
+        "cost": 649.94
+      },
+      {
+        "member_code": "M-07",
+        "clerk_id": 1,
+        "status": "Lincoln",
+        "cost": 35.56
+      },
+      {
+        "member_code": "M-08",
+        "clerk_id": 3,
+        "status": "River",
+        "cost": 894.85
+      }
+    ],
+    "Policy": [
+      {
+        "policy_id": 1,
+        "ticket_id": 5,
+        "due_date": "2021-12-26",
+        "quantity": 486,
+        "cost": 511.63
+      },
+      {
+        "policy_id": 2,
+        "ticket_id": 5,
+        "due_date": "2024-04-21",
+        "quantity": 500,
+        "cost": 359.05
+      },
+      {
+        "policy_id": 3,
+        "ticket_id": 4,
+        "due_date": "2015-03-05",
+        "quantity": 102,
+        "cost": 350.9
+      },
+      {
+        "policy_id": 4,
+        "ticket_id": 4,
+        "due_date": "2023-10-17",
+        "quantity": 351,
+        "cost": 462.72
+      }
+    ],
+    "SupplierItem": [
+      {
+        "supplier_id": 1,
+        "item_no": 1,
+        "note": "North",
+        "amount": 922.84
+      },
+      {
+        "supplier_id": 2,
+        "item_no": 1,
+        "note": "Harbor",
+        "amount": 945.29
+      },
+      {
+        "supplier_id": 2,
+        "item_no": 2,
+        "note": "Summit",
+        "amount": 904.75
+      },
+      {
+        "supplier_id": 3,
+        "item_no": 1,
+        "note": "North",
+        "amount": 756.26
+      },
+      {
+        "supplier_id": 3,
+        "item_no": 2,
+        "note": "Oak",
+        "amount": 369.67
+      },
+      {
+        "supplier_id": 4,
+        "item_no": 1,
+        "note": "Harbor",
+        "amount": 688.18
+      },
+      {
+        "supplier_id": 4,
+        "item_no": 2,
+        "note": "North",
+        "amount": 275.6
+      },
+      {
+        "supplier_id": 5,
+        "item_no": 1,
+        "note": "North",
+        "amount": 503.68
+      },
+      {
+        "supplier_id": 5,
+        "item_no": 2,
+        "note": "Pioneer",
+        "amount": 806.84
+      },
+      {
+        "supplier_id": 6,
+        "item_no": 1,
+        "note": "Summit",
+        "amount": 818.13
+      }
+    ],
+    "TicketClerkLink": [
+      {
+        "ticket_id": 1,
+        "clerk_id": 1,
+        "since": "2022-06-19"
+      },
+      {
+        "ticket_id": 1,
+        "clerk_id": 3,
+        "since": "2025-04-02"
+      },
+      {
+        "ticket_id": 1,
+        "clerk_id": 4,
+        "since": "2021-05-24"
+      },
+      {
+        "ticket_id": 1,
+        "clerk_id": 5,
+        "since": "2017-06-07"
+      },
+      {
+        "ticket_id": 2,
+        "clerk_id": 1,
+        "since": "2023-02-28"
+      },
+      {
+        "ticket_id": 2,
+        "clerk_id": 4,
+        "since": "2016-01-16"
+      },
+      {
+        "ticket_id": 2,
+        "clerk_id": 6,
+        "since": "2020-05-20"
+      },
+      {
+        "ticket_id": 3,
+        "clerk_id": 4,
+        "since": "2016-02-05"
+      },
+      {
+        "ticket_id": 5,
+        "clerk_id": 6,
+        "since": "2024-02-15"
+      },
+      {
+        "ticket_id": 6,
+        "clerk_id": 1,
+        "since": "2022-02-26"
+      },
+      {
+        "ticket_id": 6,
+        "clerk_id": 5,
+        "since": "2019-11-26"
+      }
+    ]
+  }
+}

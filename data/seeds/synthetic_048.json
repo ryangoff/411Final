@@ -1,0 +1,743 @@
+{
+  "name": "synthetic_048",
+  "entities": {
+    "Task": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "task_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        },
+        "level": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "due_date": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "task_code"
+      ]
+    },
+    "Shipment": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "shipment_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "title": {
+          "type": "str",
+          "nullable": true,
+          "unique": true
+        },
+        "cost": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "start_date": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "task_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "shipment_id"
+      ]
+    },
+    "Sponsor": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "sponsor_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "category": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "score": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "level": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "task_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        },
+        "shipment_id": {
+          "type": "int",
+          "nullable": true,
+          "unique": true
+        }
+      },
+      "primary_key": [
+        "sponsor_id"
+      ]
+    },
+    "Farm": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "farm_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        },
+        "cost": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "city": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "start_date": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "shipment_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "farm_code"
+      ]
+    },
+    "Contract": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "contract_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "quantity": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "start_date": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "shipment_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "contract_id"
+      ]
+    },
+    "Artist": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "artist_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "created_on": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "weight": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "sponsor_id": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "artist_id"
+      ]
+    },
+    "TaskItem": {
+      "weak": true,
+      "associative": false,
+      "attributes": {
+        "item_no": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "note": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "amount": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "task_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "task_code",
+        "item_no"
+      ]
+    },
+    "SponsorFarmLink": {
+      "weak": false,
+      "associative": true,
+      "attributes": {
+        "since": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "sponsor_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "farm_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "sponsor_id",
+        "farm_code"
+      ]
+    }
+  },
+  "relationships": [
+    {
+      "name": "has_task_item",
+      "parent": "Task",
+      "child": "TaskItem",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": true,
+      "fk": {
+        "table": "TaskItem",
+        "columns": [
+          "task_code"
+        ],
+        "ref_table": "Task",
+        "ref_columns": [
+          "task_code"
+        ]
+      }
+    },
+    {
+      "name": "sponsor_farm_link_sponsor",
+      "parent": "Sponsor",
+      "child": "SponsorFarmLink",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "SponsorFarmLink",
+        "columns": [
+          "sponsor_id"
+        ],
+        "ref_table": "Sponsor",
+        "ref_columns": [
+          "sponsor_id"
+        ]
+      }
+    },
+    {
+      "name": "sponsor_farm_link_farm",
+      "parent": "Farm",
+      "child": "SponsorFarmLink",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "SponsorFarmLink",
+        "columns": [
+          "farm_code"
+        ],
+        "ref_table": "Farm",
+        "ref_columns": [
+          "farm_code"
+        ]
+      }
+    },
+    {
+      "name": "task_shipment",
+      "parent": "Task",
+      "child": "Shipment",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Shipment",
+        "columns": [
+          "task_code"
+        ],
+        "ref_table": "Task",
+        "ref_columns": [
+          "task_code"
+        ]
+      }
+    },
+    {
+      "name": "task_sponsor",
+      "parent": "Task",
+      "child": "Sponsor",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Sponsor",
+        "columns": [
+          "task_code"
+        ],
+        "ref_table": "Task",
+        "ref_columns": [
+          "task_code"
+        ]
+      }
+    },
+    {
+      "name": "shipment_farm",
+      "parent": "Shipment",
+      "child": "Farm",
+      "cardinality": "1:N",
+      "parent_participation": "total",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Farm",
+        "columns": [
+          "shipment_id"
+        ],
+        "ref_table": "Shipment",
+        "ref_columns": [
+          "shipment_id"
+        ]
+      }
+    },
+    {
+      "name": "shipment_contract",
+      "parent": "Shipment",
+      "child": "Contract",
+      "cardinality": "1:N",
+      "parent_participation": "total",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Contract",
+        "columns": [
+          "shipment_id"
+        ],
+        "ref_table": "Shipment",
+        "ref_columns": [
+          "shipment_id"
+        ]
+      }
+    },
+    {
+      "name": "sponsor_artist",
+      "parent": "Sponsor",
+      "child": "Artist",
+      "cardinality": "1:N",
+      "parent_participation": "total",
+      "child_participation": "partial",
+      "identifying": false,
+      "fk": {
+        "table": "Artist",
+        "columns": [
+          "sponsor_id"
+        ],
+        "ref_table": "Sponsor",
+        "ref_columns": [
+          "sponsor_id"
+        ]
+      }
+    },
+    {
+      "name": "shipment_one_sponsor",
+      "parent": "Shipment",
+      "child": "Sponsor",
+      "cardinality": "1:1",
+      "parent_participation": "partial",
+      "child_participation": "partial",
+      "identifying": false,
+      "fk": {
+        "table": "Sponsor",
+        "columns": [
+          "shipment_id"
+        ],
+        "ref_table": "Shipment",
+        "ref_columns": [
+          "shipment_id"
+        ]
+      }
+    }
+  ],
+  "data": {
+    "Task": [
+      {
+        "task_code": "T-01",
+        "level": 498,
+        "due_date": "2015-07-26"
+      },
+      {
+        "task_code": "T-02",
+        "level": 72,
+        "due_date": "2019-06-12"
+      },
+      {
+        "task_code": "T-03",
+        "level": 491,
+        "due_date": "2018-03-03"
+      },
+      {
+        "task_code": "T-04",
+        "level": 189,
+        "due_date": "2018-04-02"
+      }
+    ],
+    "Shipment": [
+      {
+        "shipment_id": 1,
+        "task_code": "T-02",
+        "title": "River Tower-1",
+        "cost": 638.51,
+        "start_date": "2021-10-17"
+      },
+      {
+        "shipment_id": 2,
+        "task_code": "T-04",
+        "title": "Harbor Hall-2",
+        "cost": 954.47,
+        "start_date": "2018-01-27"
+      },
+      {
+        "shipment_id": 3,
+        "task_code": "T-04",
+        "title": "Central Plaza-3",
+        "cost": 458.37,
+        "start_date": "2015-04-14"
+      },
+      {
+        "shipment_id": 4,
+        "task_code": "T-01",
+        "title": "Harbor Lab-4",
+        "cost": 552.87,
+        "start_date": "2022-08-01"
+      },
+      {
+        "shipment_id": 5,
+        "task_code": "T-04",
+        "title": "Oak Center-5",
+        "cost": 524.92,
+        "start_date": "2022-07-11"
+      }
+    ],
+    "Sponsor": [
+      {
+        "sponsor_id": 1,
+        "task_code": "T-01",
+        "shipment_id": 4,
+        "category": "North",
+        "score": 370.91,
+        "level": 386
+      },
+      {
+        "sponsor_id": 2,
+        "task_code": "T-01",
+        "shipment_id": 1,
+        "category": "Cedar",
+        "score": 658.11,
+        "level": 342
+      },
+      {
+        "sponsor_id": 3,
+        "task_code": "T-04",
+        "shipment_id": 5,
+        "category": "Aurora",
+        "score": 413.62,
+        "level": 285
+      },
+      {
+        "sponsor_id": 4,
+        "task_code": "T-01",
+        "shipment_id": 2,
+        "category": "Granite",
+        "score": 760.2,
+        "level": 59
+      },
+      {
+        "sponsor_id": 5,
+        "task_code": "T-04",
+        "shipment_id": 3,
+        "category": "Prairie",
+        "score": 926.34,
+        "level": 89
+      }
+    ],
+    "Farm": [
+      {
+        "farm_code": "F-01",
+        "shipment_id": 5,
+        "cost": 447.78,
+        "city": "North",
+        "start_date": "2025-03-06"
+      },
+      {
+        "farm_code": "F-02",
+        "shipment_id": 2,
+        "cost": 188.14,
+        "city": "North",
+        "start_date": "2021-03-05"
+      },
+      {
+        "farm_code": "F-03",
+        "shipment_id": 4,
+        "cost": 795.2,
+        "city": "Maple",
+        "start_date": "2017-05-17"
+      },
+      {
+        "farm_code": "F-04",
+        "shipment_id": 3,
+        "cost": 127.86,
+        "city": "Liberty",
+        "start_date": "2023-08-05"
+      },
+      {
+        "farm_code": "F-05",
+        "shipment_id": 1,
+        "cost": 687.44,
+        "city": "Lincoln",
+        "start_date": "2019-08-06"
+      },
+      {
+        "farm_code": "F-06",
+        "shipment_id": 3,
+        "cost": 446.63,
+        "city": "Liberty",
+        "start_date": "2017-01-17"
+      },
+      {
+        "farm_code": "F-07",
+        "shipment_id": 3,
+        "cost": 933.68,
+        "city": "Willow",
+        "start_date": "2018-07-25"
+      }
+    ],
+    "Contract": [
+      {
+        "contract_id": 1,
+        "shipment_id": 2,
+        "quantity": 208,
+        "start_date": "2018-11-05"
+      },
+      {
+        "contract_id": 2,
+        "shipment_id": 1,
+        "quantity": 151,
+        "start_date": "2021-08-25"
+      },
+      {
+        "contract_id": 3,
+        "shipment_id": 4,
+        "quantity": 411,
+        "start_date": "2018-07-26"
+      },
+      {
+        "contract_id": 4,
+        "shipment_id": 5,
+        "quantity": 43,
+        "start_date": "2024-12-13"
+      },
+      {
+        "contract_id": 5,
+        "shipment_id": 2,
+        "quantity": 301,
+        "start_date": "2018-12-18"
+      },
+      {
+        "contract_id": 6,
+        "shipment_id": 3,
+        "quantity": 262,
+        "start_date": "2016-07-06"
+      },
+      {
+        "contract_id": 7,
+        "shipment_id": 5,
+        "quantity": 205,
+        "start_date": "2025-04-22"
+      }
+    ],
+    "Artist": [
+      {
+        "artist_id": 1,
+        "sponsor_id": 3,
+        "created_on": "2019-09-04",
+        "weight": 930.61
+      },
+      {
+        "artist_id": 2,
+        "sponsor_id": 2,
+        "created_on": "2025-07-15",
+        "weight": 649.5
+      },
+      {
+        "artist_id": 3,
+        "sponsor_id": 5,
+        "created_on": "2019-09-03",
+        "weight": 865.37
+      },
+      {
+        "artist_id": 4,
+        "sponsor_id": 1,
+        "created_on": "2021-04-22",
+        "weight": 809.7
+      },
+      {
+        "artist_id": 5,
+        "sponsor_id": 4,
+        "created_on": "2023-05-17",
+        "weight": 503.24
+      }
+    ],
+    "TaskItem": [
+      {
+        "task_code": "T-01",
+        "item_no": 1,
+        "note": "Harbor",
+        "amount": 868.67
+      },
+      {
+        "task_code": "T-01",
+        "item_no": 2,
+        "note": "Maple",
+        "amount": 287.5
+      },
+      {
+        "task_code": "T-02",
+        "item_no": 1,
+        "note": "Lincoln",
+        "amount": 841.99
+      },
+      {
+        "task_code": "T-02",
+        "item_no": 2,
+        "note": "Harbor",
+        "amount": 775.57
+      },
+      {
+        "task_code": "T-03",
+        "item_no": 1,
+        "note": "Valley",
+        "amount": 728.27
+      },
+      {
+        "task_code": "T-03",
+        "item_no": 2,
+        "note": "Aurora",
+        "amount": 642.37
+      },
+      {
+        "task_code": "T-04",
+        "item_no": 1,
+        "note": "Summit",
+        "amount": 235.39
+      }
+    ],
+    "SponsorFarmLink": [
+      {
+        "sponsor_id": 2,
+        "farm_code": "F-02",
+        "since": "2017-01-21"
+      },
+      {
+        "sponsor_id": 2,
+        "farm_code": "F-06",
+        "since": "2025-12-25"
+      },
+      {
+        "sponsor_id": 3,
+        "farm_code": "F-05",
+        "since": "2023-09-07"
+      },
+      {
+        "sponsor_id": 4,
+        "farm_code": "F-02",
+        "since": "2020-07-24"
+      },
+      {
+        "sponsor_id": 4,
+        "farm_code": "F-03",
+        "since": "2015-11-17"
+      },
+      {
+        "sponsor_id": 4,
+        "farm_code": "F-06",
+        "since": "2015-04-22"
+      },
+      {
+        "sponsor_id": 5,
+        "farm_code": "F-01",
+        "since": "2019-07-28"
+      },
+      {
+        "sponsor_id": 5,
+        "farm_code": "F-06",
+        "since": "2021-09-15"
+      },
+      {
+        "sponsor_id": 5,
+        "farm_code": "F-07",
+        "since": "2022-11-16"
+      }
+    ]
+  }
+}

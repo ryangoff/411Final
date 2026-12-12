@@ -1,0 +1,191 @@
+[
+  {"name": "university",
+   "entities": {
+     "Department": {"pk": {"dept_code": "str"}, "attrs": {"dept_name": "str", "building": "str", "budget": "float"}, "unique": ["dept_name"]},
+     "Professor": {"pk": {"prof_id": "int"}, "attrs": {"name": "str", "email": "str", "hired_on": "date"}, "unique": ["email"]},
+     "Student": {"pk": {"student_id": "int"}, "attrs": {"name": "str", "email": "str", "entry_year": "int"}, "unique": ["email"]},
+     "Course": {"pk": {"course_code": "str"}, "attrs": {"title": "str", "credits": "int"}},
+     "Section": {"weak_of": "Course", "pk": {"section_no": "str"}, "attrs": {"room": "str", "term": "str"}, "rel": "offered_as"},
+     "Enrollment": {"assoc": ["Student", "Section"], "attrs": {"grade": "str"}}
+   },
+   "rels": [
+     ["employs", "Department", "Professor", "1:N", true, true],
+     ["offers", "Department", "Course", "1:N", true, false],
+     ["advises", "Professor", "Student", "1:N", false, false],
+     ["chairs", "Professor", "Department", "1:1", false, false]
+   ]},
+  {"name": "library",
+   "entities": {
+     "Branch": {"pk": {"branch_id": "int"}, "attrs": {"branch_name": "str", "city": "str"}, "unique": ["branch_name"]},
+     "Book": {"pk": {"isbn": "str"}, "attrs": {"title": "str", "pub_year": "int"}},
+     "Author": {"pk": {"author_id": "int"}, "attrs": {"name": "str"}},
+     "Copy": {"weak_of": "Book", "pk": {"copy_no": "int"}, "attrs": {"condition": "str"}, "rel": "has_copy"},
+     "Member": {"pk": {"card_no": "str"}, "attrs": {"name": "str", "email": "str", "joined": "date"}, "unique": ["email"]},
+     "Loan": {"pk": {"loan_id": "int"}, "attrs": {"out_date": "date", "due_date": "date"}},
+     "BookAuthor": {"assoc": ["Book", "Author"], "attrs": {"role": "str"}}
+   },
+   "rels": [
+     ["holds", "Branch", "Book", "1:N", true, true],
+     ["borrows", "Member", "Loan", "1:N", true, false],
+     ["lends", "Copy", "Loan", "1:N", true, false],
+     ["home_branch", "Branch", "Member", "1:N", false, false]
+   ]},
+  {"name": "hospital",
+   "entities": {
+     "Ward": {"pk": {"ward_code": "str"}, "attrs": {"ward_name": "str", "floor": "int"}, "unique": ["ward_name"]},
+     "Physician": {"pk": {"physician_id": "int"}, "attrs": {"name": "str", "specialty": "str", "phone": "str"}},
+     "Patient": {"pk": {"mrn": "str"}, "attrs": {"name": "str", "birth_date": "date"}},
+     "Bed": {"weak_of": "Ward", "pk": {"bed_no": "int"}, "attrs": {"bed_type": "str"}, "rel": "contains_bed"},
+     "Admission": {"pk": {"admission_id": "int"}, "attrs": {"admitted_on": "date", "reason": "str"}},
+     "Treats": {"assoc": ["Physician", "Patient"], "attrs": {"since": "date"}}
+   },
+   "rels": [
+     ["staffs", "Ward", "Physician", "1:N", true, true],
+     ["admitted", "Patient", "Admission", "1:N", true, false],
+     ["assigned_bed", "Bed", "Admission", "1:N", false, false],
+     ["primary_care", "Physician", "Patient", "1:N", false, false],
+     ["heads", "Physician", "Ward", "1:1", false, false]
+   ]},
+  {"name": "ecommerce",
+   "entities": {
+     "Customer": {"pk": {"customer_id": "int"}, "attrs": {"name": "str", "email": "str", "signup": "date"}, "unique": ["email"]},
+     "Product": {"pk": {"sku": "str"}, "attrs": {"title": "str", "price": "float"}},
+     "Category": {"pk": {"category_id": "int"}, "attrs": {"category_name": "str"}, "unique": ["category_name"]},
+     "Orders": {"pk": {"order_id": "int"}, "attrs": {"placed_on": "date", "status": "str"}},
+     "OrderLine": {"weak_of": "Orders", "pk": {"line_no": "int"}, "attrs": {"quantity": "int"}, "rel": "has_line", "owner_total": true},
+     "Review": {"pk": {"review_id": "int"}, "attrs": {"rating": "int", "posted": "date"}},
+     "Cart": {"pk": {"cart_id": "int"}, "attrs": {"updated": "date"}}
+   },
+   "rels": [
+     ["places", "Customer", "Orders", "1:N", true, false],
+     ["line_product", "Product", "OrderLine", "1:N", true, false],
+     ["in_category", "Category", "Product", "1:N", true, true],
+     ["writes", "Customer", "Review", "1:N", true, false],
+     ["reviews", "Product", "Review", "1:N", true, false],
+     ["owns_cart", "Customer", "Cart", "1:1", true, false]
+   ]},
+  {"name": "airline",
+   "entities": {
+     "Airport": {"pk": {"iata": "str"}, "attrs": {"city": "str", "airport_name": "str"}, "unique": ["airport_name"]},
+     "Aircraft": {"pk": {"tail_no": "str"}, "attrs": {"model": "str", "seats": "int"}},
+     "Flight": {"pk": {"flight_id": "int"}, "attrs": {"flight_no": "str", "dep_date": "date"}},
+     "Passenger": {"pk": {"passenger_id": "int"}, "attrs": {"name": "str", "passport_no": "str"}, "unique": ["passport_no"]},
+     "Booking": {"assoc": ["Passenger", "Flight"], "attrs": {"seat": "str", "fare": "float"}},
+     "Crew": {"pk": {"crew_id": "int"}, "attrs": {"name": "str", "rank": "str"}}
+   },
+   "rels": [
+     ["departs_from", "Airport", "Flight", "1:N", true, false],
+     ["operated_by", "Aircraft", "Flight", "1:N", true, false],
+     ["based_at", "Airport", "Crew", "1:N", true, false],
+     ["home_hub", "Airport", "Aircraft", "1:N", false, false]
+   ]},
+  {"name": "company",
+   "entities": {
+     "Department": {"pk": {"dept_no": "int"}, "attrs": {"dept_name": "str", "location": "str"}, "unique": ["dept_name"]},
+     "Employee": {"pk": {"ssn": "str"}, "attrs": {"name": "str", "salary": "float", "birth_date": "date"}},
+     "Project": {"pk": {"project_no": "int"}, "attrs": {"title": "str", "budget": "float"}},
+     "Dependent": {"weak_of": "Employee", "pk": {"dependent_name": "str"}, "attrs": {"relationship": "str", "birth_date": "date"}, "rel": "supports"},
+     "WorksOn": {"assoc": ["Employee", "Project"], "attrs": {"hours": "float"}}
+   },
+   "rels": [
+     ["works_for", "Department", "Employee", "1:N", true, true],
+     ["controls", "Department", "Project", "1:N", true, false],
+     ["manages", "Employee", "Department", "1:1", false, false],
+     ["supervises", "Employee", "Project", "1:N", false, false]
+   ]},
+  {"name": "music_streaming",
+   "entities": {
+     "Artist": {"pk": {"artist_id": "int"}, "attrs": {"stage_name": "str", "country": "str"}, "unique": ["stage_name"]},
+     "Album": {"pk": {"album_id": "int"}, "attrs": {"title": "str", "released": "date"}},
+     "Track": {"weak_of": "Album", "pk": {"track_no": "int"}, "attrs": {"title": "str", "seconds": "int"}, "rel": "contains_track", "owner_total": true},
+     "Listener": {"pk": {"username": "str"}, "attrs": {"email": "str", "joined": "date"}, "unique": ["email"]},
+     "Playlist": {"pk": {"playlist_id": "int"}, "attrs": {"title": "str"}},
+     "Label": {"pk": {"label_id": "int"}, "attrs": {"label_name": "str"}, "unique": ["label_name"]},
+     "Follows": {"assoc": ["Listener", "Artist"], "attrs": {"since": "date"}}
+   },
+   "rels": [
+     ["records", "Artist", "Album", "1:N", true, false],
+     ["creates", "Listener", "Playlist", "1:N", true, false],
+     ["signed_to", "Label", "Artist", "1:N", false, false]
+   ]},
+  {"name": "real_estate",
+   "entities": {
+     "Agency": {"pk": {"agency_id": "int"}, "attrs": {"agency_name": "str", "phone": "str"}, "unique": ["agency_name"]},
+     "Agent": {"pk": {"license_no": "str"}, "attrs": {"name": "str", "email": "str"}, "unique": ["email"]},
+     "Property": {"pk": {"property_id": "int"}, "attrs": {"street": "str", "city": "str", "price": "float"}},
+     "Owner": {"pk": {"owner_id": "int"}, "attrs": {"name": "str", "phone": "str"}},
+     "Showing": {"pk": {"showing_id": "int"}, "attrs": {"shown_on": "date"}},
+     "Unit": {"weak_of": "Property", "pk": {"unit_no": "str"}, "attrs": {"bedrooms": "int"}, "rel": "has_unit"}
+   },
+   "rels": [
+     ["employs_agent", "Agency", "Agent", "1:N", true, true],
+     ["lists", "Agent", "Property", "1:N", true, false],
+     ["owns", "Owner", "Property", "1:N", true, true],
+     ["shows", "Agent", "Showing", "1:N", true, false],
+     ["of_property", "Property", "Showing", "1:N", true, false]
+   ]},
+  {"name": "sports_league",
+   "entities": {
+     "League": {"pk": {"league_code": "str"}, "attrs": {"league_name": "str"}, "unique": ["league_name"]},
+     "Team": {"pk": {"team_id": "int"}, "attrs": {"team_name": "str", "city": "str"}, "unique": ["team_name"]},
+     "Player": {"pk": {"player_id": "int"}, "attrs": {"name": "str", "position": "str"}},
+     "Coach": {"pk": {"coach_id": "int"}, "attrs": {"name": "str"}},
+     "Game": {"pk": {"game_id": "int"}, "attrs": {"played_on": "date", "score": "str"}},
+     "Stadium": {"pk": {"stadium_id": "int"}, "attrs": {"stadium_name": "str", "capacity": "int"}}
+   },
+   "rels": [
+     ["has_team", "League", "Team", "1:N", true, true],
+     ["rosters", "Team", "Player", "1:N", false, false],
+     ["coached_by", "Coach", "Team", "1:1", false, false],
+     ["hosts", "Team", "Game", "1:N", true, false],
+     ["played_at", "Stadium", "Game", "1:N", true, false],
+     ["home_of", "Stadium", "Team", "1:N", false, false]
+   ]},
+  {"name": "restaurant",
+   "entities": {
+     "Restaurant": {"pk": {"rest_id": "int"}, "attrs": {"rest_name": "str", "city": "str"}, "unique": ["rest_name"]},
+     "Chef": {"pk": {"chef_id": "int"}, "attrs": {"name": "str", "speciality": "str"}},
+     "MenuItem": {"pk": {"item_code": "str"}, "attrs": {"title": "str", "price": "float"}},
+     "Ingredient": {"pk": {"ingredient_id": "int"}, "attrs": {"ingredient_name": "str"}, "unique": ["ingredient_name"]},
+     "Reservation": {"pk": {"res_id": "int"}, "attrs": {"res_date": "date", "party_size": "int"}},
+     "TableSpot": {"weak_of": "Restaurant", "pk": {"table_no": "int"}, "attrs": {"seats": "int"}, "rel": "has_table", "owner_total": true},
+     "Recipe": {"assoc": ["MenuItem", "Ingredient"], "attrs": {"grams": "float"}}
+   },
+   "rels": [
+     ["employs_chef", "Restaurant", "Chef", "1:N", true, false],
+     ["serves", "Restaurant", "MenuItem", "1:N", true, false],
+     ["books", "TableSpot", "Reservation", "1:N", true, false],
+     ["head_chef", "Chef", "Restaurant", "1:1", false, false]
+   ]},
+  {"name": "bank",
+   "entities": {
+     "BankBranch": {"pk": {"branch_code": "str"}, "attrs": {"city": "str", "branch_name": "str"}, "unique": ["branch_name"]},
+     "Client": {"pk": {"client_id": "int"}, "attrs": {"name": "str", "email": "str"}, "unique": ["email"]},
+     "Account": {"pk": {"account_no": "str"}, "attrs": {"opened": "date", "balance": "float"}},
+     "Loan": {"pk": {"loan_id": "int"}, "attrs": {"amount": "float", "rate": "float"}},
+     "Payment": {"weak_of": "Loan", "pk": {"payment_no": "int"}, "attrs": {"paid_on": "date", "amount": "float"}, "rel": "repaid_by"},
+     "Holds": {"assoc": ["Client", "Account"], "attrs": {"since": "date"}},
+     "Card": {"pk": {"card_id": "int"}, "attrs": {"expires": "date"}}
+   },
+   "rels": [
+     ["maintains", "BankBranch", "Account", "1:N", true, false],
+     ["issues", "BankBranch", "Loan", "1:N", true, false],
+     ["borrower", "Client", "Loan", "1:N", true, false],
+     ["linked_card", "Account", "Card", "1:1", true, false]
+   ]},
+  {"name": "social_network",
+   "entities": {
+     "UserAccount": {"pk": {"user_id": "int"}, "attrs": {"handle": "str", "email": "str", "joined": "date"}, "unique": ["handle", "email"]},
+     "Post": {"pk": {"post_id": "int"}, "attrs": {"posted": "date", "title": "str"}},
+     "Comment": {"weak_of": "Post", "pk": {"comment_no": "int"}, "attrs": {"posted": "date"}, "rel": "has_comment"},
+     "GroupPage": {"pk": {"group_id": "int"}, "attrs": {"group_name": "str"}, "unique": ["group_name"]},
+     "Membership": {"assoc": ["UserAccount", "GroupPage"], "attrs": {"role": "str"}},
+     "Profile": {"pk": {"profile_id": "int"}, "attrs": {"city": "str"}}
+   },
+   "rels": [
+     ["authors", "UserAccount", "Post", "1:N", true, false],
+     ["comment_by", "UserAccount", "Comment", "1:N", true, false],
+     ["posted_in", "GroupPage", "Post", "1:N", false, false],
+     ["has_profile", "UserAccount", "Profile", "1:1", true, true]
+   ]}
+]

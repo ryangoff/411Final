@@ -1,0 +1,581 @@
+{
+  "name": "synthetic_001",
+  "entities": {
+    "Event": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "event_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        },
+        "cost": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "level": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "event_code"
+      ]
+    },
+    "Contract": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "contract_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "due_date": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "status": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "event_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "contract_id"
+      ]
+    },
+    "Course": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "course_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "start_date": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "category": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "price": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "contract_id": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "course_id"
+      ]
+    },
+    "Team": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "team_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "start_date": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "duration": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "city": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "contract_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "team_id"
+      ]
+    },
+    "Sample": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "sample_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "created_on": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "code_name": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "contract_id": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "sample_id"
+      ]
+    },
+    "TeamSampleLink": {
+      "weak": false,
+      "associative": true,
+      "attributes": {
+        "since": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "team_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "sample_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "team_id",
+        "sample_id"
+      ]
+    }
+  },
+  "relationships": [
+    {
+      "name": "team_sample_link_team",
+      "parent": "Team",
+      "child": "TeamSampleLink",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "TeamSampleLink",
+        "columns": [
+          "team_id"
+        ],
+        "ref_table": "Team",
+        "ref_columns": [
+          "team_id"
+        ]
+      }
+    },
+    {
+      "name": "team_sample_link_sample",
+      "parent": "Sample",
+      "child": "TeamSampleLink",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "TeamSampleLink",
+        "columns": [
+          "sample_id"
+        ],
+        "ref_table": "Sample",
+        "ref_columns": [
+          "sample_id"
+        ]
+      }
+    },
+    {
+      "name": "event_contract",
+      "parent": "Event",
+      "child": "Contract",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Contract",
+        "columns": [
+          "event_code"
+        ],
+        "ref_table": "Event",
+        "ref_columns": [
+          "event_code"
+        ]
+      }
+    },
+    {
+      "name": "contract_course",
+      "parent": "Contract",
+      "child": "Course",
+      "cardinality": "1:N",
+      "parent_participation": "total",
+      "child_participation": "partial",
+      "identifying": false,
+      "fk": {
+        "table": "Course",
+        "columns": [
+          "contract_id"
+        ],
+        "ref_table": "Contract",
+        "ref_columns": [
+          "contract_id"
+        ]
+      }
+    },
+    {
+      "name": "contract_team",
+      "parent": "Contract",
+      "child": "Team",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Team",
+        "columns": [
+          "contract_id"
+        ],
+        "ref_table": "Contract",
+        "ref_columns": [
+          "contract_id"
+        ]
+      }
+    },
+    {
+      "name": "contract_sample",
+      "parent": "Contract",
+      "child": "Sample",
+      "cardinality": "1:N",
+      "parent_participation": "total",
+      "child_participation": "partial",
+      "identifying": false,
+      "fk": {
+        "table": "Sample",
+        "columns": [
+          "contract_id"
+        ],
+        "ref_table": "Contract",
+        "ref_columns": [
+          "contract_id"
+        ]
+      }
+    }
+  ],
+  "data": {
+    "Event": [
+      {
+        "event_code": "E-01",
+        "cost": 613.67,
+        "level": 250
+      },
+      {
+        "event_code": "E-02",
+        "cost": 802.16,
+        "level": 24
+      },
+      {
+        "event_code": "E-03",
+        "cost": 167.17,
+        "level": 47
+      },
+      {
+        "event_code": "E-04",
+        "cost": 674.23,
+        "level": 451
+      },
+      {
+        "event_code": "E-05",
+        "cost": 1.77,
+        "level": 360
+      }
+    ],
+    "Contract": [
+      {
+        "contract_id": 1,
+        "event_code": "E-03",
+        "due_date": "2022-10-20",
+        "status": "Maple"
+      },
+      {
+        "contract_id": 2,
+        "event_code": "E-04",
+        "due_date": "2019-06-18",
+        "status": "Granite"
+      },
+      {
+        "contract_id": 3,
+        "event_code": "E-05",
+        "due_date": "2018-02-21",
+        "status": "Summit"
+      },
+      {
+        "contract_id": 4,
+        "event_code": "E-03",
+        "due_date": "2025-03-12",
+        "status": "River"
+      },
+      {
+        "contract_id": 5,
+        "event_code": "E-03",
+        "due_date": "2026-10-07",
+        "status": "Granite"
+      },
+      {
+        "contract_id": 6,
+        "event_code": "E-05",
+        "due_date": "2018-12-06",
+        "status": "Harbor"
+      },
+      {
+        "contract_id": 7,
+        "event_code": "E-04",
+        "due_date": "2019-02-17",
+        "status": "Lincoln"
+      }
+    ],
+    "Course": [
+      {
+        "course_id": 1,
+        "contract_id": 2,
+        "start_date": "2021-03-25",
+        "category": "Harbor",
+        "price": 855.61
+      },
+      {
+        "course_id": 2,
+        "contract_id": 1,
+        "start_date": "2017-02-17",
+        "category": "Liberty",
+        "price": 356.55
+      },
+      {
+        "course_id": 3,
+        "contract_id": 6,
+        "start_date": "2020-05-19",
+        "category": "Liberty",
+        "price": 105.94
+      },
+      {
+        "course_id": 4,
+        "contract_id": 7,
+        "start_date": "2018-11-04",
+        "category": "River",
+        "price": 517.91
+      },
+      {
+        "course_id": 5,
+        "contract_id": 3,
+        "start_date": "2022-03-14",
+        "category": "River",
+        "price": 519.01
+      },
+      {
+        "course_id": 6,
+        "contract_id": 4,
+        "start_date": "2021-12-07",
+        "category": "Oak",
+        "price": 362.8
+      },
+      {
+        "course_id": 7,
+        "contract_id": 5,
+        "start_date": "2021-12-07",
+        "category": "Harbor",
+        "price": 9.46
+      }
+    ],
+    "Team": [
+      {
+        "team_id": 1,
+        "contract_id": 4,
+        "start_date": "2019-08-17",
+        "duration": 91,
+        "city": "Union"
+      },
+      {
+        "team_id": 2,
+        "contract_id": 1,
+        "start_date": "2018-06-18",
+        "duration": 161,
+        "city": "Delta"
+      },
+      {
+        "team_id": 3,
+        "contract_id": 6,
+        "start_date": "2024-12-25",
+        "duration": 373,
+        "city": "Lincoln"
+      },
+      {
+        "team_id": 4,
+        "contract_id": 1,
+        "start_date": "2017-02-01",
+        "duration": 158,
+        "city": "Harbor"
+      },
+      {
+        "team_id": 5,
+        "contract_id": 5,
+        "start_date": "2021-04-03",
+        "duration": 451,
+        "city": "Prairie"
+      },
+      {
+        "team_id": 6,
+        "contract_id": 2,
+        "start_date": "2025-07-11",
+        "duration": 166,
+        "city": "Pioneer"
+      }
+    ],
+    "Sample": [
+      {
+        "sample_id": 1,
+        "contract_id": 6,
+        "created_on": "2018-09-25",
+        "code_name": "Maple Point"
+      },
+      {
+        "sample_id": 2,
+        "contract_id": 6,
+        "created_on": "2024-05-17",
+        "code_name": "Lincoln Depot"
+      },
+      {
+        "sample_id": 3,
+        "contract_id": 3,
+        "created_on": "2016-09-19",
+        "code_name": "Willow Studio"
+      },
+      {
+        "sample_id": 4,
+        "contract_id": 5,
+        "created_on": "2021-02-16",
+        "code_name": "Maple Point"
+      },
+      {
+        "sample_id": 5,
+        "contract_id": 1,
+        "created_on": "2021-09-27",
+        "code_name": "Liberty Center"
+      },
+      {
+        "sample_id": 6,
+        "contract_id": 7,
+        "created_on": "2018-01-17",
+        "code_name": "Willow Annex"
+      },
+      {
+        "sample_id": 7,
+        "contract_id": 2,
+        "created_on": "2016-11-22",
+        "code_name": "Maple House"
+      },
+      {
+        "sample_id": 8,
+        "contract_id": 4,
+        "created_on": "2023-10-13",
+        "code_name": "Delta Hall"
+      }
+    ],
+    "TeamSampleLink": [
+      {
+        "team_id": 1,
+        "sample_id": 4,
+        "since": "2018-07-20"
+      },
+      {
+        "team_id": 2,
+        "sample_id": 7,
+        "since": "2015-06-20"
+      },
+      {
+        "team_id": 2,
+        "sample_id": 8,
+        "since": "2022-06-25"
+      },
+      {
+        "team_id": 3,
+        "sample_id": 1,
+        "since": "2017-02-06"
+      },
+      {
+        "team_id": 3,
+        "sample_id": 4,
+        "since": "2016-07-18"
+      },
+      {
+        "team_id": 3,
+        "sample_id": 8,
+        "since": "2020-01-17"
+      },
+      {
+        "team_id": 4,
+        "sample_id": 2,
+        "since": "2026-08-11"
+      },
+      {
+        "team_id": 4,
+        "sample_id": 3,
+        "since": "2019-03-05"
+      },
+      {
+        "team_id": 4,
+        "sample_id": 5,
+        "since": "2016-04-18"
+      },
+      {
+        "team_id": 4,
+        "sample_id": 8,
+        "since": "2020-11-25"
+      },
+      {
+        "team_id": 5,
+        "sample_id": 8,
+        "since": "2025-12-09"
+      },
+      {
+        "team_id": 6,
+        "sample_id": 1,
+        "since": "2026-04-27"
+      },
+      {
+        "team_id": 6,
+        "sample_id": 7,
+        "since": "2025-08-18"
+      }
+    ]
+  }
+}

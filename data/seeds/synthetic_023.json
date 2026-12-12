@@ -1,0 +1,766 @@
+{
+  "name": "synthetic_023",
+  "entities": {
+    "Plot": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "plot_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        },
+        "start_date": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "capacity": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "plot_code"
+      ]
+    },
+    "Event": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "event_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "start_date": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "label": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "price": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "plot_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "event_id"
+      ]
+    },
+    "Member": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "member_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "due_date": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "phone": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "event_id": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "member_id"
+      ]
+    },
+    "Invoice": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "invoice_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        },
+        "rating": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "label": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "member_id": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "invoice_code"
+      ]
+    },
+    "Farm": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "farm_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "capacity": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "due_date": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "invoice_code": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "farm_id"
+      ]
+    },
+    "Lab": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "lab_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "code_name": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "created_on": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "quantity": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "member_id": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "lab_id"
+      ]
+    },
+    "EventItem": {
+      "weak": true,
+      "associative": false,
+      "attributes": {
+        "item_no": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "note": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "amount": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "event_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "event_id",
+        "item_no"
+      ]
+    },
+    "MemberFarmLink": {
+      "weak": false,
+      "associative": true,
+      "attributes": {
+        "since": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "member_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "farm_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "member_id",
+        "farm_id"
+      ]
+    }
+  },
+  "relationships": [
+    {
+      "name": "has_event_item",
+      "parent": "Event",
+      "child": "EventItem",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": true,
+      "fk": {
+        "table": "EventItem",
+        "columns": [
+          "event_id"
+        ],
+        "ref_table": "Event",
+        "ref_columns": [
+          "event_id"
+        ]
+      }
+    },
+    {
+      "name": "member_farm_link_member",
+      "parent": "Member",
+      "child": "MemberFarmLink",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "MemberFarmLink",
+        "columns": [
+          "member_id"
+        ],
+        "ref_table": "Member",
+        "ref_columns": [
+          "member_id"
+        ]
+      }
+    },
+    {
+      "name": "member_farm_link_farm",
+      "parent": "Farm",
+      "child": "MemberFarmLink",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "MemberFarmLink",
+        "columns": [
+          "farm_id"
+        ],
+        "ref_table": "Farm",
+        "ref_columns": [
+          "farm_id"
+        ]
+      }
+    },
+    {
+      "name": "plot_event",
+      "parent": "Plot",
+      "child": "Event",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Event",
+        "columns": [
+          "plot_code"
+        ],
+        "ref_table": "Plot",
+        "ref_columns": [
+          "plot_code"
+        ]
+      }
+    },
+    {
+      "name": "event_member",
+      "parent": "Event",
+      "child": "Member",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "partial",
+      "identifying": false,
+      "fk": {
+        "table": "Member",
+        "columns": [
+          "event_id"
+        ],
+        "ref_table": "Event",
+        "ref_columns": [
+          "event_id"
+        ]
+      }
+    },
+    {
+      "name": "member_invoice",
+      "parent": "Member",
+      "child": "Invoice",
+      "cardinality": "1:N",
+      "parent_participation": "total",
+      "child_participation": "partial",
+      "identifying": false,
+      "fk": {
+        "table": "Invoice",
+        "columns": [
+          "member_id"
+        ],
+        "ref_table": "Member",
+        "ref_columns": [
+          "member_id"
+        ]
+      }
+    },
+    {
+      "name": "invoice_farm",
+      "parent": "Invoice",
+      "child": "Farm",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "partial",
+      "identifying": false,
+      "fk": {
+        "table": "Farm",
+        "columns": [
+          "invoice_code"
+        ],
+        "ref_table": "Invoice",
+        "ref_columns": [
+          "invoice_code"
+        ]
+      }
+    },
+    {
+      "name": "member_lab",
+      "parent": "Member",
+      "child": "Lab",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "partial",
+      "identifying": false,
+      "fk": {
+        "table": "Lab",
+        "columns": [
+          "member_id"
+        ],
+        "ref_table": "Member",
+        "ref_columns": [
+          "member_id"
+        ]
+      }
+    }
+  ],
+  "data": {
+    "Plot": [
+      {
+        "plot_code": "P-01",
+        "start_date": "2018-04-23",
+        "capacity": 198
+      },
+      {
+        "plot_code": "P-02",
+        "start_date": "2016-11-20",
+        "capacity": 298
+      },
+      {
+        "plot_code": "P-03",
+        "start_date": "2018-08-04",
+        "capacity": 332
+      },
+      {
+        "plot_code": "P-04",
+        "start_date": "2020-11-15",
+        "capacity": 339
+      },
+      {
+        "plot_code": "P-05",
+        "start_date": "2024-09-04",
+        "capacity": 124
+      }
+    ],
+    "Event": [
+      {
+        "event_id": 1,
+        "plot_code": "P-04",
+        "start_date": "2017-12-20",
+        "label": "Willow",
+        "price": 382.67
+      },
+      {
+        "event_id": 2,
+        "plot_code": "P-03",
+        "start_date": "2022-02-13",
+        "label": "Delta",
+        "price": 949.53
+      },
+      {
+        "event_id": 3,
+        "plot_code": "P-03",
+        "start_date": "2020-07-02",
+        "label": "Prairie",
+        "price": 538.72
+      },
+      {
+        "event_id": 4,
+        "plot_code": "P-03",
+        "start_date": "2018-01-24",
+        "label": "Willow",
+        "price": 399.11
+      },
+      {
+        "event_id": 5,
+        "plot_code": "P-01",
+        "start_date": "2017-07-11",
+        "label": "North",
+        "price": 451.39
+      },
+      {
+        "event_id": 6,
+        "plot_code": "P-03",
+        "start_date": "2021-11-01",
+        "label": "Summit",
+        "price": 919.97
+      },
+      {
+        "event_id": 7,
+        "plot_code": "P-04",
+        "start_date": "2021-02-07",
+        "label": "Central",
+        "price": 821.6
+      }
+    ],
+    "Member": [
+      {
+        "member_id": 1,
+        "event_id": 5,
+        "due_date": "2023-01-26",
+        "phone": "402-555-9783"
+      },
+      {
+        "member_id": 2,
+        "event_id": 4,
+        "due_date": "2019-08-08",
+        "phone": "402-555-5248"
+      },
+      {
+        "member_id": 3,
+        "event_id": null,
+        "due_date": "2026-03-18",
+        "phone": "402-555-3292"
+      },
+      {
+        "member_id": 4,
+        "event_id": null,
+        "due_date": "2017-01-07",
+        "phone": "402-555-2704"
+      },
+      {
+        "member_id": 5,
+        "event_id": 6,
+        "due_date": "2024-08-20",
+        "phone": "402-555-8813"
+      },
+      {
+        "member_id": 6,
+        "event_id": 3,
+        "due_date": "2026-12-22",
+        "phone": "402-555-1459"
+      }
+    ],
+    "Invoice": [
+      {
+        "invoice_code": "I-01",
+        "member_id": 4,
+        "rating": 362,
+        "label": "Cedar"
+      },
+      {
+        "invoice_code": "I-02",
+        "member_id": 6,
+        "rating": 119,
+        "label": "Liberty"
+      },
+      {
+        "invoice_code": "I-03",
+        "member_id": 3,
+        "rating": 320,
+        "label": "Lincoln"
+      },
+      {
+        "invoice_code": "I-04",
+        "member_id": 1,
+        "rating": 166,
+        "label": "Granite"
+      },
+      {
+        "invoice_code": "I-05",
+        "member_id": 6,
+        "rating": 265,
+        "label": "Pioneer"
+      },
+      {
+        "invoice_code": "I-06",
+        "member_id": 5,
+        "rating": 10,
+        "label": "Maple"
+      },
+      {
+        "invoice_code": "I-07",
+        "member_id": 2,
+        "rating": 78,
+        "label": "River"
+      },
+      {
+        "invoice_code": "I-08",
+        "member_id": 2,
+        "rating": 408,
+        "label": "Willow"
+      }
+    ],
+    "Farm": [
+      {
+        "farm_id": 1,
+        "invoice_code": "I-08",
+        "capacity": 243,
+        "due_date": "2016-09-25"
+      },
+      {
+        "farm_id": 2,
+        "invoice_code": "I-04",
+        "capacity": 127,
+        "due_date": "2016-05-15"
+      },
+      {
+        "farm_id": 3,
+        "invoice_code": null,
+        "capacity": 88,
+        "due_date": "2020-01-09"
+      },
+      {
+        "farm_id": 4,
+        "invoice_code": "I-05",
+        "capacity": 96,
+        "due_date": "2022-06-01"
+      }
+    ],
+    "Lab": [
+      {
+        "lab_id": 1,
+        "member_id": null,
+        "code_name": "Liberty Tower",
+        "created_on": "2017-08-23",
+        "quantity": 485
+      },
+      {
+        "lab_id": 2,
+        "member_id": 3,
+        "code_name": "Summit Tower",
+        "created_on": "2017-03-14",
+        "quantity": 380
+      },
+      {
+        "lab_id": 3,
+        "member_id": null,
+        "code_name": "Oak Annex",
+        "created_on": "2022-11-03",
+        "quantity": 122
+      },
+      {
+        "lab_id": 4,
+        "member_id": 5,
+        "code_name": "Harbor Depot",
+        "created_on": "2024-11-06",
+        "quantity": 366
+      }
+    ],
+    "EventItem": [
+      {
+        "event_id": 1,
+        "item_no": 1,
+        "note": "North",
+        "amount": 571.48
+      },
+      {
+        "event_id": 2,
+        "item_no": 1,
+        "note": "Valley",
+        "amount": 118.91
+      },
+      {
+        "event_id": 2,
+        "item_no": 2,
+        "note": "Cedar",
+        "amount": 92.53
+      },
+      {
+        "event_id": 2,
+        "item_no": 3,
+        "note": "Granite",
+        "amount": 656.82
+      },
+      {
+        "event_id": 3,
+        "item_no": 1,
+        "note": "Liberty",
+        "amount": 3.14
+      },
+      {
+        "event_id": 3,
+        "item_no": 2,
+        "note": "Cedar",
+        "amount": 847.16
+      },
+      {
+        "event_id": 4,
+        "item_no": 1,
+        "note": "Liberty",
+        "amount": 278.55
+      },
+      {
+        "event_id": 4,
+        "item_no": 2,
+        "note": "North",
+        "amount": 991.51
+      },
+      {
+        "event_id": 4,
+        "item_no": 3,
+        "note": "Central",
+        "amount": 98.66
+      },
+      {
+        "event_id": 5,
+        "item_no": 1,
+        "note": "Liberty",
+        "amount": 82.37
+      },
+      {
+        "event_id": 6,
+        "item_no": 1,
+        "note": "Liberty",
+        "amount": 351.08
+      },
+      {
+        "event_id": 6,
+        "item_no": 2,
+        "note": "River",
+        "amount": 760.0
+      },
+      {
+        "event_id": 6,
+        "item_no": 3,
+        "note": "Valley",
+        "amount": 129.57
+      },
+      {
+        "event_id": 7,
+        "item_no": 1,
+        "note": "Liberty",
+        "amount": 754.91
+      },
+      {
+        "event_id": 7,
+        "item_no": 2,
+        "note": "Delta",
+        "amount": 383.99
+      }
+    ],
+    "MemberFarmLink": [
+      {
+        "member_id": 1,
+        "farm_id": 1,
+        "since": "2018-05-05"
+      },
+      {
+        "member_id": 1,
+        "farm_id": 3,
+        "since": "2023-02-09"
+      },
+      {
+        "member_id": 1,
+        "farm_id": 4,
+        "since": "2018-05-27"
+      },
+      {
+        "member_id": 2,
+        "farm_id": 2,
+        "since": "2023-07-19"
+      },
+      {
+        "member_id": 3,
+        "farm_id": 4,
+        "since": "2022-09-15"
+      },
+      {
+        "member_id": 4,
+        "farm_id": 1,
+        "since": "2020-08-27"
+      },
+      {
+        "member_id": 4,
+        "farm_id": 2,
+        "since": "2020-02-16"
+      },
+      {
+        "member_id": 5,
+        "farm_id": 3,
+        "since": "2018-08-18"
+      },
+      {
+        "member_id": 6,
+        "farm_id": 1,
+        "since": "2022-10-06"
+      },
+      {
+        "member_id": 6,
+        "farm_id": 2,
+        "since": "2024-10-19"
+      },
+      {
+        "member_id": 6,
+        "farm_id": 3,
+        "since": "2025-12-16"
+      }
+    ]
+  }
+}

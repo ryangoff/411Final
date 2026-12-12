@@ -1,0 +1,676 @@
+{
+  "name": "synthetic_034",
+  "entities": {
+    "Member": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "member_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        },
+        "price": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "label": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "level": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "member_code"
+      ]
+    },
+    "Driver": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "driver_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "score": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "duration": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "member_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "driver_id"
+      ]
+    },
+    "Client": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "client_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "cost": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "duration": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "member_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "client_id"
+      ]
+    },
+    "Mentor": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "mentor_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "name": {
+          "type": "str",
+          "nullable": true,
+          "unique": true
+        },
+        "due_date": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "driver_id": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "mentor_id"
+      ]
+    },
+    "Vehicle": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "vehicle_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "due_date": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "cost": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "client_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "vehicle_id"
+      ]
+    },
+    "Event": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "event_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "duration": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "score": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "created_on": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "driver_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "event_id"
+      ]
+    },
+    "MentorItem": {
+      "weak": true,
+      "associative": false,
+      "attributes": {
+        "item_no": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        },
+        "note": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "amount": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "mentor_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "mentor_id",
+        "item_no"
+      ]
+    }
+  },
+  "relationships": [
+    {
+      "name": "has_mentor_item",
+      "parent": "Mentor",
+      "child": "MentorItem",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": true,
+      "fk": {
+        "table": "MentorItem",
+        "columns": [
+          "mentor_id"
+        ],
+        "ref_table": "Mentor",
+        "ref_columns": [
+          "mentor_id"
+        ]
+      }
+    },
+    {
+      "name": "member_driver",
+      "parent": "Member",
+      "child": "Driver",
+      "cardinality": "1:N",
+      "parent_participation": "total",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Driver",
+        "columns": [
+          "member_code"
+        ],
+        "ref_table": "Member",
+        "ref_columns": [
+          "member_code"
+        ]
+      }
+    },
+    {
+      "name": "member_client",
+      "parent": "Member",
+      "child": "Client",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Client",
+        "columns": [
+          "member_code"
+        ],
+        "ref_table": "Member",
+        "ref_columns": [
+          "member_code"
+        ]
+      }
+    },
+    {
+      "name": "driver_mentor",
+      "parent": "Driver",
+      "child": "Mentor",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "partial",
+      "identifying": false,
+      "fk": {
+        "table": "Mentor",
+        "columns": [
+          "driver_id"
+        ],
+        "ref_table": "Driver",
+        "ref_columns": [
+          "driver_id"
+        ]
+      }
+    },
+    {
+      "name": "client_vehicle",
+      "parent": "Client",
+      "child": "Vehicle",
+      "cardinality": "1:N",
+      "parent_participation": "total",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Vehicle",
+        "columns": [
+          "client_id"
+        ],
+        "ref_table": "Client",
+        "ref_columns": [
+          "client_id"
+        ]
+      }
+    },
+    {
+      "name": "driver_event",
+      "parent": "Driver",
+      "child": "Event",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Event",
+        "columns": [
+          "driver_id"
+        ],
+        "ref_table": "Driver",
+        "ref_columns": [
+          "driver_id"
+        ]
+      }
+    }
+  ],
+  "data": {
+    "Member": [
+      {
+        "member_code": "M-01",
+        "price": 723.2,
+        "label": "Willow",
+        "level": 383
+      },
+      {
+        "member_code": "M-02",
+        "price": 16.92,
+        "label": "Union",
+        "level": 3
+      },
+      {
+        "member_code": "M-03",
+        "price": 963.64,
+        "label": "Liberty",
+        "level": 340
+      },
+      {
+        "member_code": "M-04",
+        "price": 859.33,
+        "label": "Delta",
+        "level": 233
+      },
+      {
+        "member_code": "M-05",
+        "price": 886.17,
+        "label": "Union",
+        "level": 333
+      },
+      {
+        "member_code": "M-06",
+        "price": 858.22,
+        "label": "Central",
+        "level": 427
+      }
+    ],
+    "Driver": [
+      {
+        "driver_id": 1,
+        "member_code": "M-03",
+        "score": 898.32,
+        "duration": 457
+      },
+      {
+        "driver_id": 2,
+        "member_code": "M-02",
+        "score": 382.75,
+        "duration": 96
+      },
+      {
+        "driver_id": 3,
+        "member_code": "M-05",
+        "score": 285.56,
+        "duration": 153
+      },
+      {
+        "driver_id": 4,
+        "member_code": "M-04",
+        "score": 357.62,
+        "duration": 437
+      },
+      {
+        "driver_id": 5,
+        "member_code": "M-01",
+        "score": 190.64,
+        "duration": 203
+      },
+      {
+        "driver_id": 6,
+        "member_code": "M-06",
+        "score": 993.28,
+        "duration": 218
+      }
+    ],
+    "Client": [
+      {
+        "client_id": 1,
+        "member_code": "M-01",
+        "cost": 737.39,
+        "duration": 93
+      },
+      {
+        "client_id": 2,
+        "member_code": "M-04",
+        "cost": 570.1,
+        "duration": 358
+      },
+      {
+        "client_id": 3,
+        "member_code": "M-06",
+        "cost": 58.19,
+        "duration": 402
+      },
+      {
+        "client_id": 4,
+        "member_code": "M-06",
+        "cost": 23.43,
+        "duration": 123
+      },
+      {
+        "client_id": 5,
+        "member_code": "M-02",
+        "cost": 854.69,
+        "duration": 420
+      },
+      {
+        "client_id": 6,
+        "member_code": "M-03",
+        "cost": 45.69,
+        "duration": 262
+      }
+    ],
+    "Mentor": [
+      {
+        "mentor_id": 1,
+        "driver_id": 2,
+        "name": "Grace Garcia-1",
+        "due_date": "2016-02-23"
+      },
+      {
+        "mentor_id": 2,
+        "driver_id": 6,
+        "name": "Quinn Olsen-2",
+        "due_date": "2021-08-25"
+      },
+      {
+        "mentor_id": 3,
+        "driver_id": 5,
+        "name": "Grace Nguyen-3",
+        "due_date": "2018-12-19"
+      },
+      {
+        "mentor_id": 4,
+        "driver_id": 6,
+        "name": "Wen Brown-4",
+        "due_date": "2015-05-16"
+      },
+      {
+        "mentor_id": 5,
+        "driver_id": 3,
+        "name": "Kira Kim-5",
+        "due_date": "2016-08-21"
+      },
+      {
+        "mentor_id": 6,
+        "driver_id": 1,
+        "name": "Priya Brown-6",
+        "due_date": "2024-01-26"
+      },
+      {
+        "mentor_id": 7,
+        "driver_id": 2,
+        "name": "Uma Olsen-7",
+        "due_date": "2015-11-07"
+      }
+    ],
+    "Vehicle": [
+      {
+        "vehicle_id": 1,
+        "client_id": 4,
+        "due_date": "2018-07-13",
+        "cost": 361.77
+      },
+      {
+        "vehicle_id": 2,
+        "client_id": 5,
+        "due_date": "2016-09-08",
+        "cost": 555.16
+      },
+      {
+        "vehicle_id": 3,
+        "client_id": 1,
+        "due_date": "2026-04-18",
+        "cost": 975.95
+      },
+      {
+        "vehicle_id": 4,
+        "client_id": 3,
+        "due_date": "2017-08-20",
+        "cost": 242.8
+      },
+      {
+        "vehicle_id": 5,
+        "client_id": 2,
+        "due_date": "2019-11-24",
+        "cost": 939.77
+      },
+      {
+        "vehicle_id": 6,
+        "client_id": 3,
+        "due_date": "2023-06-20",
+        "cost": 757.47
+      },
+      {
+        "vehicle_id": 7,
+        "client_id": 1,
+        "due_date": "2021-06-07",
+        "cost": 627.49
+      },
+      {
+        "vehicle_id": 8,
+        "client_id": 6,
+        "due_date": "2016-07-14",
+        "cost": 574.52
+      }
+    ],
+    "Event": [
+      {
+        "event_id": 1,
+        "driver_id": 5,
+        "duration": 339,
+        "score": 290.08,
+        "created_on": "2022-01-19"
+      },
+      {
+        "event_id": 2,
+        "driver_id": 5,
+        "duration": 74,
+        "score": 814.53,
+        "created_on": "2019-01-10"
+      },
+      {
+        "event_id": 3,
+        "driver_id": 4,
+        "duration": 195,
+        "score": 372.1,
+        "created_on": "2020-01-21"
+      },
+      {
+        "event_id": 4,
+        "driver_id": 5,
+        "duration": 495,
+        "score": 255.72,
+        "created_on": "2015-03-12"
+      },
+      {
+        "event_id": 5,
+        "driver_id": 6,
+        "duration": 458,
+        "score": 883.34,
+        "created_on": "2019-10-18"
+      },
+      {
+        "event_id": 6,
+        "driver_id": 1,
+        "duration": 220,
+        "score": 987.84,
+        "created_on": "2024-05-07"
+      }
+    ],
+    "MentorItem": [
+      {
+        "mentor_id": 1,
+        "item_no": "A",
+        "note": "Granite",
+        "amount": 124.9
+      },
+      {
+        "mentor_id": 1,
+        "item_no": "B",
+        "note": "Cedar",
+        "amount": 880.51
+      },
+      {
+        "mentor_id": 1,
+        "item_no": "C",
+        "note": "Aurora",
+        "amount": 192.02
+      },
+      {
+        "mentor_id": 2,
+        "item_no": "A",
+        "note": "Prairie",
+        "amount": 520.67
+      },
+      {
+        "mentor_id": 2,
+        "item_no": "B",
+        "note": "Prairie",
+        "amount": 904.74
+      },
+      {
+        "mentor_id": 3,
+        "item_no": "A",
+        "note": "River",
+        "amount": 176.43
+      },
+      {
+        "mentor_id": 4,
+        "item_no": "A",
+        "note": "Valley",
+        "amount": 253.7
+      },
+      {
+        "mentor_id": 5,
+        "item_no": "A",
+        "note": "Liberty",
+        "amount": 202.94
+      },
+      {
+        "mentor_id": 5,
+        "item_no": "B",
+        "note": "Liberty",
+        "amount": 256.47
+      },
+      {
+        "mentor_id": 6,
+        "item_no": "A",
+        "note": "Prairie",
+        "amount": 675.1
+      },
+      {
+        "mentor_id": 6,
+        "item_no": "B",
+        "note": "Oak",
+        "amount": 221.44
+      },
+      {
+        "mentor_id": 6,
+        "item_no": "C",
+        "note": "Delta",
+        "amount": 232.71
+      },
+      {
+        "mentor_id": 7,
+        "item_no": "A",
+        "note": "Prairie",
+        "amount": 440.07
+      },
+      {
+        "mentor_id": 7,
+        "item_no": "B",
+        "note": "Pioneer",
+        "amount": 560.39
+      },
+      {
+        "mentor_id": 7,
+        "item_no": "C",
+        "note": "Lincoln",
+        "amount": 353.4
+      }
+    ]
+  }
+}

@@ -1,0 +1,415 @@
+{
+  "name": "synthetic_043",
+  "entities": {
+    "Batch": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "batch_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        },
+        "phone": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "cost": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "batch_code"
+      ]
+    },
+    "Sponsor": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "sponsor_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "score": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "city": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "batch_code": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "sponsor_id"
+      ]
+    },
+    "Doctor": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "doctor_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "priority": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "name": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "start_date": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "batch_code": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "doctor_id"
+      ]
+    },
+    "Vehicle": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "vehicle_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "cost": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "title": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "priority": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "sponsor_id": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "vehicle_id"
+      ]
+    },
+    "Farm": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "farm_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "code_name": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "price": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "priority": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "vehicle_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "farm_id"
+      ]
+    }
+  },
+  "relationships": [
+    {
+      "name": "batch_sponsor",
+      "parent": "Batch",
+      "child": "Sponsor",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "partial",
+      "identifying": false,
+      "fk": {
+        "table": "Sponsor",
+        "columns": [
+          "batch_code"
+        ],
+        "ref_table": "Batch",
+        "ref_columns": [
+          "batch_code"
+        ]
+      }
+    },
+    {
+      "name": "batch_doctor",
+      "parent": "Batch",
+      "child": "Doctor",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "partial",
+      "identifying": false,
+      "fk": {
+        "table": "Doctor",
+        "columns": [
+          "batch_code"
+        ],
+        "ref_table": "Batch",
+        "ref_columns": [
+          "batch_code"
+        ]
+      }
+    },
+    {
+      "name": "sponsor_vehicle",
+      "parent": "Sponsor",
+      "child": "Vehicle",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "partial",
+      "identifying": false,
+      "fk": {
+        "table": "Vehicle",
+        "columns": [
+          "sponsor_id"
+        ],
+        "ref_table": "Sponsor",
+        "ref_columns": [
+          "sponsor_id"
+        ]
+      }
+    },
+    {
+      "name": "vehicle_farm",
+      "parent": "Vehicle",
+      "child": "Farm",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Farm",
+        "columns": [
+          "vehicle_id"
+        ],
+        "ref_table": "Vehicle",
+        "ref_columns": [
+          "vehicle_id"
+        ]
+      }
+    }
+  ],
+  "data": {
+    "Batch": [
+      {
+        "batch_code": "B-01",
+        "phone": "402-555-5892",
+        "cost": 666.34
+      },
+      {
+        "batch_code": "B-02",
+        "phone": "402-555-7837",
+        "cost": 646.02
+      },
+      {
+        "batch_code": "B-03",
+        "phone": "402-555-1941",
+        "cost": 94.88
+      },
+      {
+        "batch_code": "B-04",
+        "phone": "402-555-5103",
+        "cost": 42.7
+      },
+      {
+        "batch_code": "B-05",
+        "phone": "402-555-9448",
+        "cost": 838.79
+      },
+      {
+        "batch_code": "B-06",
+        "phone": "402-555-2784",
+        "cost": 53.28
+      }
+    ],
+    "Sponsor": [
+      {
+        "sponsor_id": 1,
+        "batch_code": "B-04",
+        "score": 879.81,
+        "city": "Valley"
+      },
+      {
+        "sponsor_id": 2,
+        "batch_code": "B-06",
+        "score": 572.18,
+        "city": "North"
+      },
+      {
+        "sponsor_id": 3,
+        "batch_code": "B-01",
+        "score": 334.12,
+        "city": "North"
+      },
+      {
+        "sponsor_id": 4,
+        "batch_code": "B-06",
+        "score": 697.57,
+        "city": "Maple"
+      },
+      {
+        "sponsor_id": 5,
+        "batch_code": "B-03",
+        "score": 447.24,
+        "city": "Union"
+      }
+    ],
+    "Doctor": [
+      {
+        "doctor_id": 1,
+        "batch_code": "B-05",
+        "priority": 173,
+        "name": "Yusuf Garcia",
+        "start_date": "2024-09-23"
+      },
+      {
+        "doctor_id": 2,
+        "batch_code": "B-03",
+        "priority": 210,
+        "name": "Ben Brown",
+        "start_date": "2023-07-19"
+      },
+      {
+        "doctor_id": 3,
+        "batch_code": null,
+        "priority": 442,
+        "name": "Omar Lopez",
+        "start_date": "2020-08-06"
+      },
+      {
+        "doctor_id": 4,
+        "batch_code": "B-01",
+        "priority": 29,
+        "name": "Ava Nguyen",
+        "start_date": "2018-08-19"
+      }
+    ],
+    "Vehicle": [
+      {
+        "vehicle_id": 1,
+        "sponsor_id": 1,
+        "cost": 365.84,
+        "title": "Aurora Tower",
+        "priority": 198
+      },
+      {
+        "vehicle_id": 2,
+        "sponsor_id": null,
+        "cost": 138.14,
+        "title": "Cedar Center",
+        "priority": 72
+      },
+      {
+        "vehicle_id": 3,
+        "sponsor_id": 1,
+        "cost": 441.14,
+        "title": "Aurora Hall",
+        "priority": 433
+      },
+      {
+        "vehicle_id": 4,
+        "sponsor_id": 4,
+        "cost": 844.05,
+        "title": "Summit Plaza",
+        "priority": 205
+      }
+    ],
+    "Farm": [
+      {
+        "farm_id": 1,
+        "vehicle_id": 2,
+        "code_name": "Cedar Tower",
+        "price": 61.28,
+        "priority": 340
+      },
+      {
+        "farm_id": 2,
+        "vehicle_id": 2,
+        "code_name": "River Lab",
+        "price": 749.38,
+        "priority": 138
+      },
+      {
+        "farm_id": 3,
+        "vehicle_id": 4,
+        "code_name": "Maple Plaza",
+        "price": 446.64,
+        "priority": 57
+      },
+      {
+        "farm_id": 4,
+        "vehicle_id": 1,
+        "code_name": "Union Plaza",
+        "price": 408.99,
+        "priority": 186
+      },
+      {
+        "farm_id": 5,
+        "vehicle_id": 4,
+        "code_name": "North Tower",
+        "price": 203.19,
+        "priority": 58
+      },
+      {
+        "farm_id": 6,
+        "vehicle_id": 3,
+        "code_name": "Summit Center",
+        "price": 103.87,
+        "priority": 316
+      },
+      {
+        "farm_id": 7,
+        "vehicle_id": 4,
+        "code_name": "Central Center",
+        "price": 343.67,
+        "priority": 164
+      }
+    ]
+  }
+}

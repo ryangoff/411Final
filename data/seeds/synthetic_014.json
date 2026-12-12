@@ -1,0 +1,739 @@
+{
+  "name": "synthetic_014",
+  "entities": {
+    "Farm": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "farm_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        },
+        "level": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "name": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "weight": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "farm_code"
+      ]
+    },
+    "Policy": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "policy_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        },
+        "city": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "weight": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "level": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "farm_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "policy_code"
+      ]
+    },
+    "Reading": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "reading_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "quantity": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "start_date": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "weight": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "farm_code": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "reading_id"
+      ]
+    },
+    "Visit": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "visit_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "score": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "phone": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "duration": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "policy_code": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "visit_id"
+      ]
+    },
+    "Supplier": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "supplier_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "start_date": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "priority": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "farm_code": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "visit_id": {
+          "type": "int",
+          "nullable": true,
+          "unique": true
+        }
+      },
+      "primary_key": [
+        "supplier_id"
+      ]
+    },
+    "Batch": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "batch_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        },
+        "phone": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "due_date": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "quantity": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "supplier_id": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "batch_code"
+      ]
+    },
+    "PolicyItem": {
+      "weak": true,
+      "associative": false,
+      "attributes": {
+        "item_no": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "note": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "amount": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "policy_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "policy_code",
+        "item_no"
+      ]
+    }
+  },
+  "relationships": [
+    {
+      "name": "has_policy_item",
+      "parent": "Policy",
+      "child": "PolicyItem",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": true,
+      "fk": {
+        "table": "PolicyItem",
+        "columns": [
+          "policy_code"
+        ],
+        "ref_table": "Policy",
+        "ref_columns": [
+          "policy_code"
+        ]
+      }
+    },
+    {
+      "name": "farm_policy",
+      "parent": "Farm",
+      "child": "Policy",
+      "cardinality": "1:N",
+      "parent_participation": "total",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Policy",
+        "columns": [
+          "farm_code"
+        ],
+        "ref_table": "Farm",
+        "ref_columns": [
+          "farm_code"
+        ]
+      }
+    },
+    {
+      "name": "farm_reading",
+      "parent": "Farm",
+      "child": "Reading",
+      "cardinality": "1:N",
+      "parent_participation": "total",
+      "child_participation": "partial",
+      "identifying": false,
+      "fk": {
+        "table": "Reading",
+        "columns": [
+          "farm_code"
+        ],
+        "ref_table": "Farm",
+        "ref_columns": [
+          "farm_code"
+        ]
+      }
+    },
+    {
+      "name": "policy_visit",
+      "parent": "Policy",
+      "child": "Visit",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "partial",
+      "identifying": false,
+      "fk": {
+        "table": "Visit",
+        "columns": [
+          "policy_code"
+        ],
+        "ref_table": "Policy",
+        "ref_columns": [
+          "policy_code"
+        ]
+      }
+    },
+    {
+      "name": "farm_supplier",
+      "parent": "Farm",
+      "child": "Supplier",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "partial",
+      "identifying": false,
+      "fk": {
+        "table": "Supplier",
+        "columns": [
+          "farm_code"
+        ],
+        "ref_table": "Farm",
+        "ref_columns": [
+          "farm_code"
+        ]
+      }
+    },
+    {
+      "name": "supplier_batch",
+      "parent": "Supplier",
+      "child": "Batch",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "partial",
+      "identifying": false,
+      "fk": {
+        "table": "Batch",
+        "columns": [
+          "supplier_id"
+        ],
+        "ref_table": "Supplier",
+        "ref_columns": [
+          "supplier_id"
+        ]
+      }
+    },
+    {
+      "name": "visit_one_supplier",
+      "parent": "Visit",
+      "child": "Supplier",
+      "cardinality": "1:1",
+      "parent_participation": "partial",
+      "child_participation": "partial",
+      "identifying": false,
+      "fk": {
+        "table": "Supplier",
+        "columns": [
+          "visit_id"
+        ],
+        "ref_table": "Visit",
+        "ref_columns": [
+          "visit_id"
+        ]
+      }
+    }
+  ],
+  "data": {
+    "Farm": [
+      {
+        "farm_code": "F-01",
+        "level": 385,
+        "name": "Chloe Kim",
+        "weight": 953.99
+      },
+      {
+        "farm_code": "F-02",
+        "level": 120,
+        "name": "Grace Patel",
+        "weight": 61.28
+      },
+      {
+        "farm_code": "F-03",
+        "level": 283,
+        "name": "Uma Ali",
+        "weight": 240.15
+      },
+      {
+        "farm_code": "F-04",
+        "level": 196,
+        "name": "Uma Chen",
+        "weight": 233.73
+      }
+    ],
+    "Policy": [
+      {
+        "policy_code": "P-01",
+        "farm_code": "F-01",
+        "city": "Lincoln",
+        "weight": 638.78,
+        "level": 88
+      },
+      {
+        "policy_code": "P-02",
+        "farm_code": "F-03",
+        "city": "Valley",
+        "weight": 533.96,
+        "level": 360
+      },
+      {
+        "policy_code": "P-03",
+        "farm_code": "F-03",
+        "city": "Willow",
+        "weight": 388.75,
+        "level": 217
+      },
+      {
+        "policy_code": "P-04",
+        "farm_code": "F-04",
+        "city": "Summit",
+        "weight": 34.28,
+        "level": 271
+      },
+      {
+        "policy_code": "P-05",
+        "farm_code": "F-01",
+        "city": "Maple",
+        "weight": 2.05,
+        "level": 423
+      },
+      {
+        "policy_code": "P-06",
+        "farm_code": "F-04",
+        "city": "Summit",
+        "weight": 985.52,
+        "level": 98
+      },
+      {
+        "policy_code": "P-07",
+        "farm_code": "F-02",
+        "city": "Prairie",
+        "weight": 269.98,
+        "level": 171
+      }
+    ],
+    "Reading": [
+      {
+        "reading_id": 1,
+        "farm_code": "F-04",
+        "quantity": 277,
+        "start_date": "2018-05-23",
+        "weight": 650.15
+      },
+      {
+        "reading_id": 2,
+        "farm_code": "F-01",
+        "quantity": 187,
+        "start_date": "2022-09-24",
+        "weight": 375.93
+      },
+      {
+        "reading_id": 3,
+        "farm_code": "F-02",
+        "quantity": 139,
+        "start_date": "2025-04-18",
+        "weight": 192.12
+      },
+      {
+        "reading_id": 4,
+        "farm_code": "F-01",
+        "quantity": 153,
+        "start_date": "2017-03-28",
+        "weight": 886.59
+      },
+      {
+        "reading_id": 5,
+        "farm_code": "F-02",
+        "quantity": 190,
+        "start_date": "2018-08-01",
+        "weight": 663.28
+      },
+      {
+        "reading_id": 6,
+        "farm_code": "F-03",
+        "quantity": 201,
+        "start_date": "2023-08-09",
+        "weight": 418.41
+      },
+      {
+        "reading_id": 7,
+        "farm_code": "F-02",
+        "quantity": 183,
+        "start_date": "2017-01-17",
+        "weight": 432.97
+      },
+      {
+        "reading_id": 8,
+        "farm_code": "F-02",
+        "quantity": 103,
+        "start_date": "2016-06-15",
+        "weight": 392.66
+      }
+    ],
+    "Visit": [
+      {
+        "visit_id": 1,
+        "policy_code": "P-03",
+        "score": 762.57,
+        "phone": "402-555-2643",
+        "duration": 178
+      },
+      {
+        "visit_id": 2,
+        "policy_code": "P-03",
+        "score": 985.62,
+        "phone": "402-555-3174",
+        "duration": 100
+      },
+      {
+        "visit_id": 3,
+        "policy_code": "P-03",
+        "score": 12.14,
+        "phone": "402-555-7165",
+        "duration": 223
+      },
+      {
+        "visit_id": 4,
+        "policy_code": "P-05",
+        "score": 150.94,
+        "phone": "402-555-8710",
+        "duration": 260
+      },
+      {
+        "visit_id": 5,
+        "policy_code": null,
+        "score": 709.68,
+        "phone": "402-555-8738",
+        "duration": 353
+      }
+    ],
+    "Supplier": [
+      {
+        "supplier_id": 1,
+        "farm_code": null,
+        "visit_id": 4,
+        "start_date": "2023-09-03",
+        "priority": 356
+      },
+      {
+        "supplier_id": 2,
+        "farm_code": "F-04",
+        "visit_id": null,
+        "start_date": "2025-07-06",
+        "priority": 129
+      },
+      {
+        "supplier_id": 3,
+        "farm_code": "F-02",
+        "visit_id": 2,
+        "start_date": "2024-11-24",
+        "priority": 360
+      },
+      {
+        "supplier_id": 4,
+        "farm_code": "F-03",
+        "visit_id": 5,
+        "start_date": "2021-04-20",
+        "priority": 295
+      },
+      {
+        "supplier_id": 5,
+        "farm_code": "F-02",
+        "visit_id": 1,
+        "start_date": "2017-07-01",
+        "priority": 267
+      },
+      {
+        "supplier_id": 6,
+        "farm_code": "F-01",
+        "visit_id": 3,
+        "start_date": "2021-03-27",
+        "priority": 109
+      },
+      {
+        "supplier_id": 7,
+        "farm_code": "F-02",
+        "visit_id": null,
+        "start_date": "2018-12-14",
+        "priority": 126
+      },
+      {
+        "supplier_id": 8,
+        "farm_code": "F-02",
+        "visit_id": null,
+        "start_date": "2017-05-08",
+        "priority": 322
+      }
+    ],
+    "Batch": [
+      {
+        "batch_code": "B-01",
+        "supplier_id": 8,
+        "phone": "402-555-8112",
+        "due_date": "2019-07-10",
+        "quantity": 47
+      },
+      {
+        "batch_code": "B-02",
+        "supplier_id": 4,
+        "phone": "402-555-4169",
+        "due_date": "2026-09-14",
+        "quantity": 292
+      },
+      {
+        "batch_code": "B-03",
+        "supplier_id": 8,
+        "phone": "402-555-8802",
+        "due_date": "2023-02-14",
+        "quantity": 64
+      },
+      {
+        "batch_code": "B-04",
+        "supplier_id": 2,
+        "phone": "402-555-2293",
+        "due_date": "2020-09-02",
+        "quantity": 416
+      },
+      {
+        "batch_code": "B-05",
+        "supplier_id": 6,
+        "phone": "402-555-9360",
+        "due_date": "2024-05-18",
+        "quantity": 354
+      },
+      {
+        "batch_code": "B-06",
+        "supplier_id": 6,
+        "phone": "402-555-7624",
+        "due_date": "2021-09-14",
+        "quantity": 202
+      },
+      {
+        "batch_code": "B-07",
+        "supplier_id": 4,
+        "phone": "402-555-5589",
+        "due_date": "2026-02-21",
+        "quantity": 380
+      },
+      {
+        "batch_code": "B-08",
+        "supplier_id": 3,
+        "phone": "402-555-7244",
+        "due_date": "2024-01-10",
+        "quantity": 331
+      }
+    ],
+    "PolicyItem": [
+      {
+        "policy_code": "P-01",
+        "item_no": 1,
+        "note": "Central",
+        "amount": 613.78
+      },
+      {
+        "policy_code": "P-01",
+        "item_no": 2,
+        "note": "Liberty",
+        "amount": 824.64
+      },
+      {
+        "policy_code": "P-01",
+        "item_no": 3,
+        "note": "Union",
+        "amount": 56.2
+      },
+      {
+        "policy_code": "P-02",
+        "item_no": 1,
+        "note": "Cedar",
+        "amount": 921.56
+      },
+      {
+        "policy_code": "P-03",
+        "item_no": 1,
+        "note": "Cedar",
+        "amount": 836.39
+      },
+      {
+        "policy_code": "P-03",
+        "item_no": 2,
+        "note": "Union",
+        "amount": 84.18
+      },
+      {
+        "policy_code": "P-04",
+        "item_no": 1,
+        "note": "Prairie",
+        "amount": 766.63
+      },
+      {
+        "policy_code": "P-05",
+        "item_no": 1,
+        "note": "Summit",
+        "amount": 774.38
+      },
+      {
+        "policy_code": "P-06",
+        "item_no": 1,
+        "note": "Granite",
+        "amount": 833.44
+      },
+      {
+        "policy_code": "P-06",
+        "item_no": 2,
+        "note": "Harbor",
+        "amount": 639.21
+      },
+      {
+        "policy_code": "P-06",
+        "item_no": 3,
+        "note": "Harbor",
+        "amount": 152.63
+      },
+      {
+        "policy_code": "P-07",
+        "item_no": 1,
+        "note": "Maple",
+        "amount": 122.8
+      },
+      {
+        "policy_code": "P-07",
+        "item_no": 2,
+        "note": "Delta",
+        "amount": 749.82
+      }
+    ]
+  }
+}

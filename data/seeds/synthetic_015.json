@@ -1,0 +1,462 @@
+{
+  "name": "synthetic_015",
+  "entities": {
+    "Mentor": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "mentor_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "score": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "phone": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "due_date": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "mentor_id"
+      ]
+    },
+    "Track": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "track_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        },
+        "quantity": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "due_date": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "cost": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "mentor_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "track_code"
+      ]
+    },
+    "Shipment": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "shipment_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "city": {
+          "type": "str",
+          "nullable": true,
+          "unique": true
+        },
+        "due_date": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "cost": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "mentor_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "shipment_id"
+      ]
+    },
+    "Contract": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "contract_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "score": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "duration": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "mentor_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "contract_id"
+      ]
+    },
+    "ShipmentItem": {
+      "weak": true,
+      "associative": false,
+      "attributes": {
+        "item_no": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        },
+        "note": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "amount": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "shipment_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "shipment_id",
+        "item_no"
+      ]
+    }
+  },
+  "relationships": [
+    {
+      "name": "has_shipment_item",
+      "parent": "Shipment",
+      "child": "ShipmentItem",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": true,
+      "fk": {
+        "table": "ShipmentItem",
+        "columns": [
+          "shipment_id"
+        ],
+        "ref_table": "Shipment",
+        "ref_columns": [
+          "shipment_id"
+        ]
+      }
+    },
+    {
+      "name": "mentor_track",
+      "parent": "Mentor",
+      "child": "Track",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Track",
+        "columns": [
+          "mentor_id"
+        ],
+        "ref_table": "Mentor",
+        "ref_columns": [
+          "mentor_id"
+        ]
+      }
+    },
+    {
+      "name": "mentor_shipment",
+      "parent": "Mentor",
+      "child": "Shipment",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Shipment",
+        "columns": [
+          "mentor_id"
+        ],
+        "ref_table": "Mentor",
+        "ref_columns": [
+          "mentor_id"
+        ]
+      }
+    },
+    {
+      "name": "mentor_contract",
+      "parent": "Mentor",
+      "child": "Contract",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Contract",
+        "columns": [
+          "mentor_id"
+        ],
+        "ref_table": "Mentor",
+        "ref_columns": [
+          "mentor_id"
+        ]
+      }
+    }
+  ],
+  "data": {
+    "Mentor": [
+      {
+        "mentor_id": 1,
+        "score": 920.79,
+        "phone": "402-555-7576",
+        "due_date": "2026-10-05"
+      },
+      {
+        "mentor_id": 2,
+        "score": 471.12,
+        "phone": "402-555-4576",
+        "due_date": "2022-12-10"
+      },
+      {
+        "mentor_id": 3,
+        "score": 606.73,
+        "phone": "402-555-1042",
+        "due_date": "2021-05-04"
+      },
+      {
+        "mentor_id": 4,
+        "score": 509.86,
+        "phone": "402-555-3271",
+        "due_date": "2021-05-03"
+      },
+      {
+        "mentor_id": 5,
+        "score": 142.46,
+        "phone": "402-555-6923",
+        "due_date": "2023-01-23"
+      }
+    ],
+    "Track": [
+      {
+        "track_code": "T-01",
+        "mentor_id": 1,
+        "quantity": 296,
+        "due_date": "2016-09-20",
+        "cost": 846.49
+      },
+      {
+        "track_code": "T-02",
+        "mentor_id": 4,
+        "quantity": 278,
+        "due_date": "2021-12-03",
+        "cost": 903.05
+      },
+      {
+        "track_code": "T-03",
+        "mentor_id": 3,
+        "quantity": 173,
+        "due_date": "2025-05-16",
+        "cost": 487.43
+      },
+      {
+        "track_code": "T-04",
+        "mentor_id": 5,
+        "quantity": 211,
+        "due_date": "2020-09-20",
+        "cost": 930.33
+      },
+      {
+        "track_code": "T-05",
+        "mentor_id": 5,
+        "quantity": 143,
+        "due_date": "2017-03-12",
+        "cost": 802.59
+      }
+    ],
+    "Shipment": [
+      {
+        "shipment_id": 1,
+        "mentor_id": 5,
+        "city": "Cedar-1",
+        "due_date": "2020-07-16",
+        "cost": 224.12
+      },
+      {
+        "shipment_id": 2,
+        "mentor_id": 5,
+        "city": "Union-2",
+        "due_date": "2022-06-15",
+        "cost": 289.32
+      },
+      {
+        "shipment_id": 3,
+        "mentor_id": 2,
+        "city": "Aurora-3",
+        "due_date": "2017-06-15",
+        "cost": 528.17
+      },
+      {
+        "shipment_id": 4,
+        "mentor_id": 4,
+        "city": "Harbor-4",
+        "due_date": "2025-03-05",
+        "cost": 496.73
+      },
+      {
+        "shipment_id": 5,
+        "mentor_id": 2,
+        "city": "River-5",
+        "due_date": "2019-08-23",
+        "cost": 276.23
+      },
+      {
+        "shipment_id": 6,
+        "mentor_id": 1,
+        "city": "Pioneer-6",
+        "due_date": "2026-04-28",
+        "cost": 79.6
+      },
+      {
+        "shipment_id": 7,
+        "mentor_id": 1,
+        "city": "Liberty-7",
+        "due_date": "2015-07-05",
+        "cost": 729.95
+      },
+      {
+        "shipment_id": 8,
+        "mentor_id": 4,
+        "city": "Delta-8",
+        "due_date": "2022-03-16",
+        "cost": 294.81
+      }
+    ],
+    "Contract": [
+      {
+        "contract_id": 1,
+        "mentor_id": 3,
+        "score": 156.32,
+        "duration": 485
+      },
+      {
+        "contract_id": 2,
+        "mentor_id": 4,
+        "score": 275.77,
+        "duration": 438
+      },
+      {
+        "contract_id": 3,
+        "mentor_id": 2,
+        "score": 561.23,
+        "duration": 205
+      },
+      {
+        "contract_id": 4,
+        "mentor_id": 1,
+        "score": 752.21,
+        "duration": 428
+      }
+    ],
+    "ShipmentItem": [
+      {
+        "shipment_id": 1,
+        "item_no": "A",
+        "note": "Liberty",
+        "amount": 314.85
+      },
+      {
+        "shipment_id": 2,
+        "item_no": "A",
+        "note": "Oak",
+        "amount": 628.6
+      },
+      {
+        "shipment_id": 2,
+        "item_no": "B",
+        "note": "Oak",
+        "amount": 856.69
+      },
+      {
+        "shipment_id": 2,
+        "item_no": "C",
+        "note": "Prairie",
+        "amount": 442.87
+      },
+      {
+        "shipment_id": 3,
+        "item_no": "A",
+        "note": "River",
+        "amount": 701.38
+      },
+      {
+        "shipment_id": 4,
+        "item_no": "A",
+        "note": "Summit",
+        "amount": 603.22
+      },
+      {
+        "shipment_id": 4,
+        "item_no": "B",
+        "note": "Granite",
+        "amount": 383.9
+      },
+      {
+        "shipment_id": 5,
+        "item_no": "A",
+        "note": "Granite",
+        "amount": 582.8
+      },
+      {
+        "shipment_id": 6,
+        "item_no": "A",
+        "note": "River",
+        "amount": 605.93
+      },
+      {
+        "shipment_id": 7,
+        "item_no": "A",
+        "note": "Aurora",
+        "amount": 189.27
+      },
+      {
+        "shipment_id": 8,
+        "item_no": "A",
+        "note": "Valley",
+        "amount": 92.97
+      }
+    ]
+  }
+}

@@ -1,0 +1,918 @@
+{
+  "name": "synthetic_022",
+  "entities": {
+    "Farm": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "farm_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        },
+        "priority": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "code_name": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "farm_code"
+      ]
+    },
+    "Claim": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "claim_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "cost": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "start_date": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "name": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "farm_code": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "claim_id"
+      ]
+    },
+    "Driver": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "driver_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "duration": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "weight": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "claim_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "driver_id"
+      ]
+    },
+    "Team": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "team_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "due_date": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "duration": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "claim_id": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "team_id"
+      ]
+    },
+    "Ticket": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "ticket_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        },
+        "rating": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "weight": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "farm_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "ticket_code"
+      ]
+    },
+    "Artist": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "artist_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "created_on": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "priority": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "driver_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "artist_id"
+      ]
+    },
+    "Course": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "course_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "price": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "phone": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "farm_code": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "ticket_code": {
+          "type": "str",
+          "nullable": true,
+          "unique": true
+        }
+      },
+      "primary_key": [
+        "course_id"
+      ]
+    },
+    "CourseItem": {
+      "weak": true,
+      "associative": false,
+      "attributes": {
+        "item_no": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "note": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "amount": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "course_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "course_id",
+        "item_no"
+      ]
+    },
+    "TicketTeamLink": {
+      "weak": false,
+      "associative": true,
+      "attributes": {
+        "since": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "ticket_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        },
+        "team_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "ticket_code",
+        "team_id"
+      ]
+    }
+  },
+  "relationships": [
+    {
+      "name": "has_course_item",
+      "parent": "Course",
+      "child": "CourseItem",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": true,
+      "fk": {
+        "table": "CourseItem",
+        "columns": [
+          "course_id"
+        ],
+        "ref_table": "Course",
+        "ref_columns": [
+          "course_id"
+        ]
+      }
+    },
+    {
+      "name": "ticket_team_link_ticket",
+      "parent": "Ticket",
+      "child": "TicketTeamLink",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "TicketTeamLink",
+        "columns": [
+          "ticket_code"
+        ],
+        "ref_table": "Ticket",
+        "ref_columns": [
+          "ticket_code"
+        ]
+      }
+    },
+    {
+      "name": "ticket_team_link_team",
+      "parent": "Team",
+      "child": "TicketTeamLink",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "TicketTeamLink",
+        "columns": [
+          "team_id"
+        ],
+        "ref_table": "Team",
+        "ref_columns": [
+          "team_id"
+        ]
+      }
+    },
+    {
+      "name": "farm_claim",
+      "parent": "Farm",
+      "child": "Claim",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "partial",
+      "identifying": false,
+      "fk": {
+        "table": "Claim",
+        "columns": [
+          "farm_code"
+        ],
+        "ref_table": "Farm",
+        "ref_columns": [
+          "farm_code"
+        ]
+      }
+    },
+    {
+      "name": "claim_driver",
+      "parent": "Claim",
+      "child": "Driver",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Driver",
+        "columns": [
+          "claim_id"
+        ],
+        "ref_table": "Claim",
+        "ref_columns": [
+          "claim_id"
+        ]
+      }
+    },
+    {
+      "name": "claim_team",
+      "parent": "Claim",
+      "child": "Team",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "partial",
+      "identifying": false,
+      "fk": {
+        "table": "Team",
+        "columns": [
+          "claim_id"
+        ],
+        "ref_table": "Claim",
+        "ref_columns": [
+          "claim_id"
+        ]
+      }
+    },
+    {
+      "name": "farm_ticket",
+      "parent": "Farm",
+      "child": "Ticket",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Ticket",
+        "columns": [
+          "farm_code"
+        ],
+        "ref_table": "Farm",
+        "ref_columns": [
+          "farm_code"
+        ]
+      }
+    },
+    {
+      "name": "driver_artist",
+      "parent": "Driver",
+      "child": "Artist",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Artist",
+        "columns": [
+          "driver_id"
+        ],
+        "ref_table": "Driver",
+        "ref_columns": [
+          "driver_id"
+        ]
+      }
+    },
+    {
+      "name": "farm_course",
+      "parent": "Farm",
+      "child": "Course",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "partial",
+      "identifying": false,
+      "fk": {
+        "table": "Course",
+        "columns": [
+          "farm_code"
+        ],
+        "ref_table": "Farm",
+        "ref_columns": [
+          "farm_code"
+        ]
+      }
+    },
+    {
+      "name": "ticket_one_course",
+      "parent": "Ticket",
+      "child": "Course",
+      "cardinality": "1:1",
+      "parent_participation": "partial",
+      "child_participation": "partial",
+      "identifying": false,
+      "fk": {
+        "table": "Course",
+        "columns": [
+          "ticket_code"
+        ],
+        "ref_table": "Ticket",
+        "ref_columns": [
+          "ticket_code"
+        ]
+      }
+    }
+  ],
+  "data": {
+    "Farm": [
+      {
+        "farm_code": "F-01",
+        "priority": 128,
+        "code_name": "Summit Tower"
+      },
+      {
+        "farm_code": "F-02",
+        "priority": 81,
+        "code_name": "North Point"
+      },
+      {
+        "farm_code": "F-03",
+        "priority": 282,
+        "code_name": "Cedar Lab"
+      },
+      {
+        "farm_code": "F-04",
+        "priority": 464,
+        "code_name": "Summit Point"
+      },
+      {
+        "farm_code": "F-05",
+        "priority": 99,
+        "code_name": "Aurora House"
+      },
+      {
+        "farm_code": "F-06",
+        "priority": 161,
+        "code_name": "Cedar House"
+      }
+    ],
+    "Claim": [
+      {
+        "claim_id": 1,
+        "farm_code": "F-01",
+        "cost": 177.59,
+        "start_date": "2023-03-09",
+        "name": "Noah Olsen"
+      },
+      {
+        "claim_id": 2,
+        "farm_code": "F-05",
+        "cost": 408.32,
+        "start_date": "2021-06-04",
+        "name": "Ava Olsen"
+      },
+      {
+        "claim_id": 3,
+        "farm_code": "F-01",
+        "cost": 15.09,
+        "start_date": "2023-04-13",
+        "name": "Yusuf Smith"
+      },
+      {
+        "claim_id": 4,
+        "farm_code": "F-03",
+        "cost": 860.97,
+        "start_date": "2021-11-25",
+        "name": "Tara Patel"
+      },
+      {
+        "claim_id": 5,
+        "farm_code": "F-05",
+        "cost": 671.01,
+        "start_date": "2020-09-10",
+        "name": "Grace Kim"
+      },
+      {
+        "claim_id": 6,
+        "farm_code": "F-03",
+        "cost": 201.38,
+        "start_date": "2026-01-17",
+        "name": "Quinn Patel"
+      },
+      {
+        "claim_id": 7,
+        "farm_code": "F-01",
+        "cost": 669.26,
+        "start_date": "2026-08-16",
+        "name": "Kira Chen"
+      }
+    ],
+    "Driver": [
+      {
+        "driver_id": 1,
+        "claim_id": 3,
+        "duration": 447,
+        "weight": 802.56
+      },
+      {
+        "driver_id": 2,
+        "claim_id": 2,
+        "duration": 296,
+        "weight": 101.8
+      },
+      {
+        "driver_id": 3,
+        "claim_id": 5,
+        "duration": 44,
+        "weight": 56.35
+      },
+      {
+        "driver_id": 4,
+        "claim_id": 7,
+        "duration": 211,
+        "weight": 735.46
+      },
+      {
+        "driver_id": 5,
+        "claim_id": 3,
+        "duration": 305,
+        "weight": 116.43
+      },
+      {
+        "driver_id": 6,
+        "claim_id": 3,
+        "duration": 76,
+        "weight": 734.67
+      }
+    ],
+    "Team": [
+      {
+        "team_id": 1,
+        "claim_id": 7,
+        "due_date": "2023-11-27",
+        "duration": 163
+      },
+      {
+        "team_id": 2,
+        "claim_id": 4,
+        "due_date": "2022-09-18",
+        "duration": 181
+      },
+      {
+        "team_id": 3,
+        "claim_id": 7,
+        "due_date": "2019-06-13",
+        "duration": 350
+      },
+      {
+        "team_id": 4,
+        "claim_id": null,
+        "due_date": "2022-01-26",
+        "duration": 92
+      },
+      {
+        "team_id": 5,
+        "claim_id": 4,
+        "due_date": "2026-02-25",
+        "duration": 279
+      },
+      {
+        "team_id": 6,
+        "claim_id": 7,
+        "due_date": "2017-05-17",
+        "duration": 439
+      }
+    ],
+    "Ticket": [
+      {
+        "ticket_code": "T-01",
+        "farm_code": "F-03",
+        "rating": 241,
+        "weight": 997.25
+      },
+      {
+        "ticket_code": "T-02",
+        "farm_code": "F-05",
+        "rating": 242,
+        "weight": 50.78
+      },
+      {
+        "ticket_code": "T-03",
+        "farm_code": "F-03",
+        "rating": 274,
+        "weight": 439.27
+      },
+      {
+        "ticket_code": "T-04",
+        "farm_code": "F-01",
+        "rating": 297,
+        "weight": 589.92
+      }
+    ],
+    "Artist": [
+      {
+        "artist_id": 1,
+        "driver_id": 3,
+        "created_on": "2023-08-01",
+        "priority": 491
+      },
+      {
+        "artist_id": 2,
+        "driver_id": 2,
+        "created_on": "2024-03-01",
+        "priority": 455
+      },
+      {
+        "artist_id": 3,
+        "driver_id": 5,
+        "created_on": "2017-07-20",
+        "priority": 118
+      },
+      {
+        "artist_id": 4,
+        "driver_id": 5,
+        "created_on": "2023-04-19",
+        "priority": 276
+      },
+      {
+        "artist_id": 5,
+        "driver_id": 4,
+        "created_on": "2022-05-05",
+        "priority": 189
+      },
+      {
+        "artist_id": 6,
+        "driver_id": 3,
+        "created_on": "2024-06-24",
+        "priority": 454
+      },
+      {
+        "artist_id": 7,
+        "driver_id": 3,
+        "created_on": "2021-09-05",
+        "priority": 39
+      },
+      {
+        "artist_id": 8,
+        "driver_id": 5,
+        "created_on": "2017-02-12",
+        "priority": 110
+      }
+    ],
+    "Course": [
+      {
+        "course_id": 1,
+        "farm_code": "F-01",
+        "ticket_code": "T-02",
+        "price": 501.33,
+        "phone": "402-555-4656"
+      },
+      {
+        "course_id": 2,
+        "farm_code": "F-06",
+        "ticket_code": null,
+        "price": 467.83,
+        "phone": "402-555-4207"
+      },
+      {
+        "course_id": 3,
+        "farm_code": "F-01",
+        "ticket_code": null,
+        "price": 729.57,
+        "phone": "402-555-9107"
+      },
+      {
+        "course_id": 4,
+        "farm_code": "F-04",
+        "ticket_code": "T-03",
+        "price": 772.95,
+        "phone": "402-555-3638"
+      },
+      {
+        "course_id": 5,
+        "farm_code": "F-02",
+        "ticket_code": null,
+        "price": 807.59,
+        "phone": "402-555-7537"
+      },
+      {
+        "course_id": 6,
+        "farm_code": "F-03",
+        "ticket_code": "T-04",
+        "price": 342.9,
+        "phone": "402-555-5270"
+      },
+      {
+        "course_id": 7,
+        "farm_code": "F-02",
+        "ticket_code": "T-01",
+        "price": 289.24,
+        "phone": "402-555-8080"
+      },
+      {
+        "course_id": 8,
+        "farm_code": "F-06",
+        "ticket_code": null,
+        "price": 927.87,
+        "phone": "402-555-3928"
+      }
+    ],
+    "CourseItem": [
+      {
+        "course_id": 1,
+        "item_no": 1,
+        "note": "Granite",
+        "amount": 458.54
+      },
+      {
+        "course_id": 1,
+        "item_no": 2,
+        "note": "Lincoln",
+        "amount": 923.78
+      },
+      {
+        "course_id": 1,
+        "item_no": 3,
+        "note": "Granite",
+        "amount": 91.4
+      },
+      {
+        "course_id": 2,
+        "item_no": 1,
+        "note": "Oak",
+        "amount": 359.33
+      },
+      {
+        "course_id": 3,
+        "item_no": 1,
+        "note": "Maple",
+        "amount": 942.77
+      },
+      {
+        "course_id": 3,
+        "item_no": 2,
+        "note": "Willow",
+        "amount": 642.86
+      },
+      {
+        "course_id": 4,
+        "item_no": 1,
+        "note": "Willow",
+        "amount": 885.5
+      },
+      {
+        "course_id": 4,
+        "item_no": 2,
+        "note": "Summit",
+        "amount": 601.15
+      },
+      {
+        "course_id": 4,
+        "item_no": 3,
+        "note": "Summit",
+        "amount": 281.91
+      },
+      {
+        "course_id": 5,
+        "item_no": 1,
+        "note": "Valley",
+        "amount": 977.97
+      },
+      {
+        "course_id": 5,
+        "item_no": 2,
+        "note": "Lincoln",
+        "amount": 548.28
+      },
+      {
+        "course_id": 5,
+        "item_no": 3,
+        "note": "Granite",
+        "amount": 924.79
+      },
+      {
+        "course_id": 6,
+        "item_no": 1,
+        "note": "Prairie",
+        "amount": 798.68
+      },
+      {
+        "course_id": 6,
+        "item_no": 2,
+        "note": "Valley",
+        "amount": 436.24
+      },
+      {
+        "course_id": 6,
+        "item_no": 3,
+        "note": "River",
+        "amount": 937.24
+      },
+      {
+        "course_id": 7,
+        "item_no": 1,
+        "note": "Prairie",
+        "amount": 859.54
+      },
+      {
+        "course_id": 8,
+        "item_no": 1,
+        "note": "Granite",
+        "amount": 911.9
+      },
+      {
+        "course_id": 8,
+        "item_no": 2,
+        "note": "North",
+        "amount": 249.6
+      },
+      {
+        "course_id": 8,
+        "item_no": 3,
+        "note": "Liberty",
+        "amount": 948.76
+      }
+    ],
+    "TicketTeamLink": [
+      {
+        "ticket_code": "T-01",
+        "team_id": 2,
+        "since": "2026-12-09"
+      },
+      {
+        "ticket_code": "T-01",
+        "team_id": 4,
+        "since": "2024-11-16"
+      },
+      {
+        "ticket_code": "T-01",
+        "team_id": 5,
+        "since": "2019-12-18"
+      },
+      {
+        "ticket_code": "T-01",
+        "team_id": 6,
+        "since": "2025-07-23"
+      },
+      {
+        "ticket_code": "T-02",
+        "team_id": 2,
+        "since": "2016-01-19"
+      },
+      {
+        "ticket_code": "T-02",
+        "team_id": 6,
+        "since": "2022-09-08"
+      },
+      {
+        "ticket_code": "T-03",
+        "team_id": 3,
+        "since": "2022-05-07"
+      },
+      {
+        "ticket_code": "T-03",
+        "team_id": 6,
+        "since": "2018-05-18"
+      },
+      {
+        "ticket_code": "T-04",
+        "team_id": 5,
+        "since": "2021-03-08"
+      }
+    ]
+  }
+}

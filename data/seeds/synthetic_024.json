@@ -1,0 +1,786 @@
+{
+  "name": "synthetic_024",
+  "entities": {
+    "Task": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "task_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        },
+        "start_date": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "code_name": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "capacity": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "task_code"
+      ]
+    },
+    "Member": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "member_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        },
+        "price": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "label": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "quantity": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "task_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "member_code"
+      ]
+    },
+    "Garden": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "garden_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        },
+        "city": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "quantity": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "cost": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "task_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "garden_code"
+      ]
+    },
+    "Region": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "region_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "start_date": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "score": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "name": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "garden_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "region_id"
+      ]
+    },
+    "Sample": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "sample_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        },
+        "start_date": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "capacity": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "cost": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "garden_code": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "sample_code"
+      ]
+    },
+    "Driver": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "driver_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "weight": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "phone": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "task_code": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "driver_id"
+      ]
+    },
+    "Batch": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "batch_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "start_date": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "city": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "weight": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "member_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "batch_id"
+      ]
+    },
+    "RegionDriverLink": {
+      "weak": false,
+      "associative": true,
+      "attributes": {
+        "since": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "region_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "driver_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "region_id",
+        "driver_id"
+      ]
+    }
+  },
+  "relationships": [
+    {
+      "name": "region_driver_link_region",
+      "parent": "Region",
+      "child": "RegionDriverLink",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "RegionDriverLink",
+        "columns": [
+          "region_id"
+        ],
+        "ref_table": "Region",
+        "ref_columns": [
+          "region_id"
+        ]
+      }
+    },
+    {
+      "name": "region_driver_link_driver",
+      "parent": "Driver",
+      "child": "RegionDriverLink",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "RegionDriverLink",
+        "columns": [
+          "driver_id"
+        ],
+        "ref_table": "Driver",
+        "ref_columns": [
+          "driver_id"
+        ]
+      }
+    },
+    {
+      "name": "task_member",
+      "parent": "Task",
+      "child": "Member",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Member",
+        "columns": [
+          "task_code"
+        ],
+        "ref_table": "Task",
+        "ref_columns": [
+          "task_code"
+        ]
+      }
+    },
+    {
+      "name": "task_garden",
+      "parent": "Task",
+      "child": "Garden",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Garden",
+        "columns": [
+          "task_code"
+        ],
+        "ref_table": "Task",
+        "ref_columns": [
+          "task_code"
+        ]
+      }
+    },
+    {
+      "name": "garden_region",
+      "parent": "Garden",
+      "child": "Region",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Region",
+        "columns": [
+          "garden_code"
+        ],
+        "ref_table": "Garden",
+        "ref_columns": [
+          "garden_code"
+        ]
+      }
+    },
+    {
+      "name": "garden_sample",
+      "parent": "Garden",
+      "child": "Sample",
+      "cardinality": "1:N",
+      "parent_participation": "total",
+      "child_participation": "partial",
+      "identifying": false,
+      "fk": {
+        "table": "Sample",
+        "columns": [
+          "garden_code"
+        ],
+        "ref_table": "Garden",
+        "ref_columns": [
+          "garden_code"
+        ]
+      }
+    },
+    {
+      "name": "task_driver",
+      "parent": "Task",
+      "child": "Driver",
+      "cardinality": "1:N",
+      "parent_participation": "total",
+      "child_participation": "partial",
+      "identifying": false,
+      "fk": {
+        "table": "Driver",
+        "columns": [
+          "task_code"
+        ],
+        "ref_table": "Task",
+        "ref_columns": [
+          "task_code"
+        ]
+      }
+    },
+    {
+      "name": "member_batch",
+      "parent": "Member",
+      "child": "Batch",
+      "cardinality": "1:N",
+      "parent_participation": "total",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Batch",
+        "columns": [
+          "member_code"
+        ],
+        "ref_table": "Member",
+        "ref_columns": [
+          "member_code"
+        ]
+      }
+    }
+  ],
+  "data": {
+    "Task": [
+      {
+        "task_code": "T-01",
+        "start_date": "2022-11-05",
+        "code_name": "Valley Hall",
+        "capacity": 58
+      },
+      {
+        "task_code": "T-02",
+        "start_date": "2024-08-02",
+        "code_name": "North Annex",
+        "capacity": 239
+      },
+      {
+        "task_code": "T-03",
+        "start_date": "2026-10-19",
+        "code_name": "Central Center",
+        "capacity": 328
+      },
+      {
+        "task_code": "T-04",
+        "start_date": "2020-03-24",
+        "code_name": "Prairie Center",
+        "capacity": 387
+      }
+    ],
+    "Member": [
+      {
+        "member_code": "M-01",
+        "task_code": "T-03",
+        "price": 870.48,
+        "label": "Summit",
+        "quantity": 327
+      },
+      {
+        "member_code": "M-02",
+        "task_code": "T-01",
+        "price": 392.05,
+        "label": "Central",
+        "quantity": 102
+      },
+      {
+        "member_code": "M-03",
+        "task_code": "T-02",
+        "price": 83.71,
+        "label": "Liberty",
+        "quantity": 266
+      },
+      {
+        "member_code": "M-04",
+        "task_code": "T-03",
+        "price": 9.66,
+        "label": "Lincoln",
+        "quantity": 361
+      }
+    ],
+    "Garden": [
+      {
+        "garden_code": "G-01",
+        "task_code": "T-02",
+        "city": "River",
+        "quantity": 291,
+        "cost": 348.48
+      },
+      {
+        "garden_code": "G-02",
+        "task_code": "T-04",
+        "city": "Liberty",
+        "quantity": 235,
+        "cost": 34.34
+      },
+      {
+        "garden_code": "G-03",
+        "task_code": "T-04",
+        "city": "Pioneer",
+        "quantity": 129,
+        "cost": 513.12
+      },
+      {
+        "garden_code": "G-04",
+        "task_code": "T-03",
+        "city": "Union",
+        "quantity": 138,
+        "cost": 805.45
+      },
+      {
+        "garden_code": "G-05",
+        "task_code": "T-01",
+        "city": "Oak",
+        "quantity": 370,
+        "cost": 630.2
+      },
+      {
+        "garden_code": "G-06",
+        "task_code": "T-03",
+        "city": "Willow",
+        "quantity": 90,
+        "cost": 991.48
+      },
+      {
+        "garden_code": "G-07",
+        "task_code": "T-03",
+        "city": "River",
+        "quantity": 263,
+        "cost": 388.25
+      }
+    ],
+    "Region": [
+      {
+        "region_id": 1,
+        "garden_code": "G-06",
+        "start_date": "2017-02-16",
+        "score": 625.67,
+        "name": "Ines Patel"
+      },
+      {
+        "region_id": 2,
+        "garden_code": "G-06",
+        "start_date": "2020-01-28",
+        "score": 216.08,
+        "name": "Ines Nguyen"
+      },
+      {
+        "region_id": 3,
+        "garden_code": "G-01",
+        "start_date": "2016-05-18",
+        "score": 803.81,
+        "name": "Uma Ali"
+      },
+      {
+        "region_id": 4,
+        "garden_code": "G-03",
+        "start_date": "2018-06-23",
+        "score": 979.23,
+        "name": "Zoe Lopez"
+      },
+      {
+        "region_id": 5,
+        "garden_code": "G-01",
+        "start_date": "2017-05-21",
+        "score": 592.72,
+        "name": "Rosa Brown"
+      },
+      {
+        "region_id": 6,
+        "garden_code": "G-07",
+        "start_date": "2026-06-19",
+        "score": 375.84,
+        "name": "Hiro Olsen"
+      },
+      {
+        "region_id": 7,
+        "garden_code": "G-05",
+        "start_date": "2022-11-27",
+        "score": 696.86,
+        "name": "Wen Olsen"
+      },
+      {
+        "region_id": 8,
+        "garden_code": "G-06",
+        "start_date": "2015-01-24",
+        "score": 429.51,
+        "name": "Wen Nguyen"
+      }
+    ],
+    "Sample": [
+      {
+        "sample_code": "S-01",
+        "garden_code": "G-05",
+        "start_date": "2015-10-14",
+        "capacity": 81,
+        "cost": 62.69
+      },
+      {
+        "sample_code": "S-02",
+        "garden_code": "G-01",
+        "start_date": "2025-07-19",
+        "capacity": 256,
+        "cost": 192.73
+      },
+      {
+        "sample_code": "S-03",
+        "garden_code": "G-02",
+        "start_date": "2021-10-03",
+        "capacity": 481,
+        "cost": 798.12
+      },
+      {
+        "sample_code": "S-04",
+        "garden_code": "G-04",
+        "start_date": "2023-07-05",
+        "capacity": 396,
+        "cost": 396.32
+      },
+      {
+        "sample_code": "S-05",
+        "garden_code": "G-06",
+        "start_date": "2016-05-12",
+        "capacity": 335,
+        "cost": 534.63
+      },
+      {
+        "sample_code": "S-06",
+        "garden_code": "G-03",
+        "start_date": "2020-04-20",
+        "capacity": 306,
+        "cost": 621.83
+      },
+      {
+        "sample_code": "S-07",
+        "garden_code": "G-07",
+        "start_date": "2015-03-16",
+        "capacity": 359,
+        "cost": 585.94
+      }
+    ],
+    "Driver": [
+      {
+        "driver_id": 1,
+        "task_code": "T-04",
+        "weight": 600.51,
+        "phone": "402-555-9826"
+      },
+      {
+        "driver_id": 2,
+        "task_code": null,
+        "weight": 797.22,
+        "phone": "402-555-4314"
+      },
+      {
+        "driver_id": 3,
+        "task_code": "T-03",
+        "weight": 494.8,
+        "phone": "402-555-2645"
+      },
+      {
+        "driver_id": 4,
+        "task_code": "T-03",
+        "weight": 688.42,
+        "phone": "402-555-7672"
+      },
+      {
+        "driver_id": 5,
+        "task_code": "T-04",
+        "weight": 315.66,
+        "phone": "402-555-6251"
+      },
+      {
+        "driver_id": 6,
+        "task_code": "T-03",
+        "weight": 170.21,
+        "phone": "402-555-7766"
+      },
+      {
+        "driver_id": 7,
+        "task_code": "T-01",
+        "weight": 971.4,
+        "phone": "402-555-3296"
+      },
+      {
+        "driver_id": 8,
+        "task_code": "T-02",
+        "weight": 226.78,
+        "phone": "402-555-3403"
+      }
+    ],
+    "Batch": [
+      {
+        "batch_id": 1,
+        "member_code": "M-04",
+        "start_date": "2026-05-13",
+        "city": "Cedar",
+        "weight": 967.67
+      },
+      {
+        "batch_id": 2,
+        "member_code": "M-02",
+        "start_date": "2020-12-14",
+        "city": "North",
+        "weight": 952.08
+      },
+      {
+        "batch_id": 3,
+        "member_code": "M-02",
+        "start_date": "2020-02-13",
+        "city": "Delta",
+        "weight": 248.18
+      },
+      {
+        "batch_id": 4,
+        "member_code": "M-01",
+        "start_date": "2026-05-18",
+        "city": "Summit",
+        "weight": 893.91
+      },
+      {
+        "batch_id": 5,
+        "member_code": "M-03",
+        "start_date": "2015-04-23",
+        "city": "Summit",
+        "weight": 127.63
+      },
+      {
+        "batch_id": 6,
+        "member_code": "M-03",
+        "start_date": "2018-03-02",
+        "city": "Harbor",
+        "weight": 134.2
+      }
+    ],
+    "RegionDriverLink": [
+      {
+        "region_id": 1,
+        "driver_id": 1,
+        "since": "2023-12-27"
+      },
+      {
+        "region_id": 1,
+        "driver_id": 5,
+        "since": "2024-04-25"
+      },
+      {
+        "region_id": 2,
+        "driver_id": 4,
+        "since": "2016-09-05"
+      },
+      {
+        "region_id": 3,
+        "driver_id": 5,
+        "since": "2023-01-15"
+      },
+      {
+        "region_id": 3,
+        "driver_id": 6,
+        "since": "2016-07-19"
+      },
+      {
+        "region_id": 5,
+        "driver_id": 2,
+        "since": "2021-05-11"
+      },
+      {
+        "region_id": 6,
+        "driver_id": 6,
+        "since": "2024-04-16"
+      },
+      {
+        "region_id": 7,
+        "driver_id": 3,
+        "since": "2021-11-20"
+      },
+      {
+        "region_id": 7,
+        "driver_id": 4,
+        "since": "2026-02-23"
+      },
+      {
+        "region_id": 8,
+        "driver_id": 3,
+        "since": "2022-05-05"
+      },
+      {
+        "region_id": 8,
+        "driver_id": 4,
+        "since": "2024-11-24"
+      },
+      {
+        "region_id": 8,
+        "driver_id": 8,
+        "since": "2021-05-20"
+      }
+    ]
+  }
+}

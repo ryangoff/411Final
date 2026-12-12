@@ -1,0 +1,616 @@
+{
+  "name": "restaurant",
+  "entities": {
+    "Restaurant": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "rest_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "rest_name": {
+          "type": "str",
+          "nullable": true,
+          "unique": true
+        },
+        "city": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "chef_id": {
+          "type": "int",
+          "nullable": true,
+          "unique": true
+        }
+      },
+      "primary_key": [
+        "rest_id"
+      ]
+    },
+    "Chef": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "chef_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "name": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "speciality": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "rest_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "chef_id"
+      ]
+    },
+    "MenuItem": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "item_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        },
+        "title": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "price": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "rest_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "item_code"
+      ]
+    },
+    "Ingredient": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "ingredient_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "ingredient_name": {
+          "type": "str",
+          "nullable": true,
+          "unique": true
+        }
+      },
+      "primary_key": [
+        "ingredient_id"
+      ]
+    },
+    "Reservation": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "res_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "res_date": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "party_size": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "rest_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "table_no": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "res_id"
+      ]
+    },
+    "TableSpot": {
+      "weak": true,
+      "associative": false,
+      "attributes": {
+        "table_no": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "seats": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "rest_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "rest_id",
+        "table_no"
+      ]
+    },
+    "Recipe": {
+      "weak": false,
+      "associative": true,
+      "attributes": {
+        "grams": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "item_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        },
+        "ingredient_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "item_code",
+        "ingredient_id"
+      ]
+    }
+  },
+  "relationships": [
+    {
+      "name": "has_table",
+      "parent": "Restaurant",
+      "child": "TableSpot",
+      "cardinality": "1:N",
+      "parent_participation": "total",
+      "child_participation": "total",
+      "identifying": true,
+      "fk": {
+        "table": "TableSpot",
+        "columns": [
+          "rest_id"
+        ],
+        "ref_table": "Restaurant",
+        "ref_columns": [
+          "rest_id"
+        ]
+      }
+    },
+    {
+      "name": "recipe_menu_item",
+      "parent": "MenuItem",
+      "child": "Recipe",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Recipe",
+        "columns": [
+          "item_code"
+        ],
+        "ref_table": "MenuItem",
+        "ref_columns": [
+          "item_code"
+        ]
+      }
+    },
+    {
+      "name": "recipe_ingredient",
+      "parent": "Ingredient",
+      "child": "Recipe",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Recipe",
+        "columns": [
+          "ingredient_id"
+        ],
+        "ref_table": "Ingredient",
+        "ref_columns": [
+          "ingredient_id"
+        ]
+      }
+    },
+    {
+      "name": "employs_chef",
+      "parent": "Restaurant",
+      "child": "Chef",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Chef",
+        "columns": [
+          "rest_id"
+        ],
+        "ref_table": "Restaurant",
+        "ref_columns": [
+          "rest_id"
+        ]
+      }
+    },
+    {
+      "name": "serves",
+      "parent": "Restaurant",
+      "child": "MenuItem",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "MenuItem",
+        "columns": [
+          "rest_id"
+        ],
+        "ref_table": "Restaurant",
+        "ref_columns": [
+          "rest_id"
+        ]
+      }
+    },
+    {
+      "name": "books",
+      "parent": "TableSpot",
+      "child": "Reservation",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Reservation",
+        "columns": [
+          "rest_id",
+          "table_no"
+        ],
+        "ref_table": "TableSpot",
+        "ref_columns": [
+          "rest_id",
+          "table_no"
+        ]
+      }
+    },
+    {
+      "name": "head_chef",
+      "parent": "Chef",
+      "child": "Restaurant",
+      "cardinality": "1:1",
+      "parent_participation": "partial",
+      "child_participation": "partial",
+      "identifying": false,
+      "fk": {
+        "table": "Restaurant",
+        "columns": [
+          "chef_id"
+        ],
+        "ref_table": "Chef",
+        "ref_columns": [
+          "chef_id"
+        ]
+      }
+    }
+  ],
+  "data": {
+    "Restaurant": [
+      {
+        "rest_id": 1,
+        "chef_id": 5,
+        "rest_name": "Cedar Tower-1",
+        "city": "Valley"
+      },
+      {
+        "rest_id": 2,
+        "chef_id": 3,
+        "rest_name": "Summit Center-2",
+        "city": "North"
+      },
+      {
+        "rest_id": 3,
+        "chef_id": 1,
+        "rest_name": "Aurora House-3",
+        "city": "Willow"
+      },
+      {
+        "rest_id": 4,
+        "chef_id": 7,
+        "rest_name": "North Point-4",
+        "city": "Oak"
+      }
+    ],
+    "Chef": [
+      {
+        "chef_id": 1,
+        "rest_id": 1,
+        "name": "Ava Olsen",
+        "speciality": "River"
+      },
+      {
+        "chef_id": 2,
+        "rest_id": 3,
+        "name": "Quinn Smith",
+        "speciality": "North"
+      },
+      {
+        "chef_id": 3,
+        "rest_id": 3,
+        "name": "Wen Lopez",
+        "speciality": "Aurora"
+      },
+      {
+        "chef_id": 4,
+        "rest_id": 2,
+        "name": "Grace Ali",
+        "speciality": "Oak"
+      },
+      {
+        "chef_id": 5,
+        "rest_id": 1,
+        "name": "Jamal Chen",
+        "speciality": "Aurora"
+      },
+      {
+        "chef_id": 6,
+        "rest_id": 4,
+        "name": "Ava Kim",
+        "speciality": "Summit"
+      },
+      {
+        "chef_id": 7,
+        "rest_id": 3,
+        "name": "Noah Smith",
+        "speciality": "North"
+      },
+      {
+        "chef_id": 8,
+        "rest_id": 3,
+        "name": "Victor Patel",
+        "speciality": "Aurora"
+      }
+    ],
+    "MenuItem": [
+      {
+        "item_code": "MI-01",
+        "rest_id": 4,
+        "title": "Granite Plaza",
+        "price": 997.29
+      },
+      {
+        "item_code": "MI-02",
+        "rest_id": 4,
+        "title": "Granite Studio",
+        "price": 209.61
+      },
+      {
+        "item_code": "MI-03",
+        "rest_id": 2,
+        "title": "Harbor Studio",
+        "price": 360.38
+      },
+      {
+        "item_code": "MI-04",
+        "rest_id": 4,
+        "title": "Aurora Tower",
+        "price": 567.3
+      },
+      {
+        "item_code": "MI-05",
+        "rest_id": 4,
+        "title": "Oak Studio",
+        "price": 415.59
+      }
+    ],
+    "Ingredient": [
+      {
+        "ingredient_id": 1,
+        "ingredient_name": "Central Tower-1"
+      },
+      {
+        "ingredient_id": 2,
+        "ingredient_name": "Harbor House-2"
+      },
+      {
+        "ingredient_id": 3,
+        "ingredient_name": "Central Tower-3"
+      },
+      {
+        "ingredient_id": 4,
+        "ingredient_name": "Oak Point-4"
+      },
+      {
+        "ingredient_id": 5,
+        "ingredient_name": "Oak Hall-5"
+      }
+    ],
+    "TableSpot": [
+      {
+        "rest_id": 1,
+        "table_no": 1,
+        "seats": 295
+      },
+      {
+        "rest_id": 1,
+        "table_no": 2,
+        "seats": 206
+      },
+      {
+        "rest_id": 1,
+        "table_no": 3,
+        "seats": 225
+      },
+      {
+        "rest_id": 2,
+        "table_no": 1,
+        "seats": 397
+      },
+      {
+        "rest_id": 2,
+        "table_no": 2,
+        "seats": 29
+      },
+      {
+        "rest_id": 3,
+        "table_no": 1,
+        "seats": 104
+      },
+      {
+        "rest_id": 4,
+        "table_no": 1,
+        "seats": 121
+      },
+      {
+        "rest_id": 4,
+        "table_no": 2,
+        "seats": 119
+      },
+      {
+        "rest_id": 4,
+        "table_no": 3,
+        "seats": 37
+      }
+    ],
+    "Reservation": [
+      {
+        "res_id": 1,
+        "rest_id": 1,
+        "table_no": 2,
+        "res_date": "2025-11-05",
+        "party_size": 69
+      },
+      {
+        "res_id": 2,
+        "rest_id": 2,
+        "table_no": 2,
+        "res_date": "2023-07-23",
+        "party_size": 260
+      },
+      {
+        "res_id": 3,
+        "rest_id": 4,
+        "table_no": 1,
+        "res_date": "2018-11-17",
+        "party_size": 20
+      },
+      {
+        "res_id": 4,
+        "rest_id": 4,
+        "table_no": 1,
+        "res_date": "2022-08-23",
+        "party_size": 63
+      },
+      {
+        "res_id": 5,
+        "rest_id": 2,
+        "table_no": 1,
+        "res_date": "2024-02-16",
+        "party_size": 249
+      },
+      {
+        "res_id": 6,
+        "rest_id": 2,
+        "table_no": 1,
+        "res_date": "2025-09-11",
+        "party_size": 401
+      },
+      {
+        "res_id": 7,
+        "rest_id": 1,
+        "table_no": 3,
+        "res_date": "2016-05-09",
+        "party_size": 143
+      },
+      {
+        "res_id": 8,
+        "rest_id": 2,
+        "table_no": 1,
+        "res_date": "2026-12-09",
+        "party_size": 43
+      }
+    ],
+    "Recipe": [
+      {
+        "item_code": "MI-01",
+        "ingredient_id": 1,
+        "grams": 937.31
+      },
+      {
+        "item_code": "MI-01",
+        "ingredient_id": 3,
+        "grams": 98.02
+      },
+      {
+        "item_code": "MI-02",
+        "ingredient_id": 2,
+        "grams": 48.35
+      },
+      {
+        "item_code": "MI-02",
+        "ingredient_id": 3,
+        "grams": 767.72
+      },
+      {
+        "item_code": "MI-02",
+        "ingredient_id": 4,
+        "grams": 984.71
+      },
+      {
+        "item_code": "MI-03",
+        "ingredient_id": 5,
+        "grams": 853.34
+      },
+      {
+        "item_code": "MI-04",
+        "ingredient_id": 4,
+        "grams": 137.88
+      },
+      {
+        "item_code": "MI-05",
+        "ingredient_id": 2,
+        "grams": 815.55
+      },
+      {
+        "item_code": "MI-05",
+        "ingredient_id": 3,
+        "grams": 149.82
+      }
+    ]
+  }
+}

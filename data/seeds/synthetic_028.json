@@ -1,0 +1,480 @@
+{
+  "name": "synthetic_028",
+  "entities": {
+    "Claim": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "claim_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        },
+        "price": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "duration": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "title": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "claim_code"
+      ]
+    },
+    "Supplier": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "supplier_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        },
+        "price": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "city": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "claim_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "supplier_code"
+      ]
+    },
+    "Sample": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "sample_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        },
+        "level": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "phone": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "supplier_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "sample_code"
+      ]
+    },
+    "Sponsor": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "sponsor_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        },
+        "start_date": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "quantity": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "score": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "supplier_code": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "sponsor_code"
+      ]
+    },
+    "SampleClaimLink": {
+      "weak": false,
+      "associative": true,
+      "attributes": {
+        "since": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "sample_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        },
+        "claim_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "sample_code",
+        "claim_code"
+      ]
+    }
+  },
+  "relationships": [
+    {
+      "name": "sample_claim_link_sample",
+      "parent": "Sample",
+      "child": "SampleClaimLink",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "SampleClaimLink",
+        "columns": [
+          "sample_code"
+        ],
+        "ref_table": "Sample",
+        "ref_columns": [
+          "sample_code"
+        ]
+      }
+    },
+    {
+      "name": "sample_claim_link_claim",
+      "parent": "Claim",
+      "child": "SampleClaimLink",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "SampleClaimLink",
+        "columns": [
+          "claim_code"
+        ],
+        "ref_table": "Claim",
+        "ref_columns": [
+          "claim_code"
+        ]
+      }
+    },
+    {
+      "name": "claim_supplier",
+      "parent": "Claim",
+      "child": "Supplier",
+      "cardinality": "1:N",
+      "parent_participation": "total",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Supplier",
+        "columns": [
+          "claim_code"
+        ],
+        "ref_table": "Claim",
+        "ref_columns": [
+          "claim_code"
+        ]
+      }
+    },
+    {
+      "name": "supplier_sample",
+      "parent": "Supplier",
+      "child": "Sample",
+      "cardinality": "1:N",
+      "parent_participation": "total",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Sample",
+        "columns": [
+          "supplier_code"
+        ],
+        "ref_table": "Supplier",
+        "ref_columns": [
+          "supplier_code"
+        ]
+      }
+    },
+    {
+      "name": "supplier_sponsor",
+      "parent": "Supplier",
+      "child": "Sponsor",
+      "cardinality": "1:N",
+      "parent_participation": "total",
+      "child_participation": "partial",
+      "identifying": false,
+      "fk": {
+        "table": "Sponsor",
+        "columns": [
+          "supplier_code"
+        ],
+        "ref_table": "Supplier",
+        "ref_columns": [
+          "supplier_code"
+        ]
+      }
+    }
+  ],
+  "data": {
+    "Claim": [
+      {
+        "claim_code": "C-01",
+        "price": 587.9,
+        "duration": 276,
+        "title": "Union Tower"
+      },
+      {
+        "claim_code": "C-02",
+        "price": 425.04,
+        "duration": 107,
+        "title": "Union Tower"
+      },
+      {
+        "claim_code": "C-03",
+        "price": 808.62,
+        "duration": 77,
+        "title": "Union Hall"
+      },
+      {
+        "claim_code": "C-04",
+        "price": 667.88,
+        "duration": 389,
+        "title": "Union Center"
+      },
+      {
+        "claim_code": "C-05",
+        "price": 917.69,
+        "duration": 111,
+        "title": "Maple Point"
+      },
+      {
+        "claim_code": "C-06",
+        "price": 236.86,
+        "duration": 338,
+        "title": "Willow Annex"
+      }
+    ],
+    "Supplier": [
+      {
+        "supplier_code": "S-01",
+        "claim_code": "C-04",
+        "price": 976.74,
+        "city": "Maple"
+      },
+      {
+        "supplier_code": "S-02",
+        "claim_code": "C-01",
+        "price": 591.33,
+        "city": "Pioneer"
+      },
+      {
+        "supplier_code": "S-03",
+        "claim_code": "C-03",
+        "price": 612.71,
+        "city": "Aurora"
+      },
+      {
+        "supplier_code": "S-04",
+        "claim_code": "C-06",
+        "price": 541.71,
+        "city": "Union"
+      },
+      {
+        "supplier_code": "S-05",
+        "claim_code": "C-05",
+        "price": 160.75,
+        "city": "Central"
+      },
+      {
+        "supplier_code": "S-06",
+        "claim_code": "C-02",
+        "price": 870.04,
+        "city": "Harbor"
+      }
+    ],
+    "Sample": [
+      {
+        "sample_code": "S-01",
+        "supplier_code": "S-02",
+        "level": 367,
+        "phone": "402-555-9609"
+      },
+      {
+        "sample_code": "S-02",
+        "supplier_code": "S-06",
+        "level": 298,
+        "phone": "402-555-5668"
+      },
+      {
+        "sample_code": "S-03",
+        "supplier_code": "S-06",
+        "level": 436,
+        "phone": "402-555-8680"
+      },
+      {
+        "sample_code": "S-04",
+        "supplier_code": "S-01",
+        "level": 188,
+        "phone": "402-555-2854"
+      },
+      {
+        "sample_code": "S-05",
+        "supplier_code": "S-03",
+        "level": 310,
+        "phone": "402-555-2930"
+      },
+      {
+        "sample_code": "S-06",
+        "supplier_code": "S-05",
+        "level": 387,
+        "phone": "402-555-8316"
+      },
+      {
+        "sample_code": "S-07",
+        "supplier_code": "S-04",
+        "level": 347,
+        "phone": "402-555-1306"
+      }
+    ],
+    "Sponsor": [
+      {
+        "sponsor_code": "S-01",
+        "supplier_code": "S-05",
+        "start_date": "2015-12-15",
+        "quantity": 253,
+        "score": 759.51
+      },
+      {
+        "sponsor_code": "S-02",
+        "supplier_code": "S-04",
+        "start_date": "2022-04-20",
+        "quantity": 285,
+        "score": 762.2
+      },
+      {
+        "sponsor_code": "S-03",
+        "supplier_code": "S-06",
+        "start_date": "2026-09-04",
+        "quantity": 147,
+        "score": 598.8
+      },
+      {
+        "sponsor_code": "S-04",
+        "supplier_code": "S-02",
+        "start_date": "2025-02-27",
+        "quantity": 299,
+        "score": 129.85
+      },
+      {
+        "sponsor_code": "S-05",
+        "supplier_code": "S-03",
+        "start_date": "2022-09-18",
+        "quantity": 68,
+        "score": 302.04
+      },
+      {
+        "sponsor_code": "S-06",
+        "supplier_code": "S-06",
+        "start_date": "2021-11-06",
+        "quantity": 160,
+        "score": 386.95
+      },
+      {
+        "sponsor_code": "S-07",
+        "supplier_code": "S-01",
+        "start_date": "2015-02-22",
+        "quantity": 60,
+        "score": 258.2
+      },
+      {
+        "sponsor_code": "S-08",
+        "supplier_code": null,
+        "start_date": "2015-07-18",
+        "quantity": 132,
+        "score": 690.99
+      }
+    ],
+    "SampleClaimLink": [
+      {
+        "sample_code": "S-01",
+        "claim_code": "C-02",
+        "since": "2022-11-28"
+      },
+      {
+        "sample_code": "S-01",
+        "claim_code": "C-04",
+        "since": "2023-05-17"
+      },
+      {
+        "sample_code": "S-03",
+        "claim_code": "C-01",
+        "since": "2023-05-03"
+      },
+      {
+        "sample_code": "S-03",
+        "claim_code": "C-05",
+        "since": "2016-02-13"
+      },
+      {
+        "sample_code": "S-04",
+        "claim_code": "C-02",
+        "since": "2026-04-11"
+      },
+      {
+        "sample_code": "S-05",
+        "claim_code": "C-03",
+        "since": "2019-07-18"
+      },
+      {
+        "sample_code": "S-05",
+        "claim_code": "C-06",
+        "since": "2025-04-25"
+      },
+      {
+        "sample_code": "S-06",
+        "claim_code": "C-05",
+        "since": "2020-04-17"
+      },
+      {
+        "sample_code": "S-07",
+        "claim_code": "C-02",
+        "since": "2022-08-01"
+      },
+      {
+        "sample_code": "S-07",
+        "claim_code": "C-03",
+        "since": "2026-05-26"
+      }
+    ]
+  }
+}

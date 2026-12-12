@@ -1,0 +1,602 @@
+{
+  "name": "synthetic_003",
+  "entities": {
+    "Region": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "region_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        },
+        "score": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "duration": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "start_date": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "region_code"
+      ]
+    },
+    "Shipment": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "shipment_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        },
+        "capacity": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "start_date": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "region_code": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "shipment_code"
+      ]
+    },
+    "Visit": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "visit_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        },
+        "name": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "due_date": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "price": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "shipment_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "visit_code"
+      ]
+    },
+    "Plot": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "plot_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "start_date": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "rating": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "weight": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "visit_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "plot_id"
+      ]
+    },
+    "Venue": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "venue_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "title": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "start_date": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "visit_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "venue_id"
+      ]
+    },
+    "RegionVisitLink": {
+      "weak": false,
+      "associative": true,
+      "attributes": {
+        "since": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "region_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        },
+        "visit_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "region_code",
+        "visit_code"
+      ]
+    }
+  },
+  "relationships": [
+    {
+      "name": "region_visit_link_region",
+      "parent": "Region",
+      "child": "RegionVisitLink",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "RegionVisitLink",
+        "columns": [
+          "region_code"
+        ],
+        "ref_table": "Region",
+        "ref_columns": [
+          "region_code"
+        ]
+      }
+    },
+    {
+      "name": "region_visit_link_visit",
+      "parent": "Visit",
+      "child": "RegionVisitLink",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "RegionVisitLink",
+        "columns": [
+          "visit_code"
+        ],
+        "ref_table": "Visit",
+        "ref_columns": [
+          "visit_code"
+        ]
+      }
+    },
+    {
+      "name": "region_shipment",
+      "parent": "Region",
+      "child": "Shipment",
+      "cardinality": "1:N",
+      "parent_participation": "total",
+      "child_participation": "partial",
+      "identifying": false,
+      "fk": {
+        "table": "Shipment",
+        "columns": [
+          "region_code"
+        ],
+        "ref_table": "Region",
+        "ref_columns": [
+          "region_code"
+        ]
+      }
+    },
+    {
+      "name": "shipment_visit",
+      "parent": "Shipment",
+      "child": "Visit",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Visit",
+        "columns": [
+          "shipment_code"
+        ],
+        "ref_table": "Shipment",
+        "ref_columns": [
+          "shipment_code"
+        ]
+      }
+    },
+    {
+      "name": "visit_plot",
+      "parent": "Visit",
+      "child": "Plot",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Plot",
+        "columns": [
+          "visit_code"
+        ],
+        "ref_table": "Visit",
+        "ref_columns": [
+          "visit_code"
+        ]
+      }
+    },
+    {
+      "name": "visit_venue",
+      "parent": "Visit",
+      "child": "Venue",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Venue",
+        "columns": [
+          "visit_code"
+        ],
+        "ref_table": "Visit",
+        "ref_columns": [
+          "visit_code"
+        ]
+      }
+    }
+  ],
+  "data": {
+    "Region": [
+      {
+        "region_code": "R-01",
+        "score": 877.33,
+        "duration": 498,
+        "start_date": "2015-06-01"
+      },
+      {
+        "region_code": "R-02",
+        "score": 226.87,
+        "duration": 199,
+        "start_date": "2017-01-28"
+      },
+      {
+        "region_code": "R-03",
+        "score": 405.22,
+        "duration": 55,
+        "start_date": "2023-08-10"
+      },
+      {
+        "region_code": "R-04",
+        "score": 46.23,
+        "duration": 444,
+        "start_date": "2019-10-09"
+      },
+      {
+        "region_code": "R-05",
+        "score": 180.59,
+        "duration": 458,
+        "start_date": "2015-03-03"
+      },
+      {
+        "region_code": "R-06",
+        "score": 346.14,
+        "duration": 183,
+        "start_date": "2025-04-07"
+      },
+      {
+        "region_code": "R-07",
+        "score": 60.88,
+        "duration": 380,
+        "start_date": "2024-08-13"
+      },
+      {
+        "region_code": "R-08",
+        "score": 542.47,
+        "duration": 317,
+        "start_date": "2020-08-15"
+      }
+    ],
+    "Shipment": [
+      {
+        "shipment_code": "S-01",
+        "region_code": "R-02",
+        "capacity": 353,
+        "start_date": "2018-04-05"
+      },
+      {
+        "shipment_code": "S-02",
+        "region_code": "R-04",
+        "capacity": 417,
+        "start_date": "2025-03-09"
+      },
+      {
+        "shipment_code": "S-03",
+        "region_code": "R-01",
+        "capacity": 2,
+        "start_date": "2023-10-23"
+      },
+      {
+        "shipment_code": "S-04",
+        "region_code": "R-06",
+        "capacity": 377,
+        "start_date": "2024-09-10"
+      },
+      {
+        "shipment_code": "S-05",
+        "region_code": "R-08",
+        "capacity": 359,
+        "start_date": "2016-08-22"
+      },
+      {
+        "shipment_code": "S-06",
+        "region_code": "R-03",
+        "capacity": 112,
+        "start_date": "2022-02-17"
+      },
+      {
+        "shipment_code": "S-07",
+        "region_code": "R-05",
+        "capacity": 423,
+        "start_date": "2019-06-14"
+      },
+      {
+        "shipment_code": "S-08",
+        "region_code": "R-07",
+        "capacity": 153,
+        "start_date": "2019-07-03"
+      }
+    ],
+    "Visit": [
+      {
+        "visit_code": "V-01",
+        "shipment_code": "S-07",
+        "name": "Dev Lopez",
+        "due_date": "2016-09-05",
+        "price": 339.29
+      },
+      {
+        "visit_code": "V-02",
+        "shipment_code": "S-03",
+        "name": "Kira Brown",
+        "due_date": "2024-07-25",
+        "price": 461.62
+      },
+      {
+        "visit_code": "V-03",
+        "shipment_code": "S-03",
+        "name": "Ines Kim",
+        "due_date": "2017-08-20",
+        "price": 305.6
+      },
+      {
+        "visit_code": "V-04",
+        "shipment_code": "S-02",
+        "name": "Hiro Kim",
+        "due_date": "2021-08-03",
+        "price": 431.25
+      },
+      {
+        "visit_code": "V-05",
+        "shipment_code": "S-03",
+        "name": "Maya Olsen",
+        "due_date": "2019-02-03",
+        "price": 645.71
+      },
+      {
+        "visit_code": "V-06",
+        "shipment_code": "S-01",
+        "name": "Ines Chen",
+        "due_date": "2015-12-10",
+        "price": 765.83
+      },
+      {
+        "visit_code": "V-07",
+        "shipment_code": "S-05",
+        "name": "Omar Chen",
+        "due_date": "2025-09-22",
+        "price": 391.67
+      }
+    ],
+    "Plot": [
+      {
+        "plot_id": 1,
+        "visit_code": "V-02",
+        "start_date": "2024-11-16",
+        "rating": 358,
+        "weight": 688.66
+      },
+      {
+        "plot_id": 2,
+        "visit_code": "V-07",
+        "start_date": "2025-04-26",
+        "rating": 164,
+        "weight": 761.61
+      },
+      {
+        "plot_id": 3,
+        "visit_code": "V-02",
+        "start_date": "2026-03-18",
+        "rating": 352,
+        "weight": 379.75
+      },
+      {
+        "plot_id": 4,
+        "visit_code": "V-07",
+        "start_date": "2018-08-22",
+        "rating": 120,
+        "weight": 869.23
+      },
+      {
+        "plot_id": 5,
+        "visit_code": "V-03",
+        "start_date": "2024-06-17",
+        "rating": 34,
+        "weight": 277.84
+      },
+      {
+        "plot_id": 6,
+        "visit_code": "V-04",
+        "start_date": "2025-09-20",
+        "rating": 416,
+        "weight": 769.93
+      }
+    ],
+    "Venue": [
+      {
+        "venue_id": 1,
+        "visit_code": "V-05",
+        "title": "River Hall",
+        "start_date": "2021-12-01"
+      },
+      {
+        "venue_id": 2,
+        "visit_code": "V-05",
+        "title": "Oak Hall",
+        "start_date": "2018-12-09"
+      },
+      {
+        "venue_id": 3,
+        "visit_code": "V-03",
+        "title": "Liberty Depot",
+        "start_date": "2025-10-09"
+      },
+      {
+        "venue_id": 4,
+        "visit_code": "V-07",
+        "title": "Summit Point",
+        "start_date": "2019-04-15"
+      },
+      {
+        "venue_id": 5,
+        "visit_code": "V-06",
+        "title": "Granite Depot",
+        "start_date": "2025-04-03"
+      }
+    ],
+    "RegionVisitLink": [
+      {
+        "region_code": "R-01",
+        "visit_code": "V-01",
+        "since": "2016-08-16"
+      },
+      {
+        "region_code": "R-01",
+        "visit_code": "V-02",
+        "since": "2024-01-10"
+      },
+      {
+        "region_code": "R-01",
+        "visit_code": "V-05",
+        "since": "2016-09-07"
+      },
+      {
+        "region_code": "R-02",
+        "visit_code": "V-05",
+        "since": "2019-01-18"
+      },
+      {
+        "region_code": "R-03",
+        "visit_code": "V-03",
+        "since": "2024-06-04"
+      },
+      {
+        "region_code": "R-03",
+        "visit_code": "V-04",
+        "since": "2026-07-28"
+      },
+      {
+        "region_code": "R-04",
+        "visit_code": "V-01",
+        "since": "2016-06-04"
+      },
+      {
+        "region_code": "R-04",
+        "visit_code": "V-04",
+        "since": "2021-11-22"
+      },
+      {
+        "region_code": "R-05",
+        "visit_code": "V-02",
+        "since": "2018-01-18"
+      },
+      {
+        "region_code": "R-06",
+        "visit_code": "V-01",
+        "since": "2018-10-07"
+      },
+      {
+        "region_code": "R-06",
+        "visit_code": "V-03",
+        "since": "2017-05-22"
+      },
+      {
+        "region_code": "R-07",
+        "visit_code": "V-07",
+        "since": "2026-10-25"
+      },
+      {
+        "region_code": "R-08",
+        "visit_code": "V-02",
+        "since": "2024-08-21"
+      },
+      {
+        "region_code": "R-08",
+        "visit_code": "V-03",
+        "since": "2024-09-05"
+      }
+    ]
+  }
+}

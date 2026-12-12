@@ -1,0 +1,549 @@
+{
+  "name": "synthetic_040",
+  "entities": {
+    "Batch": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "batch_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        },
+        "weight": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "due_date": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "batch_code"
+      ]
+    },
+    "Contract": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "contract_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "name": {
+          "type": "str",
+          "nullable": true,
+          "unique": true
+        },
+        "due_date": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "batch_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "contract_id"
+      ]
+    },
+    "Member": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "member_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        },
+        "phone": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "created_on": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "price": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "batch_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "member_code"
+      ]
+    },
+    "Course": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "course_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "start_date": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "priority": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "contract_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "course_id"
+      ]
+    },
+    "Claim": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "claim_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "city": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "start_date": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "weight": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "member_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        },
+        "course_id": {
+          "type": "int",
+          "nullable": true,
+          "unique": true
+        }
+      },
+      "primary_key": [
+        "claim_id"
+      ]
+    },
+    "ContractItem": {
+      "weak": true,
+      "associative": false,
+      "attributes": {
+        "item_no": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "note": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "amount": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "contract_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "contract_id",
+        "item_no"
+      ]
+    }
+  },
+  "relationships": [
+    {
+      "name": "has_contract_item",
+      "parent": "Contract",
+      "child": "ContractItem",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": true,
+      "fk": {
+        "table": "ContractItem",
+        "columns": [
+          "contract_id"
+        ],
+        "ref_table": "Contract",
+        "ref_columns": [
+          "contract_id"
+        ]
+      }
+    },
+    {
+      "name": "batch_contract",
+      "parent": "Batch",
+      "child": "Contract",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Contract",
+        "columns": [
+          "batch_code"
+        ],
+        "ref_table": "Batch",
+        "ref_columns": [
+          "batch_code"
+        ]
+      }
+    },
+    {
+      "name": "batch_member",
+      "parent": "Batch",
+      "child": "Member",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Member",
+        "columns": [
+          "batch_code"
+        ],
+        "ref_table": "Batch",
+        "ref_columns": [
+          "batch_code"
+        ]
+      }
+    },
+    {
+      "name": "contract_course",
+      "parent": "Contract",
+      "child": "Course",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Course",
+        "columns": [
+          "contract_id"
+        ],
+        "ref_table": "Contract",
+        "ref_columns": [
+          "contract_id"
+        ]
+      }
+    },
+    {
+      "name": "member_claim",
+      "parent": "Member",
+      "child": "Claim",
+      "cardinality": "1:N",
+      "parent_participation": "total",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Claim",
+        "columns": [
+          "member_code"
+        ],
+        "ref_table": "Member",
+        "ref_columns": [
+          "member_code"
+        ]
+      }
+    },
+    {
+      "name": "course_one_claim",
+      "parent": "Course",
+      "child": "Claim",
+      "cardinality": "1:1",
+      "parent_participation": "partial",
+      "child_participation": "partial",
+      "identifying": false,
+      "fk": {
+        "table": "Claim",
+        "columns": [
+          "course_id"
+        ],
+        "ref_table": "Course",
+        "ref_columns": [
+          "course_id"
+        ]
+      }
+    }
+  ],
+  "data": {
+    "Batch": [
+      {
+        "batch_code": "B-01",
+        "weight": 123.62,
+        "due_date": "2018-03-05"
+      },
+      {
+        "batch_code": "B-02",
+        "weight": 226.61,
+        "due_date": "2022-12-27"
+      },
+      {
+        "batch_code": "B-03",
+        "weight": 352.41,
+        "due_date": "2021-08-15"
+      },
+      {
+        "batch_code": "B-04",
+        "weight": 814.7,
+        "due_date": "2019-07-26"
+      }
+    ],
+    "Contract": [
+      {
+        "contract_id": 1,
+        "batch_code": "B-03",
+        "name": "Priya Lopez-1",
+        "due_date": "2026-10-03"
+      },
+      {
+        "contract_id": 2,
+        "batch_code": "B-02",
+        "name": "Sam Patel-2",
+        "due_date": "2022-09-09"
+      },
+      {
+        "contract_id": 3,
+        "batch_code": "B-01",
+        "name": "Ben Smith-3",
+        "due_date": "2017-07-21"
+      },
+      {
+        "contract_id": 4,
+        "batch_code": "B-03",
+        "name": "Quinn Patel-4",
+        "due_date": "2025-05-17"
+      },
+      {
+        "contract_id": 5,
+        "batch_code": "B-01",
+        "name": "Ines Patel-5",
+        "due_date": "2016-05-18"
+      },
+      {
+        "contract_id": 6,
+        "batch_code": "B-01",
+        "name": "Rosa Nguyen-6",
+        "due_date": "2025-05-08"
+      }
+    ],
+    "Member": [
+      {
+        "member_code": "M-01",
+        "batch_code": "B-04",
+        "phone": "402-555-9816",
+        "created_on": "2025-07-13",
+        "price": 291.09
+      },
+      {
+        "member_code": "M-02",
+        "batch_code": "B-04",
+        "phone": "402-555-7596",
+        "created_on": "2024-08-27",
+        "price": 368.06
+      },
+      {
+        "member_code": "M-03",
+        "batch_code": "B-04",
+        "phone": "402-555-4144",
+        "created_on": "2026-04-03",
+        "price": 730.23
+      },
+      {
+        "member_code": "M-04",
+        "batch_code": "B-03",
+        "phone": "402-555-2575",
+        "created_on": "2019-07-28",
+        "price": 434.77
+      },
+      {
+        "member_code": "M-05",
+        "batch_code": "B-03",
+        "phone": "402-555-1590",
+        "created_on": "2016-03-14",
+        "price": 747.36
+      }
+    ],
+    "Course": [
+      {
+        "course_id": 1,
+        "contract_id": 2,
+        "start_date": "2016-05-18",
+        "priority": 392
+      },
+      {
+        "course_id": 2,
+        "contract_id": 2,
+        "start_date": "2025-12-15",
+        "priority": 386
+      },
+      {
+        "course_id": 3,
+        "contract_id": 5,
+        "start_date": "2019-07-05",
+        "priority": 170
+      },
+      {
+        "course_id": 4,
+        "contract_id": 6,
+        "start_date": "2021-09-04",
+        "priority": 144
+      }
+    ],
+    "Claim": [
+      {
+        "claim_id": 1,
+        "member_code": "M-03",
+        "course_id": null,
+        "city": "Liberty",
+        "start_date": "2017-04-19",
+        "weight": 49.29
+      },
+      {
+        "claim_id": 2,
+        "member_code": "M-01",
+        "course_id": 1,
+        "city": "Summit",
+        "start_date": "2019-08-15",
+        "weight": 483.41
+      },
+      {
+        "claim_id": 3,
+        "member_code": "M-05",
+        "course_id": 2,
+        "city": "Oak",
+        "start_date": "2017-01-01",
+        "weight": 290.43
+      },
+      {
+        "claim_id": 4,
+        "member_code": "M-03",
+        "course_id": 4,
+        "city": "North",
+        "start_date": "2023-03-08",
+        "weight": 896.14
+      },
+      {
+        "claim_id": 5,
+        "member_code": "M-04",
+        "course_id": 3,
+        "city": "Harbor",
+        "start_date": "2018-05-12",
+        "weight": 598.31
+      },
+      {
+        "claim_id": 6,
+        "member_code": "M-02",
+        "course_id": null,
+        "city": "Willow",
+        "start_date": "2024-02-07",
+        "weight": 18.8
+      }
+    ],
+    "ContractItem": [
+      {
+        "contract_id": 1,
+        "item_no": 1,
+        "note": "Lincoln",
+        "amount": 167.77
+      },
+      {
+        "contract_id": 2,
+        "item_no": 1,
+        "note": "Willow",
+        "amount": 499.37
+      },
+      {
+        "contract_id": 2,
+        "item_no": 2,
+        "note": "Delta",
+        "amount": 838.05
+      },
+      {
+        "contract_id": 3,
+        "item_no": 1,
+        "note": "Central",
+        "amount": 28.95
+      },
+      {
+        "contract_id": 3,
+        "item_no": 2,
+        "note": "Summit",
+        "amount": 783.09
+      },
+      {
+        "contract_id": 4,
+        "item_no": 1,
+        "note": "Oak",
+        "amount": 969.55
+      },
+      {
+        "contract_id": 5,
+        "item_no": 1,
+        "note": "Lincoln",
+        "amount": 738.78
+      },
+      {
+        "contract_id": 5,
+        "item_no": 2,
+        "note": "Prairie",
+        "amount": 766.49
+      },
+      {
+        "contract_id": 6,
+        "item_no": 1,
+        "note": "Union",
+        "amount": 703.55
+      },
+      {
+        "contract_id": 6,
+        "item_no": 2,
+        "note": "Willow",
+        "amount": 80.07
+      },
+      {
+        "contract_id": 6,
+        "item_no": 3,
+        "note": "Pioneer",
+        "amount": 8.76
+      }
+    ]
+  }
+}

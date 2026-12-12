@@ -1,0 +1,812 @@
+{
+  "name": "synthetic_051",
+  "entities": {
+    "Batch": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "batch_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        },
+        "rating": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "title": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "batch_code"
+      ]
+    },
+    "Clerk": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "clerk_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "name": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "created_on": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "batch_code": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "clerk_id"
+      ]
+    },
+    "Venue": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "venue_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "quantity": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "code_name": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "weight": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "batch_code": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "venue_id"
+      ]
+    },
+    "Driver": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "driver_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "cost": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "title": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "level": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "batch_code": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "driver_id"
+      ]
+    },
+    "Vehicle": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "vehicle_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "weight": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "rating": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "due_date": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "driver_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "vehicle_id"
+      ]
+    },
+    "Contract": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "contract_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "city": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "duration": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "price": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "driver_id": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "clerk_id": {
+          "type": "int",
+          "nullable": true,
+          "unique": true
+        }
+      },
+      "primary_key": [
+        "contract_id"
+      ]
+    },
+    "Reading": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "reading_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        },
+        "due_date": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "rating": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "contract_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "reading_code"
+      ]
+    },
+    "BatchClerkLink": {
+      "weak": false,
+      "associative": true,
+      "attributes": {
+        "since": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "batch_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        },
+        "clerk_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "batch_code",
+        "clerk_id"
+      ]
+    }
+  },
+  "relationships": [
+    {
+      "name": "batch_clerk_link_batch",
+      "parent": "Batch",
+      "child": "BatchClerkLink",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "BatchClerkLink",
+        "columns": [
+          "batch_code"
+        ],
+        "ref_table": "Batch",
+        "ref_columns": [
+          "batch_code"
+        ]
+      }
+    },
+    {
+      "name": "batch_clerk_link_clerk",
+      "parent": "Clerk",
+      "child": "BatchClerkLink",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "BatchClerkLink",
+        "columns": [
+          "clerk_id"
+        ],
+        "ref_table": "Clerk",
+        "ref_columns": [
+          "clerk_id"
+        ]
+      }
+    },
+    {
+      "name": "batch_clerk",
+      "parent": "Batch",
+      "child": "Clerk",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "partial",
+      "identifying": false,
+      "fk": {
+        "table": "Clerk",
+        "columns": [
+          "batch_code"
+        ],
+        "ref_table": "Batch",
+        "ref_columns": [
+          "batch_code"
+        ]
+      }
+    },
+    {
+      "name": "batch_venue",
+      "parent": "Batch",
+      "child": "Venue",
+      "cardinality": "1:N",
+      "parent_participation": "total",
+      "child_participation": "partial",
+      "identifying": false,
+      "fk": {
+        "table": "Venue",
+        "columns": [
+          "batch_code"
+        ],
+        "ref_table": "Batch",
+        "ref_columns": [
+          "batch_code"
+        ]
+      }
+    },
+    {
+      "name": "batch_driver",
+      "parent": "Batch",
+      "child": "Driver",
+      "cardinality": "1:N",
+      "parent_participation": "total",
+      "child_participation": "partial",
+      "identifying": false,
+      "fk": {
+        "table": "Driver",
+        "columns": [
+          "batch_code"
+        ],
+        "ref_table": "Batch",
+        "ref_columns": [
+          "batch_code"
+        ]
+      }
+    },
+    {
+      "name": "driver_vehicle",
+      "parent": "Driver",
+      "child": "Vehicle",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Vehicle",
+        "columns": [
+          "driver_id"
+        ],
+        "ref_table": "Driver",
+        "ref_columns": [
+          "driver_id"
+        ]
+      }
+    },
+    {
+      "name": "driver_contract",
+      "parent": "Driver",
+      "child": "Contract",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "partial",
+      "identifying": false,
+      "fk": {
+        "table": "Contract",
+        "columns": [
+          "driver_id"
+        ],
+        "ref_table": "Driver",
+        "ref_columns": [
+          "driver_id"
+        ]
+      }
+    },
+    {
+      "name": "contract_reading",
+      "parent": "Contract",
+      "child": "Reading",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Reading",
+        "columns": [
+          "contract_id"
+        ],
+        "ref_table": "Contract",
+        "ref_columns": [
+          "contract_id"
+        ]
+      }
+    },
+    {
+      "name": "clerk_one_contract",
+      "parent": "Clerk",
+      "child": "Contract",
+      "cardinality": "1:1",
+      "parent_participation": "partial",
+      "child_participation": "partial",
+      "identifying": false,
+      "fk": {
+        "table": "Contract",
+        "columns": [
+          "clerk_id"
+        ],
+        "ref_table": "Clerk",
+        "ref_columns": [
+          "clerk_id"
+        ]
+      }
+    }
+  ],
+  "data": {
+    "Batch": [
+      {
+        "batch_code": "B-01",
+        "rating": 213,
+        "title": "Central Tower"
+      },
+      {
+        "batch_code": "B-02",
+        "rating": 362,
+        "title": "Maple Depot"
+      },
+      {
+        "batch_code": "B-03",
+        "rating": 298,
+        "title": "Liberty Point"
+      },
+      {
+        "batch_code": "B-04",
+        "rating": 489,
+        "title": "Maple Hall"
+      },
+      {
+        "batch_code": "B-05",
+        "rating": 337,
+        "title": "Maple Studio"
+      },
+      {
+        "batch_code": "B-06",
+        "rating": 200,
+        "title": "Union Center"
+      },
+      {
+        "batch_code": "B-07",
+        "rating": 151,
+        "title": "Pioneer Center"
+      },
+      {
+        "batch_code": "B-08",
+        "rating": 464,
+        "title": "North Center"
+      }
+    ],
+    "Clerk": [
+      {
+        "clerk_id": 1,
+        "batch_code": "B-04",
+        "name": "Noah Chen",
+        "created_on": "2020-12-18"
+      },
+      {
+        "clerk_id": 2,
+        "batch_code": "B-05",
+        "name": "Victor Garcia",
+        "created_on": "2022-09-05"
+      },
+      {
+        "clerk_id": 3,
+        "batch_code": "B-07",
+        "name": "Ines Nguyen",
+        "created_on": "2021-09-15"
+      },
+      {
+        "clerk_id": 4,
+        "batch_code": "B-03",
+        "name": "Omar Nguyen",
+        "created_on": "2016-06-09"
+      }
+    ],
+    "Venue": [
+      {
+        "venue_id": 1,
+        "batch_code": "B-04",
+        "quantity": 266,
+        "code_name": "Willow House",
+        "weight": 386.14
+      },
+      {
+        "venue_id": 2,
+        "batch_code": "B-06",
+        "quantity": 337,
+        "code_name": "Liberty Depot",
+        "weight": 503.97
+      },
+      {
+        "venue_id": 3,
+        "batch_code": "B-02",
+        "quantity": 442,
+        "code_name": "Valley House",
+        "weight": 233.58
+      },
+      {
+        "venue_id": 4,
+        "batch_code": "B-05",
+        "quantity": 235,
+        "code_name": "Union Annex",
+        "weight": 814.22
+      },
+      {
+        "venue_id": 5,
+        "batch_code": "B-08",
+        "quantity": 92,
+        "code_name": "Maple Point",
+        "weight": 135.86
+      },
+      {
+        "venue_id": 6,
+        "batch_code": "B-01",
+        "quantity": 462,
+        "code_name": "Summit Lab",
+        "weight": 216.35
+      },
+      {
+        "venue_id": 7,
+        "batch_code": "B-07",
+        "quantity": 350,
+        "code_name": "Cedar Tower",
+        "weight": 219.24
+      },
+      {
+        "venue_id": 8,
+        "batch_code": "B-03",
+        "quantity": 20,
+        "code_name": "Maple Lab",
+        "weight": 315.03
+      }
+    ],
+    "Driver": [
+      {
+        "driver_id": 1,
+        "batch_code": "B-03",
+        "cost": 846.48,
+        "title": "Maple Lab",
+        "level": 459
+      },
+      {
+        "driver_id": 2,
+        "batch_code": "B-01",
+        "cost": 999.34,
+        "title": "Aurora Plaza",
+        "level": 394
+      },
+      {
+        "driver_id": 3,
+        "batch_code": "B-04",
+        "cost": 981.26,
+        "title": "Cedar Annex",
+        "level": 370
+      },
+      {
+        "driver_id": 4,
+        "batch_code": "B-08",
+        "cost": 605.48,
+        "title": "Pioneer Point",
+        "level": 412
+      },
+      {
+        "driver_id": 5,
+        "batch_code": "B-02",
+        "cost": 645.21,
+        "title": "Delta Hall",
+        "level": 97
+      },
+      {
+        "driver_id": 6,
+        "batch_code": "B-06",
+        "cost": 782.95,
+        "title": "Harbor Center",
+        "level": 488
+      },
+      {
+        "driver_id": 7,
+        "batch_code": "B-07",
+        "cost": 799.04,
+        "title": "Summit House",
+        "level": 300
+      },
+      {
+        "driver_id": 8,
+        "batch_code": "B-05",
+        "cost": 538.07,
+        "title": "Valley Lab",
+        "level": 193
+      }
+    ],
+    "Vehicle": [
+      {
+        "vehicle_id": 1,
+        "driver_id": 7,
+        "weight": 876.05,
+        "rating": 133,
+        "due_date": "2024-02-22"
+      },
+      {
+        "vehicle_id": 2,
+        "driver_id": 5,
+        "weight": 470.56,
+        "rating": 76,
+        "due_date": "2016-12-20"
+      },
+      {
+        "vehicle_id": 3,
+        "driver_id": 6,
+        "weight": 491.06,
+        "rating": 155,
+        "due_date": "2024-12-07"
+      },
+      {
+        "vehicle_id": 4,
+        "driver_id": 8,
+        "weight": 185.32,
+        "rating": 227,
+        "due_date": "2019-02-22"
+      }
+    ],
+    "Contract": [
+      {
+        "contract_id": 1,
+        "driver_id": 7,
+        "clerk_id": 3,
+        "city": "Granite",
+        "duration": 182,
+        "price": 711.14
+      },
+      {
+        "contract_id": 2,
+        "driver_id": 5,
+        "clerk_id": null,
+        "city": "Liberty",
+        "duration": 379,
+        "price": 233.55
+      },
+      {
+        "contract_id": 3,
+        "driver_id": 1,
+        "clerk_id": null,
+        "city": "Valley",
+        "duration": 448,
+        "price": 426.01
+      },
+      {
+        "contract_id": 4,
+        "driver_id": 2,
+        "clerk_id": null,
+        "city": "Valley",
+        "duration": 95,
+        "price": 712.74
+      },
+      {
+        "contract_id": 5,
+        "driver_id": 4,
+        "clerk_id": 2,
+        "city": "Central",
+        "duration": 150,
+        "price": 169.81
+      },
+      {
+        "contract_id": 6,
+        "driver_id": 7,
+        "clerk_id": null,
+        "city": "Aurora",
+        "duration": 394,
+        "price": 854.97
+      },
+      {
+        "contract_id": 7,
+        "driver_id": 2,
+        "clerk_id": 4,
+        "city": "Union",
+        "duration": 486,
+        "price": 273.05
+      },
+      {
+        "contract_id": 8,
+        "driver_id": 3,
+        "clerk_id": 1,
+        "city": "Maple",
+        "duration": 171,
+        "price": 299.39
+      }
+    ],
+    "Reading": [
+      {
+        "reading_code": "R-01",
+        "contract_id": 4,
+        "due_date": "2020-10-06",
+        "rating": 208
+      },
+      {
+        "reading_code": "R-02",
+        "contract_id": 7,
+        "due_date": "2016-07-10",
+        "rating": 452
+      },
+      {
+        "reading_code": "R-03",
+        "contract_id": 8,
+        "due_date": "2025-06-19",
+        "rating": 317
+      },
+      {
+        "reading_code": "R-04",
+        "contract_id": 8,
+        "due_date": "2024-05-03",
+        "rating": 473
+      },
+      {
+        "reading_code": "R-05",
+        "contract_id": 8,
+        "due_date": "2016-01-17",
+        "rating": 412
+      }
+    ],
+    "BatchClerkLink": [
+      {
+        "batch_code": "B-01",
+        "clerk_id": 1,
+        "since": "2021-02-05"
+      },
+      {
+        "batch_code": "B-01",
+        "clerk_id": 4,
+        "since": "2023-12-25"
+      },
+      {
+        "batch_code": "B-02",
+        "clerk_id": 2,
+        "since": "2021-12-04"
+      },
+      {
+        "batch_code": "B-02",
+        "clerk_id": 4,
+        "since": "2021-09-28"
+      },
+      {
+        "batch_code": "B-03",
+        "clerk_id": 3,
+        "since": "2024-08-17"
+      },
+      {
+        "batch_code": "B-04",
+        "clerk_id": 1,
+        "since": "2021-08-26"
+      },
+      {
+        "batch_code": "B-04",
+        "clerk_id": 4,
+        "since": "2023-03-09"
+      },
+      {
+        "batch_code": "B-05",
+        "clerk_id": 3,
+        "since": "2017-06-19"
+      },
+      {
+        "batch_code": "B-05",
+        "clerk_id": 4,
+        "since": "2023-03-02"
+      },
+      {
+        "batch_code": "B-06",
+        "clerk_id": 1,
+        "since": "2022-03-05"
+      },
+      {
+        "batch_code": "B-06",
+        "clerk_id": 3,
+        "since": "2017-02-23"
+      },
+      {
+        "batch_code": "B-07",
+        "clerk_id": 4,
+        "since": "2025-05-15"
+      },
+      {
+        "batch_code": "B-08",
+        "clerk_id": 1,
+        "since": "2026-01-17"
+      },
+      {
+        "batch_code": "B-08",
+        "clerk_id": 2,
+        "since": "2016-10-02"
+      }
+    ]
+  }
+}

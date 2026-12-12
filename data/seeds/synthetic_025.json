@@ -1,0 +1,500 @@
+{
+  "name": "synthetic_025",
+  "entities": {
+    "Artist": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "artist_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "label": {
+          "type": "str",
+          "nullable": true,
+          "unique": true
+        },
+        "created_on": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "price": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "artist_id"
+      ]
+    },
+    "Sponsor": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "sponsor_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "due_date": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "status": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "artist_id": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "sponsor_id"
+      ]
+    },
+    "Agent": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "agent_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        },
+        "status": {
+          "type": "str",
+          "nullable": true,
+          "unique": true
+        },
+        "due_date": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "capacity": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "artist_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "agent_code"
+      ]
+    },
+    "Warehouse": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "warehouse_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "due_date": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "rating": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "artist_id": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "warehouse_id"
+      ]
+    },
+    "Sample": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "sample_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "price": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "created_on": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "warehouse_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "sample_id"
+      ]
+    },
+    "WarehouseItem": {
+      "weak": true,
+      "associative": false,
+      "attributes": {
+        "item_no": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        },
+        "note": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "amount": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "warehouse_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "warehouse_id",
+        "item_no"
+      ]
+    }
+  },
+  "relationships": [
+    {
+      "name": "has_warehouse_item",
+      "parent": "Warehouse",
+      "child": "WarehouseItem",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": true,
+      "fk": {
+        "table": "WarehouseItem",
+        "columns": [
+          "warehouse_id"
+        ],
+        "ref_table": "Warehouse",
+        "ref_columns": [
+          "warehouse_id"
+        ]
+      }
+    },
+    {
+      "name": "artist_sponsor",
+      "parent": "Artist",
+      "child": "Sponsor",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "partial",
+      "identifying": false,
+      "fk": {
+        "table": "Sponsor",
+        "columns": [
+          "artist_id"
+        ],
+        "ref_table": "Artist",
+        "ref_columns": [
+          "artist_id"
+        ]
+      }
+    },
+    {
+      "name": "artist_agent",
+      "parent": "Artist",
+      "child": "Agent",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Agent",
+        "columns": [
+          "artist_id"
+        ],
+        "ref_table": "Artist",
+        "ref_columns": [
+          "artist_id"
+        ]
+      }
+    },
+    {
+      "name": "artist_warehouse",
+      "parent": "Artist",
+      "child": "Warehouse",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "partial",
+      "identifying": false,
+      "fk": {
+        "table": "Warehouse",
+        "columns": [
+          "artist_id"
+        ],
+        "ref_table": "Artist",
+        "ref_columns": [
+          "artist_id"
+        ]
+      }
+    },
+    {
+      "name": "warehouse_sample",
+      "parent": "Warehouse",
+      "child": "Sample",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Sample",
+        "columns": [
+          "warehouse_id"
+        ],
+        "ref_table": "Warehouse",
+        "ref_columns": [
+          "warehouse_id"
+        ]
+      }
+    }
+  ],
+  "data": {
+    "Artist": [
+      {
+        "artist_id": 1,
+        "label": "Oak-1",
+        "created_on": "2022-12-12",
+        "price": 44.44
+      },
+      {
+        "artist_id": 2,
+        "label": "Summit-2",
+        "created_on": "2016-12-11",
+        "price": 299.47
+      },
+      {
+        "artist_id": 3,
+        "label": "Maple-3",
+        "created_on": "2020-08-02",
+        "price": 430.52
+      },
+      {
+        "artist_id": 4,
+        "label": "Oak-4",
+        "created_on": "2021-08-22",
+        "price": 214.13
+      }
+    ],
+    "Sponsor": [
+      {
+        "sponsor_id": 1,
+        "artist_id": 4,
+        "due_date": "2020-11-18",
+        "status": "Summit"
+      },
+      {
+        "sponsor_id": 2,
+        "artist_id": null,
+        "due_date": "2018-06-04",
+        "status": "Union"
+      },
+      {
+        "sponsor_id": 3,
+        "artist_id": 3,
+        "due_date": "2026-07-11",
+        "status": "Liberty"
+      },
+      {
+        "sponsor_id": 4,
+        "artist_id": 2,
+        "due_date": "2023-02-04",
+        "status": "Granite"
+      },
+      {
+        "sponsor_id": 5,
+        "artist_id": 2,
+        "due_date": "2018-06-21",
+        "status": "Pioneer"
+      }
+    ],
+    "Agent": [
+      {
+        "agent_code": "A-01",
+        "artist_id": 2,
+        "status": "Central-1",
+        "due_date": "2020-11-24",
+        "capacity": 21
+      },
+      {
+        "agent_code": "A-02",
+        "artist_id": 2,
+        "status": "Liberty-2",
+        "due_date": "2022-07-23",
+        "capacity": 146
+      },
+      {
+        "agent_code": "A-03",
+        "artist_id": 1,
+        "status": "Aurora-3",
+        "due_date": "2025-08-25",
+        "capacity": 254
+      },
+      {
+        "agent_code": "A-04",
+        "artist_id": 2,
+        "status": "Maple-4",
+        "due_date": "2016-06-27",
+        "capacity": 359
+      },
+      {
+        "agent_code": "A-05",
+        "artist_id": 3,
+        "status": "Valley-5",
+        "due_date": "2017-03-08",
+        "capacity": 139
+      },
+      {
+        "agent_code": "A-06",
+        "artist_id": 2,
+        "status": "Willow-6",
+        "due_date": "2024-05-27",
+        "capacity": 182
+      }
+    ],
+    "Warehouse": [
+      {
+        "warehouse_id": 1,
+        "artist_id": 4,
+        "due_date": "2023-01-11",
+        "rating": 101
+      },
+      {
+        "warehouse_id": 2,
+        "artist_id": null,
+        "due_date": "2019-11-15",
+        "rating": 70
+      },
+      {
+        "warehouse_id": 3,
+        "artist_id": 3,
+        "due_date": "2016-12-04",
+        "rating": 430
+      },
+      {
+        "warehouse_id": 4,
+        "artist_id": 1,
+        "due_date": "2016-04-10",
+        "rating": 113
+      },
+      {
+        "warehouse_id": 5,
+        "artist_id": 2,
+        "due_date": "2024-04-07",
+        "rating": 182
+      }
+    ],
+    "Sample": [
+      {
+        "sample_id": 1,
+        "warehouse_id": 2,
+        "price": 59.2,
+        "created_on": "2016-04-08"
+      },
+      {
+        "sample_id": 2,
+        "warehouse_id": 3,
+        "price": 434.6,
+        "created_on": "2023-12-22"
+      },
+      {
+        "sample_id": 3,
+        "warehouse_id": 2,
+        "price": 942.66,
+        "created_on": "2024-01-20"
+      },
+      {
+        "sample_id": 4,
+        "warehouse_id": 4,
+        "price": 761.03,
+        "created_on": "2026-02-05"
+      },
+      {
+        "sample_id": 5,
+        "warehouse_id": 5,
+        "price": 624.95,
+        "created_on": "2020-08-23"
+      },
+      {
+        "sample_id": 6,
+        "warehouse_id": 5,
+        "price": 580.12,
+        "created_on": "2023-02-06"
+      }
+    ],
+    "WarehouseItem": [
+      {
+        "warehouse_id": 1,
+        "item_no": "A",
+        "note": "Lincoln",
+        "amount": 671.58
+      },
+      {
+        "warehouse_id": 2,
+        "item_no": "A",
+        "note": "Union",
+        "amount": 982.22
+      },
+      {
+        "warehouse_id": 3,
+        "item_no": "A",
+        "note": "Union",
+        "amount": 667.85
+      },
+      {
+        "warehouse_id": 4,
+        "item_no": "A",
+        "note": "Delta",
+        "amount": 709.58
+      },
+      {
+        "warehouse_id": 4,
+        "item_no": "B",
+        "note": "Lincoln",
+        "amount": 512.18
+      },
+      {
+        "warehouse_id": 5,
+        "item_no": "A",
+        "note": "Prairie",
+        "amount": 406.48
+      },
+      {
+        "warehouse_id": 5,
+        "item_no": "B",
+        "note": "Granite",
+        "amount": 43.95
+      }
+    ]
+  }
+}

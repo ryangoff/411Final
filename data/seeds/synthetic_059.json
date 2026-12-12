@@ -1,0 +1,686 @@
+{
+  "name": "synthetic_059",
+  "entities": {
+    "Artist": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "artist_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "rating": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "category": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "due_date": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "artist_id"
+      ]
+    },
+    "Track": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "track_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "code_name": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "weight": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "duration": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "artist_id": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "track_id"
+      ]
+    },
+    "Driver": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "driver_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "created_on": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "capacity": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "code_name": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "artist_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "driver_id"
+      ]
+    },
+    "Venue": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "venue_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "due_date": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "cost": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "quantity": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "artist_id": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "venue_id"
+      ]
+    },
+    "Contract": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "contract_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        },
+        "name": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "duration": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "artist_id": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "contract_code"
+      ]
+    },
+    "Shipment": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "shipment_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        },
+        "phone": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "duration": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "weight": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "contract_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "shipment_code"
+      ]
+    },
+    "ContractVenueLink": {
+      "weak": false,
+      "associative": true,
+      "attributes": {
+        "since": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "contract_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        },
+        "venue_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "contract_code",
+        "venue_id"
+      ]
+    }
+  },
+  "relationships": [
+    {
+      "name": "contract_venue_link_contract",
+      "parent": "Contract",
+      "child": "ContractVenueLink",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "ContractVenueLink",
+        "columns": [
+          "contract_code"
+        ],
+        "ref_table": "Contract",
+        "ref_columns": [
+          "contract_code"
+        ]
+      }
+    },
+    {
+      "name": "contract_venue_link_venue",
+      "parent": "Venue",
+      "child": "ContractVenueLink",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "ContractVenueLink",
+        "columns": [
+          "venue_id"
+        ],
+        "ref_table": "Venue",
+        "ref_columns": [
+          "venue_id"
+        ]
+      }
+    },
+    {
+      "name": "artist_track",
+      "parent": "Artist",
+      "child": "Track",
+      "cardinality": "1:N",
+      "parent_participation": "total",
+      "child_participation": "partial",
+      "identifying": false,
+      "fk": {
+        "table": "Track",
+        "columns": [
+          "artist_id"
+        ],
+        "ref_table": "Artist",
+        "ref_columns": [
+          "artist_id"
+        ]
+      }
+    },
+    {
+      "name": "artist_driver",
+      "parent": "Artist",
+      "child": "Driver",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Driver",
+        "columns": [
+          "artist_id"
+        ],
+        "ref_table": "Artist",
+        "ref_columns": [
+          "artist_id"
+        ]
+      }
+    },
+    {
+      "name": "artist_venue",
+      "parent": "Artist",
+      "child": "Venue",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "partial",
+      "identifying": false,
+      "fk": {
+        "table": "Venue",
+        "columns": [
+          "artist_id"
+        ],
+        "ref_table": "Artist",
+        "ref_columns": [
+          "artist_id"
+        ]
+      }
+    },
+    {
+      "name": "artist_contract",
+      "parent": "Artist",
+      "child": "Contract",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "partial",
+      "identifying": false,
+      "fk": {
+        "table": "Contract",
+        "columns": [
+          "artist_id"
+        ],
+        "ref_table": "Artist",
+        "ref_columns": [
+          "artist_id"
+        ]
+      }
+    },
+    {
+      "name": "contract_shipment",
+      "parent": "Contract",
+      "child": "Shipment",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Shipment",
+        "columns": [
+          "contract_code"
+        ],
+        "ref_table": "Contract",
+        "ref_columns": [
+          "contract_code"
+        ]
+      }
+    }
+  ],
+  "data": {
+    "Artist": [
+      {
+        "artist_id": 1,
+        "rating": 76,
+        "category": "Maple",
+        "due_date": "2022-06-12"
+      },
+      {
+        "artist_id": 2,
+        "rating": 199,
+        "category": "Willow",
+        "due_date": "2024-12-24"
+      },
+      {
+        "artist_id": 3,
+        "rating": 255,
+        "category": "Summit",
+        "due_date": "2020-07-18"
+      },
+      {
+        "artist_id": 4,
+        "rating": 378,
+        "category": "Pioneer",
+        "due_date": "2017-06-08"
+      },
+      {
+        "artist_id": 5,
+        "rating": 119,
+        "category": "Prairie",
+        "due_date": "2016-04-24"
+      }
+    ],
+    "Track": [
+      {
+        "track_id": 1,
+        "artist_id": 1,
+        "code_name": "Union House",
+        "weight": 112.27,
+        "duration": 480
+      },
+      {
+        "track_id": 2,
+        "artist_id": 3,
+        "code_name": "Aurora Plaza",
+        "weight": 572.11,
+        "duration": 446
+      },
+      {
+        "track_id": 3,
+        "artist_id": 4,
+        "code_name": "Delta Point",
+        "weight": 89.62,
+        "duration": 293
+      },
+      {
+        "track_id": 4,
+        "artist_id": 2,
+        "code_name": "Delta Depot",
+        "weight": 220.08,
+        "duration": 470
+      },
+      {
+        "track_id": 5,
+        "artist_id": 1,
+        "code_name": "Lincoln Depot",
+        "weight": 83.34,
+        "duration": 452
+      },
+      {
+        "track_id": 6,
+        "artist_id": 5,
+        "code_name": "Summit Annex",
+        "weight": 833.84,
+        "duration": 340
+      },
+      {
+        "track_id": 7,
+        "artist_id": 4,
+        "code_name": "Harbor Annex",
+        "weight": 783.43,
+        "duration": 185
+      }
+    ],
+    "Driver": [
+      {
+        "driver_id": 1,
+        "artist_id": 1,
+        "created_on": "2017-11-21",
+        "capacity": 424,
+        "code_name": "Cedar Tower"
+      },
+      {
+        "driver_id": 2,
+        "artist_id": 5,
+        "created_on": "2017-07-23",
+        "capacity": 114,
+        "code_name": "Maple Plaza"
+      },
+      {
+        "driver_id": 3,
+        "artist_id": 2,
+        "created_on": "2020-08-26",
+        "capacity": 152,
+        "code_name": "Aurora Annex"
+      },
+      {
+        "driver_id": 4,
+        "artist_id": 3,
+        "created_on": "2024-01-16",
+        "capacity": 248,
+        "code_name": "Lincoln Center"
+      },
+      {
+        "driver_id": 5,
+        "artist_id": 4,
+        "created_on": "2022-08-21",
+        "capacity": 130,
+        "code_name": "Willow House"
+      },
+      {
+        "driver_id": 6,
+        "artist_id": 2,
+        "created_on": "2021-10-08",
+        "capacity": 66,
+        "code_name": "Willow Hall"
+      }
+    ],
+    "Venue": [
+      {
+        "venue_id": 1,
+        "artist_id": null,
+        "due_date": "2021-01-18",
+        "cost": 642.22,
+        "quantity": 403
+      },
+      {
+        "venue_id": 2,
+        "artist_id": 4,
+        "due_date": "2017-06-16",
+        "cost": 368.17,
+        "quantity": 445
+      },
+      {
+        "venue_id": 3,
+        "artist_id": 2,
+        "due_date": "2017-03-24",
+        "cost": 654.92,
+        "quantity": 78
+      },
+      {
+        "venue_id": 4,
+        "artist_id": 1,
+        "due_date": "2020-10-25",
+        "cost": 965.64,
+        "quantity": 217
+      },
+      {
+        "venue_id": 5,
+        "artist_id": 1,
+        "due_date": "2018-03-03",
+        "cost": 438.85,
+        "quantity": 393
+      },
+      {
+        "venue_id": 6,
+        "artist_id": 2,
+        "due_date": "2019-11-13",
+        "cost": 897.21,
+        "quantity": 127
+      }
+    ],
+    "Contract": [
+      {
+        "contract_code": "C-01",
+        "artist_id": 1,
+        "name": "Quinn Kim",
+        "duration": 317
+      },
+      {
+        "contract_code": "C-02",
+        "artist_id": 2,
+        "name": "Zoe Smith",
+        "duration": 430
+      },
+      {
+        "contract_code": "C-03",
+        "artist_id": 4,
+        "name": "Liam Brown",
+        "duration": 106
+      },
+      {
+        "contract_code": "C-04",
+        "artist_id": null,
+        "name": "Sam Brown",
+        "duration": 81
+      },
+      {
+        "contract_code": "C-05",
+        "artist_id": null,
+        "name": "Grace Ali",
+        "duration": 304
+      },
+      {
+        "contract_code": "C-06",
+        "artist_id": null,
+        "name": "Kira Brown",
+        "duration": 9
+      },
+      {
+        "contract_code": "C-07",
+        "artist_id": 5,
+        "name": "Sam Brown",
+        "duration": 252
+      }
+    ],
+    "Shipment": [
+      {
+        "shipment_code": "S-01",
+        "contract_code": "C-05",
+        "phone": "402-555-3818",
+        "duration": 63,
+        "weight": 416.69
+      },
+      {
+        "shipment_code": "S-02",
+        "contract_code": "C-02",
+        "phone": "402-555-3899",
+        "duration": 205,
+        "weight": 291.77
+      },
+      {
+        "shipment_code": "S-03",
+        "contract_code": "C-02",
+        "phone": "402-555-3120",
+        "duration": 207,
+        "weight": 928.1
+      },
+      {
+        "shipment_code": "S-04",
+        "contract_code": "C-04",
+        "phone": "402-555-2897",
+        "duration": 106,
+        "weight": 905.81
+      },
+      {
+        "shipment_code": "S-05",
+        "contract_code": "C-01",
+        "phone": "402-555-5029",
+        "duration": 134,
+        "weight": 308.61
+      },
+      {
+        "shipment_code": "S-06",
+        "contract_code": "C-07",
+        "phone": "402-555-5268",
+        "duration": 11,
+        "weight": 68.87
+      },
+      {
+        "shipment_code": "S-07",
+        "contract_code": "C-05",
+        "phone": "402-555-3475",
+        "duration": 380,
+        "weight": 326.7
+      },
+      {
+        "shipment_code": "S-08",
+        "contract_code": "C-06",
+        "phone": "402-555-9273",
+        "duration": 94,
+        "weight": 220.57
+      }
+    ],
+    "ContractVenueLink": [
+      {
+        "contract_code": "C-01",
+        "venue_id": 6,
+        "since": "2019-09-19"
+      },
+      {
+        "contract_code": "C-02",
+        "venue_id": 3,
+        "since": "2019-08-01"
+      },
+      {
+        "contract_code": "C-03",
+        "venue_id": 5,
+        "since": "2024-09-04"
+      },
+      {
+        "contract_code": "C-04",
+        "venue_id": 1,
+        "since": "2022-10-14"
+      },
+      {
+        "contract_code": "C-05",
+        "venue_id": 3,
+        "since": "2015-06-12"
+      },
+      {
+        "contract_code": "C-06",
+        "venue_id": 2,
+        "since": "2024-08-17"
+      },
+      {
+        "contract_code": "C-06",
+        "venue_id": 3,
+        "since": "2023-11-08"
+      },
+      {
+        "contract_code": "C-06",
+        "venue_id": 4,
+        "since": "2022-01-11"
+      },
+      {
+        "contract_code": "C-07",
+        "venue_id": 1,
+        "since": "2016-03-26"
+      },
+      {
+        "contract_code": "C-07",
+        "venue_id": 2,
+        "since": "2025-07-28"
+      }
+    ]
+  }
+}

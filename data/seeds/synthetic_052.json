@@ -1,0 +1,658 @@
+{
+  "name": "synthetic_052",
+  "entities": {
+    "Track": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "track_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "created_on": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "weight": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "duration": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "track_id"
+      ]
+    },
+    "Plot": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "plot_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "code_name": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "duration": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "track_id": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "plot_id"
+      ]
+    },
+    "Member": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "member_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "priority": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "label": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "score": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "track_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "member_id"
+      ]
+    },
+    "Ticket": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "ticket_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        },
+        "level": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "start_date": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "member_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "ticket_code"
+      ]
+    },
+    "Artist": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "artist_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        },
+        "score": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "due_date": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "city": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "member_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "artist_code"
+      ]
+    },
+    "Asset": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "asset_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "priority": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "created_on": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "phone": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "ticket_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "asset_id"
+      ]
+    },
+    "MemberTicketLink": {
+      "weak": false,
+      "associative": true,
+      "attributes": {
+        "since": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "member_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "ticket_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "member_id",
+        "ticket_code"
+      ]
+    }
+  },
+  "relationships": [
+    {
+      "name": "member_ticket_link_member",
+      "parent": "Member",
+      "child": "MemberTicketLink",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "MemberTicketLink",
+        "columns": [
+          "member_id"
+        ],
+        "ref_table": "Member",
+        "ref_columns": [
+          "member_id"
+        ]
+      }
+    },
+    {
+      "name": "member_ticket_link_ticket",
+      "parent": "Ticket",
+      "child": "MemberTicketLink",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "MemberTicketLink",
+        "columns": [
+          "ticket_code"
+        ],
+        "ref_table": "Ticket",
+        "ref_columns": [
+          "ticket_code"
+        ]
+      }
+    },
+    {
+      "name": "track_plot",
+      "parent": "Track",
+      "child": "Plot",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "partial",
+      "identifying": false,
+      "fk": {
+        "table": "Plot",
+        "columns": [
+          "track_id"
+        ],
+        "ref_table": "Track",
+        "ref_columns": [
+          "track_id"
+        ]
+      }
+    },
+    {
+      "name": "track_member",
+      "parent": "Track",
+      "child": "Member",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Member",
+        "columns": [
+          "track_id"
+        ],
+        "ref_table": "Track",
+        "ref_columns": [
+          "track_id"
+        ]
+      }
+    },
+    {
+      "name": "member_ticket",
+      "parent": "Member",
+      "child": "Ticket",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Ticket",
+        "columns": [
+          "member_id"
+        ],
+        "ref_table": "Member",
+        "ref_columns": [
+          "member_id"
+        ]
+      }
+    },
+    {
+      "name": "member_artist",
+      "parent": "Member",
+      "child": "Artist",
+      "cardinality": "1:N",
+      "parent_participation": "total",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Artist",
+        "columns": [
+          "member_id"
+        ],
+        "ref_table": "Member",
+        "ref_columns": [
+          "member_id"
+        ]
+      }
+    },
+    {
+      "name": "ticket_asset",
+      "parent": "Ticket",
+      "child": "Asset",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Asset",
+        "columns": [
+          "ticket_code"
+        ],
+        "ref_table": "Ticket",
+        "ref_columns": [
+          "ticket_code"
+        ]
+      }
+    }
+  ],
+  "data": {
+    "Track": [
+      {
+        "track_id": 1,
+        "created_on": "2017-02-17",
+        "weight": 22.41,
+        "duration": 201
+      },
+      {
+        "track_id": 2,
+        "created_on": "2020-02-19",
+        "weight": 557.57,
+        "duration": 453
+      },
+      {
+        "track_id": 3,
+        "created_on": "2019-06-18",
+        "weight": 989.28,
+        "duration": 391
+      },
+      {
+        "track_id": 4,
+        "created_on": "2015-06-10",
+        "weight": 959.63,
+        "duration": 274
+      },
+      {
+        "track_id": 5,
+        "created_on": "2023-08-15",
+        "weight": 554.81,
+        "duration": 298
+      },
+      {
+        "track_id": 6,
+        "created_on": "2018-09-23",
+        "weight": 342.75,
+        "duration": 486
+      }
+    ],
+    "Plot": [
+      {
+        "plot_id": 1,
+        "track_id": 6,
+        "code_name": "Harbor Lab",
+        "duration": 361
+      },
+      {
+        "plot_id": 2,
+        "track_id": 3,
+        "code_name": "Liberty Tower",
+        "duration": 414
+      },
+      {
+        "plot_id": 3,
+        "track_id": 1,
+        "code_name": "Granite Hall",
+        "duration": 353
+      },
+      {
+        "plot_id": 4,
+        "track_id": 6,
+        "code_name": "North Hall",
+        "duration": 491
+      }
+    ],
+    "Member": [
+      {
+        "member_id": 1,
+        "track_id": 4,
+        "priority": 277,
+        "label": "Harbor",
+        "score": 720.53
+      },
+      {
+        "member_id": 2,
+        "track_id": 1,
+        "priority": 360,
+        "label": "Delta",
+        "score": 133.24
+      },
+      {
+        "member_id": 3,
+        "track_id": 3,
+        "priority": 243,
+        "label": "Pioneer",
+        "score": 641.11
+      },
+      {
+        "member_id": 4,
+        "track_id": 5,
+        "priority": 332,
+        "label": "Maple",
+        "score": 862.76
+      },
+      {
+        "member_id": 5,
+        "track_id": 3,
+        "priority": 340,
+        "label": "Granite",
+        "score": 196.63
+      },
+      {
+        "member_id": 6,
+        "track_id": 2,
+        "priority": 349,
+        "label": "Willow",
+        "score": 952.21
+      },
+      {
+        "member_id": 7,
+        "track_id": 1,
+        "priority": 338,
+        "label": "Delta",
+        "score": 726.6
+      },
+      {
+        "member_id": 8,
+        "track_id": 6,
+        "priority": 71,
+        "label": "Maple",
+        "score": 752.14
+      }
+    ],
+    "Ticket": [
+      {
+        "ticket_code": "T-01",
+        "member_id": 2,
+        "level": 150,
+        "start_date": "2025-11-09"
+      },
+      {
+        "ticket_code": "T-02",
+        "member_id": 6,
+        "level": 166,
+        "start_date": "2015-03-20"
+      },
+      {
+        "ticket_code": "T-03",
+        "member_id": 1,
+        "level": 223,
+        "start_date": "2018-12-15"
+      },
+      {
+        "ticket_code": "T-04",
+        "member_id": 7,
+        "level": 285,
+        "start_date": "2023-09-10"
+      }
+    ],
+    "Artist": [
+      {
+        "artist_code": "A-01",
+        "member_id": 2,
+        "score": 409.41,
+        "due_date": "2015-04-09",
+        "city": "Lincoln"
+      },
+      {
+        "artist_code": "A-02",
+        "member_id": 1,
+        "score": 749.91,
+        "due_date": "2020-04-06",
+        "city": "Harbor"
+      },
+      {
+        "artist_code": "A-03",
+        "member_id": 4,
+        "score": 610.65,
+        "due_date": "2018-12-15",
+        "city": "Prairie"
+      },
+      {
+        "artist_code": "A-04",
+        "member_id": 3,
+        "score": 828.05,
+        "due_date": "2017-03-23",
+        "city": "Willow"
+      },
+      {
+        "artist_code": "A-05",
+        "member_id": 8,
+        "score": 711.03,
+        "due_date": "2020-04-28",
+        "city": "Union"
+      },
+      {
+        "artist_code": "A-06",
+        "member_id": 6,
+        "score": 778.99,
+        "due_date": "2026-09-01",
+        "city": "Oak"
+      },
+      {
+        "artist_code": "A-07",
+        "member_id": 7,
+        "score": 693.67,
+        "due_date": "2023-03-21",
+        "city": "Granite"
+      },
+      {
+        "artist_code": "A-08",
+        "member_id": 5,
+        "score": 228.9,
+        "due_date": "2023-07-15",
+        "city": "Valley"
+      }
+    ],
+    "Asset": [
+      {
+        "asset_id": 1,
+        "ticket_code": "T-01",
+        "priority": 492,
+        "created_on": "2025-02-12",
+        "phone": "402-555-7652"
+      },
+      {
+        "asset_id": 2,
+        "ticket_code": "T-04",
+        "priority": 244,
+        "created_on": "2017-10-21",
+        "phone": "402-555-2135"
+      },
+      {
+        "asset_id": 3,
+        "ticket_code": "T-03",
+        "priority": 371,
+        "created_on": "2024-06-17",
+        "phone": "402-555-1877"
+      },
+      {
+        "asset_id": 4,
+        "ticket_code": "T-01",
+        "priority": 176,
+        "created_on": "2019-02-22",
+        "phone": "402-555-6654"
+      },
+      {
+        "asset_id": 5,
+        "ticket_code": "T-04",
+        "priority": 179,
+        "created_on": "2022-02-28",
+        "phone": "402-555-8151"
+      },
+      {
+        "asset_id": 6,
+        "ticket_code": "T-03",
+        "priority": 464,
+        "created_on": "2021-06-25",
+        "phone": "402-555-4087"
+      }
+    ],
+    "MemberTicketLink": [
+      {
+        "member_id": 1,
+        "ticket_code": "T-01",
+        "since": "2018-10-20"
+      },
+      {
+        "member_id": 1,
+        "ticket_code": "T-02",
+        "since": "2021-04-09"
+      },
+      {
+        "member_id": 2,
+        "ticket_code": "T-03",
+        "since": "2023-10-16"
+      },
+      {
+        "member_id": 3,
+        "ticket_code": "T-01",
+        "since": "2023-06-07"
+      },
+      {
+        "member_id": 4,
+        "ticket_code": "T-01",
+        "since": "2022-08-07"
+      },
+      {
+        "member_id": 4,
+        "ticket_code": "T-02",
+        "since": "2026-12-01"
+      },
+      {
+        "member_id": 4,
+        "ticket_code": "T-03",
+        "since": "2016-07-13"
+      },
+      {
+        "member_id": 6,
+        "ticket_code": "T-02",
+        "since": "2023-08-08"
+      },
+      {
+        "member_id": 6,
+        "ticket_code": "T-04",
+        "since": "2021-09-06"
+      },
+      {
+        "member_id": 8,
+        "ticket_code": "T-02",
+        "since": "2024-09-21"
+      }
+    ]
+  }
+}

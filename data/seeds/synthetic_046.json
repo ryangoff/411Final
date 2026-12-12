@@ -1,0 +1,652 @@
+{
+  "name": "synthetic_046",
+  "entities": {
+    "Doctor": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "doctor_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "weight": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "start_date": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "doctor_id"
+      ]
+    },
+    "Asset": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "asset_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        },
+        "score": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "status": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "doctor_id": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "asset_code"
+      ]
+    },
+    "Store": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "store_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "due_date": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "quantity": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "price": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "asset_code": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "store_id"
+      ]
+    },
+    "Batch": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "batch_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        },
+        "level": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "due_date": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "city": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "doctor_id": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "batch_code"
+      ]
+    },
+    "Crop": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "crop_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        },
+        "price": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "code_name": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "batch_code": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "crop_code"
+      ]
+    },
+    "Warehouse": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "warehouse_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "due_date": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "capacity": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "crop_code": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "warehouse_id"
+      ]
+    },
+    "CropStoreLink": {
+      "weak": false,
+      "associative": true,
+      "attributes": {
+        "since": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "crop_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        },
+        "store_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "crop_code",
+        "store_id"
+      ]
+    }
+  },
+  "relationships": [
+    {
+      "name": "crop_store_link_crop",
+      "parent": "Crop",
+      "child": "CropStoreLink",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "CropStoreLink",
+        "columns": [
+          "crop_code"
+        ],
+        "ref_table": "Crop",
+        "ref_columns": [
+          "crop_code"
+        ]
+      }
+    },
+    {
+      "name": "crop_store_link_store",
+      "parent": "Store",
+      "child": "CropStoreLink",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "CropStoreLink",
+        "columns": [
+          "store_id"
+        ],
+        "ref_table": "Store",
+        "ref_columns": [
+          "store_id"
+        ]
+      }
+    },
+    {
+      "name": "doctor_asset",
+      "parent": "Doctor",
+      "child": "Asset",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "partial",
+      "identifying": false,
+      "fk": {
+        "table": "Asset",
+        "columns": [
+          "doctor_id"
+        ],
+        "ref_table": "Doctor",
+        "ref_columns": [
+          "doctor_id"
+        ]
+      }
+    },
+    {
+      "name": "asset_store",
+      "parent": "Asset",
+      "child": "Store",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "partial",
+      "identifying": false,
+      "fk": {
+        "table": "Store",
+        "columns": [
+          "asset_code"
+        ],
+        "ref_table": "Asset",
+        "ref_columns": [
+          "asset_code"
+        ]
+      }
+    },
+    {
+      "name": "doctor_batch",
+      "parent": "Doctor",
+      "child": "Batch",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "partial",
+      "identifying": false,
+      "fk": {
+        "table": "Batch",
+        "columns": [
+          "doctor_id"
+        ],
+        "ref_table": "Doctor",
+        "ref_columns": [
+          "doctor_id"
+        ]
+      }
+    },
+    {
+      "name": "batch_crop",
+      "parent": "Batch",
+      "child": "Crop",
+      "cardinality": "1:N",
+      "parent_participation": "total",
+      "child_participation": "partial",
+      "identifying": false,
+      "fk": {
+        "table": "Crop",
+        "columns": [
+          "batch_code"
+        ],
+        "ref_table": "Batch",
+        "ref_columns": [
+          "batch_code"
+        ]
+      }
+    },
+    {
+      "name": "crop_warehouse",
+      "parent": "Crop",
+      "child": "Warehouse",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "partial",
+      "identifying": false,
+      "fk": {
+        "table": "Warehouse",
+        "columns": [
+          "crop_code"
+        ],
+        "ref_table": "Crop",
+        "ref_columns": [
+          "crop_code"
+        ]
+      }
+    }
+  ],
+  "data": {
+    "Doctor": [
+      {
+        "doctor_id": 1,
+        "weight": 945.88,
+        "start_date": "2025-08-02"
+      },
+      {
+        "doctor_id": 2,
+        "weight": 671.49,
+        "start_date": "2016-07-09"
+      },
+      {
+        "doctor_id": 3,
+        "weight": 848.04,
+        "start_date": "2017-03-10"
+      },
+      {
+        "doctor_id": 4,
+        "weight": 765.64,
+        "start_date": "2016-05-08"
+      },
+      {
+        "doctor_id": 5,
+        "weight": 337.72,
+        "start_date": "2016-06-25"
+      }
+    ],
+    "Asset": [
+      {
+        "asset_code": "A-01",
+        "doctor_id": 1,
+        "score": 802.31,
+        "status": "Central"
+      },
+      {
+        "asset_code": "A-02",
+        "doctor_id": 4,
+        "score": 906.72,
+        "status": "North"
+      },
+      {
+        "asset_code": "A-03",
+        "doctor_id": null,
+        "score": 882.71,
+        "status": "River"
+      },
+      {
+        "asset_code": "A-04",
+        "doctor_id": 2,
+        "score": 807.28,
+        "status": "River"
+      },
+      {
+        "asset_code": "A-05",
+        "doctor_id": 1,
+        "score": 97.41,
+        "status": "Willow"
+      },
+      {
+        "asset_code": "A-06",
+        "doctor_id": 3,
+        "score": 180.92,
+        "status": "Liberty"
+      }
+    ],
+    "Store": [
+      {
+        "store_id": 1,
+        "asset_code": "A-03",
+        "due_date": "2023-09-11",
+        "quantity": 198,
+        "price": 305.35
+      },
+      {
+        "store_id": 2,
+        "asset_code": "A-01",
+        "due_date": "2020-09-23",
+        "quantity": 218,
+        "price": 61.32
+      },
+      {
+        "store_id": 3,
+        "asset_code": "A-05",
+        "due_date": "2018-04-25",
+        "quantity": 160,
+        "price": 259.92
+      },
+      {
+        "store_id": 4,
+        "asset_code": "A-03",
+        "due_date": "2017-02-13",
+        "quantity": 245,
+        "price": 520.23
+      },
+      {
+        "store_id": 5,
+        "asset_code": null,
+        "due_date": "2016-07-12",
+        "quantity": 136,
+        "price": 904.74
+      },
+      {
+        "store_id": 6,
+        "asset_code": "A-02",
+        "due_date": "2020-11-19",
+        "quantity": 260,
+        "price": 776.12
+      }
+    ],
+    "Batch": [
+      {
+        "batch_code": "B-01",
+        "doctor_id": 5,
+        "level": 291,
+        "due_date": "2019-09-15",
+        "city": "River"
+      },
+      {
+        "batch_code": "B-02",
+        "doctor_id": 5,
+        "level": 320,
+        "due_date": "2017-12-16",
+        "city": "North"
+      },
+      {
+        "batch_code": "B-03",
+        "doctor_id": 5,
+        "level": 74,
+        "due_date": "2024-12-14",
+        "city": "Maple"
+      },
+      {
+        "batch_code": "B-04",
+        "doctor_id": 4,
+        "level": 65,
+        "due_date": "2022-03-07",
+        "city": "Valley"
+      },
+      {
+        "batch_code": "B-05",
+        "doctor_id": null,
+        "level": 461,
+        "due_date": "2021-02-16",
+        "city": "Liberty"
+      },
+      {
+        "batch_code": "B-06",
+        "doctor_id": 2,
+        "level": 91,
+        "due_date": "2023-08-13",
+        "city": "Oak"
+      },
+      {
+        "batch_code": "B-07",
+        "doctor_id": 1,
+        "level": 163,
+        "due_date": "2024-09-19",
+        "city": "Pioneer"
+      },
+      {
+        "batch_code": "B-08",
+        "doctor_id": 4,
+        "level": 387,
+        "due_date": "2025-04-13",
+        "city": "Valley"
+      }
+    ],
+    "Crop": [
+      {
+        "crop_code": "C-01",
+        "batch_code": "B-01",
+        "price": 936.22,
+        "code_name": "Summit Depot"
+      },
+      {
+        "crop_code": "C-02",
+        "batch_code": "B-06",
+        "price": 612.43,
+        "code_name": "Union Depot"
+      },
+      {
+        "crop_code": "C-03",
+        "batch_code": "B-08",
+        "price": 55.9,
+        "code_name": "River Point"
+      },
+      {
+        "crop_code": "C-04",
+        "batch_code": "B-05",
+        "price": 735.4,
+        "code_name": "Union Annex"
+      },
+      {
+        "crop_code": "C-05",
+        "batch_code": "B-03",
+        "price": 240.63,
+        "code_name": "Valley Point"
+      },
+      {
+        "crop_code": "C-06",
+        "batch_code": "B-07",
+        "price": 76.26,
+        "code_name": "Summit Hall"
+      },
+      {
+        "crop_code": "C-07",
+        "batch_code": "B-04",
+        "price": 166.02,
+        "code_name": "Oak Point"
+      },
+      {
+        "crop_code": "C-08",
+        "batch_code": "B-02",
+        "price": 845.26,
+        "code_name": "Summit Depot"
+      }
+    ],
+    "Warehouse": [
+      {
+        "warehouse_id": 1,
+        "crop_code": "C-05",
+        "due_date": "2015-11-26",
+        "capacity": 487
+      },
+      {
+        "warehouse_id": 2,
+        "crop_code": "C-06",
+        "due_date": "2024-11-10",
+        "capacity": 111
+      },
+      {
+        "warehouse_id": 3,
+        "crop_code": "C-07",
+        "due_date": "2016-04-12",
+        "capacity": 255
+      },
+      {
+        "warehouse_id": 4,
+        "crop_code": "C-02",
+        "due_date": "2024-07-14",
+        "capacity": 258
+      },
+      {
+        "warehouse_id": 5,
+        "crop_code": "C-08",
+        "due_date": "2024-05-13",
+        "capacity": 81
+      }
+    ],
+    "CropStoreLink": [
+      {
+        "crop_code": "C-01",
+        "store_id": 4,
+        "since": "2018-02-16"
+      },
+      {
+        "crop_code": "C-02",
+        "store_id": 4,
+        "since": "2026-11-16"
+      },
+      {
+        "crop_code": "C-03",
+        "store_id": 4,
+        "since": "2026-04-23"
+      },
+      {
+        "crop_code": "C-03",
+        "store_id": 5,
+        "since": "2019-08-08"
+      },
+      {
+        "crop_code": "C-04",
+        "store_id": 5,
+        "since": "2026-07-13"
+      },
+      {
+        "crop_code": "C-05",
+        "store_id": 1,
+        "since": "2024-08-24"
+      },
+      {
+        "crop_code": "C-05",
+        "store_id": 6,
+        "since": "2018-10-11"
+      },
+      {
+        "crop_code": "C-06",
+        "store_id": 5,
+        "since": "2024-04-14"
+      },
+      {
+        "crop_code": "C-06",
+        "store_id": 6,
+        "since": "2019-08-14"
+      },
+      {
+        "crop_code": "C-07",
+        "store_id": 5,
+        "since": "2021-04-11"
+      },
+      {
+        "crop_code": "C-08",
+        "store_id": 1,
+        "since": "2021-01-13"
+      }
+    ]
+  }
+}

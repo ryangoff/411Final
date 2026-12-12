@@ -1,0 +1,23 @@
+[
+  {"name": "toy_school",
+   "entities": {
+     "Teacher": {"pk": {"teacher_id": "int"}, "attrs": {"name": "str", "email": "str"}, "unique": ["email"]},
+     "Classroom": {"pk": {"room_code": "str"}, "attrs": {"building": "str", "seats": "int"}},
+     "Course": {"pk": {"course_code": "str"}, "attrs": {"title": "str"}},
+     "Lesson": {"weak_of": "Course", "pk": {"lesson_no": "int"}, "attrs": {"topic": "str"}, "rel": "has_lesson"}
+   },
+   "rels": [
+     ["teaches", "Teacher", "Course", "1:N", true, false],
+     ["held_in", "Classroom", "Course", "1:N", false, false]
+   ]},
+  {"name": "toy_shop",
+   "entities": {
+     "Customer": {"pk": {"customer_id": "int"}, "attrs": {"name": "str"}},
+     "Orders": {"pk": {"order_code": "str"}, "attrs": {"placed_on": "date"}},
+     "Product": {"pk": {"sku": "str"}, "attrs": {"title": "str", "price": "float"}},
+     "OrderItem": {"assoc": ["Orders", "Product"], "attrs": {"quantity": "int"}}
+   },
+   "rels": [
+     ["places", "Customer", "Orders", "1:N", true, false]
+   ]}
+]

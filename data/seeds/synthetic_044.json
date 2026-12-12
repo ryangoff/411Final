@@ -1,0 +1,822 @@
+{
+  "name": "synthetic_044",
+  "entities": {
+    "Clinic": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "clinic_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "phone": {
+          "type": "str",
+          "nullable": true,
+          "unique": true
+        },
+        "created_on": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "level": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "clinic_id"
+      ]
+    },
+    "Sensor": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "sensor_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "due_date": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "weight": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "clinic_id": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "sensor_id"
+      ]
+    },
+    "Route": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "route_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        },
+        "priority": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "score": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "title": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "sensor_id": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "route_code"
+      ]
+    },
+    "Garden": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "garden_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "rating": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "label": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "clinic_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "garden_id"
+      ]
+    },
+    "Project": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "project_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "due_date": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "quantity": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "name": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "route_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "project_id"
+      ]
+    },
+    "Ticket": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "ticket_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "rating": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "created_on": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "clinic_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "ticket_id"
+      ]
+    },
+    "Region": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "region_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        },
+        "score": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "category": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "project_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "region_code"
+      ]
+    },
+    "SensorItem": {
+      "weak": true,
+      "associative": false,
+      "attributes": {
+        "item_no": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "note": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "amount": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "sensor_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "sensor_id",
+        "item_no"
+      ]
+    },
+    "RegionGardenLink": {
+      "weak": false,
+      "associative": true,
+      "attributes": {
+        "since": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "region_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        },
+        "garden_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "region_code",
+        "garden_id"
+      ]
+    }
+  },
+  "relationships": [
+    {
+      "name": "has_sensor_item",
+      "parent": "Sensor",
+      "child": "SensorItem",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": true,
+      "fk": {
+        "table": "SensorItem",
+        "columns": [
+          "sensor_id"
+        ],
+        "ref_table": "Sensor",
+        "ref_columns": [
+          "sensor_id"
+        ]
+      }
+    },
+    {
+      "name": "region_garden_link_region",
+      "parent": "Region",
+      "child": "RegionGardenLink",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "RegionGardenLink",
+        "columns": [
+          "region_code"
+        ],
+        "ref_table": "Region",
+        "ref_columns": [
+          "region_code"
+        ]
+      }
+    },
+    {
+      "name": "region_garden_link_garden",
+      "parent": "Garden",
+      "child": "RegionGardenLink",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "RegionGardenLink",
+        "columns": [
+          "garden_id"
+        ],
+        "ref_table": "Garden",
+        "ref_columns": [
+          "garden_id"
+        ]
+      }
+    },
+    {
+      "name": "clinic_sensor",
+      "parent": "Clinic",
+      "child": "Sensor",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "partial",
+      "identifying": false,
+      "fk": {
+        "table": "Sensor",
+        "columns": [
+          "clinic_id"
+        ],
+        "ref_table": "Clinic",
+        "ref_columns": [
+          "clinic_id"
+        ]
+      }
+    },
+    {
+      "name": "sensor_route",
+      "parent": "Sensor",
+      "child": "Route",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "partial",
+      "identifying": false,
+      "fk": {
+        "table": "Route",
+        "columns": [
+          "sensor_id"
+        ],
+        "ref_table": "Sensor",
+        "ref_columns": [
+          "sensor_id"
+        ]
+      }
+    },
+    {
+      "name": "clinic_garden",
+      "parent": "Clinic",
+      "child": "Garden",
+      "cardinality": "1:N",
+      "parent_participation": "total",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Garden",
+        "columns": [
+          "clinic_id"
+        ],
+        "ref_table": "Clinic",
+        "ref_columns": [
+          "clinic_id"
+        ]
+      }
+    },
+    {
+      "name": "route_project",
+      "parent": "Route",
+      "child": "Project",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Project",
+        "columns": [
+          "route_code"
+        ],
+        "ref_table": "Route",
+        "ref_columns": [
+          "route_code"
+        ]
+      }
+    },
+    {
+      "name": "clinic_ticket",
+      "parent": "Clinic",
+      "child": "Ticket",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Ticket",
+        "columns": [
+          "clinic_id"
+        ],
+        "ref_table": "Clinic",
+        "ref_columns": [
+          "clinic_id"
+        ]
+      }
+    },
+    {
+      "name": "project_region",
+      "parent": "Project",
+      "child": "Region",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Region",
+        "columns": [
+          "project_id"
+        ],
+        "ref_table": "Project",
+        "ref_columns": [
+          "project_id"
+        ]
+      }
+    }
+  ],
+  "data": {
+    "Clinic": [
+      {
+        "clinic_id": 1,
+        "phone": "402-555-6670-1",
+        "created_on": "2017-03-17",
+        "level": 461
+      },
+      {
+        "clinic_id": 2,
+        "phone": "402-555-8862-2",
+        "created_on": "2026-02-23",
+        "level": 193
+      },
+      {
+        "clinic_id": 3,
+        "phone": "402-555-7578-3",
+        "created_on": "2015-06-02",
+        "level": 299
+      },
+      {
+        "clinic_id": 4,
+        "phone": "402-555-6529-4",
+        "created_on": "2026-06-03",
+        "level": 124
+      }
+    ],
+    "Sensor": [
+      {
+        "sensor_id": 1,
+        "clinic_id": 2,
+        "due_date": "2016-09-04",
+        "weight": 976.18
+      },
+      {
+        "sensor_id": 2,
+        "clinic_id": 1,
+        "due_date": "2022-03-13",
+        "weight": 792.26
+      },
+      {
+        "sensor_id": 3,
+        "clinic_id": 1,
+        "due_date": "2024-10-20",
+        "weight": 86.72
+      },
+      {
+        "sensor_id": 4,
+        "clinic_id": 1,
+        "due_date": "2017-09-01",
+        "weight": 543.66
+      },
+      {
+        "sensor_id": 5,
+        "clinic_id": 2,
+        "due_date": "2021-03-17",
+        "weight": 668.78
+      }
+    ],
+    "Route": [
+      {
+        "route_code": "R-01",
+        "sensor_id": null,
+        "priority": 67,
+        "score": 294.9,
+        "title": "Lincoln Center"
+      },
+      {
+        "route_code": "R-02",
+        "sensor_id": 4,
+        "priority": 428,
+        "score": 317.88,
+        "title": "Oak Center"
+      },
+      {
+        "route_code": "R-03",
+        "sensor_id": null,
+        "priority": 67,
+        "score": 473.95,
+        "title": "River Lab"
+      },
+      {
+        "route_code": "R-04",
+        "sensor_id": 3,
+        "priority": 249,
+        "score": 352.57,
+        "title": "Summit Hall"
+      },
+      {
+        "route_code": "R-05",
+        "sensor_id": 4,
+        "priority": 222,
+        "score": 24.01,
+        "title": "Lincoln Center"
+      },
+      {
+        "route_code": "R-06",
+        "sensor_id": 1,
+        "priority": 129,
+        "score": 475.03,
+        "title": "Lincoln Center"
+      },
+      {
+        "route_code": "R-07",
+        "sensor_id": 3,
+        "priority": 42,
+        "score": 226.46,
+        "title": "Delta Hall"
+      },
+      {
+        "route_code": "R-08",
+        "sensor_id": 2,
+        "priority": 381,
+        "score": 647.97,
+        "title": "Harbor Plaza"
+      }
+    ],
+    "Garden": [
+      {
+        "garden_id": 1,
+        "clinic_id": 4,
+        "rating": 238,
+        "label": "Pioneer"
+      },
+      {
+        "garden_id": 2,
+        "clinic_id": 3,
+        "rating": 68,
+        "label": "Oak"
+      },
+      {
+        "garden_id": 3,
+        "clinic_id": 1,
+        "rating": 451,
+        "label": "Liberty"
+      },
+      {
+        "garden_id": 4,
+        "clinic_id": 2,
+        "rating": 443,
+        "label": "Liberty"
+      }
+    ],
+    "Project": [
+      {
+        "project_id": 1,
+        "route_code": "R-04",
+        "due_date": "2019-10-23",
+        "quantity": 114,
+        "name": "Elena Brown"
+      },
+      {
+        "project_id": 2,
+        "route_code": "R-03",
+        "due_date": "2025-08-24",
+        "quantity": 344,
+        "name": "Maya Nguyen"
+      },
+      {
+        "project_id": 3,
+        "route_code": "R-06",
+        "due_date": "2019-07-27",
+        "quantity": 183,
+        "name": "Sam Ali"
+      },
+      {
+        "project_id": 4,
+        "route_code": "R-08",
+        "due_date": "2019-03-16",
+        "quantity": 60,
+        "name": "Victor Nguyen"
+      },
+      {
+        "project_id": 5,
+        "route_code": "R-04",
+        "due_date": "2019-10-18",
+        "quantity": 343,
+        "name": "Farid Chen"
+      },
+      {
+        "project_id": 6,
+        "route_code": "R-07",
+        "due_date": "2021-11-09",
+        "quantity": 450,
+        "name": "Tara Nguyen"
+      },
+      {
+        "project_id": 7,
+        "route_code": "R-02",
+        "due_date": "2023-01-02",
+        "quantity": 151,
+        "name": "Dev Chen"
+      }
+    ],
+    "Ticket": [
+      {
+        "ticket_id": 1,
+        "clinic_id": 4,
+        "rating": 251,
+        "created_on": "2018-11-05"
+      },
+      {
+        "ticket_id": 2,
+        "clinic_id": 2,
+        "rating": 110,
+        "created_on": "2017-05-22"
+      },
+      {
+        "ticket_id": 3,
+        "clinic_id": 3,
+        "rating": 28,
+        "created_on": "2017-06-14"
+      },
+      {
+        "ticket_id": 4,
+        "clinic_id": 2,
+        "rating": 396,
+        "created_on": "2024-09-16"
+      }
+    ],
+    "Region": [
+      {
+        "region_code": "R-01",
+        "project_id": 4,
+        "score": 73.27,
+        "category": "Central"
+      },
+      {
+        "region_code": "R-02",
+        "project_id": 3,
+        "score": 962.41,
+        "category": "Maple"
+      },
+      {
+        "region_code": "R-03",
+        "project_id": 5,
+        "score": 562.21,
+        "category": "Oak"
+      },
+      {
+        "region_code": "R-04",
+        "project_id": 3,
+        "score": 527.8,
+        "category": "Prairie"
+      },
+      {
+        "region_code": "R-05",
+        "project_id": 6,
+        "score": 873.87,
+        "category": "Delta"
+      },
+      {
+        "region_code": "R-06",
+        "project_id": 1,
+        "score": 174.38,
+        "category": "Prairie"
+      },
+      {
+        "region_code": "R-07",
+        "project_id": 1,
+        "score": 762.61,
+        "category": "Prairie"
+      }
+    ],
+    "SensorItem": [
+      {
+        "sensor_id": 1,
+        "item_no": 1,
+        "note": "Oak",
+        "amount": 480.77
+      },
+      {
+        "sensor_id": 2,
+        "item_no": 1,
+        "note": "Lincoln",
+        "amount": 121.57
+      },
+      {
+        "sensor_id": 2,
+        "item_no": 2,
+        "note": "Granite",
+        "amount": 749.51
+      },
+      {
+        "sensor_id": 2,
+        "item_no": 3,
+        "note": "Oak",
+        "amount": 300.14
+      },
+      {
+        "sensor_id": 3,
+        "item_no": 1,
+        "note": "Summit",
+        "amount": 850.17
+      },
+      {
+        "sensor_id": 4,
+        "item_no": 1,
+        "note": "Maple",
+        "amount": 923.62
+      },
+      {
+        "sensor_id": 5,
+        "item_no": 1,
+        "note": "Granite",
+        "amount": 715.73
+      }
+    ],
+    "RegionGardenLink": [
+      {
+        "region_code": "R-01",
+        "garden_id": 1,
+        "since": "2023-08-22"
+      },
+      {
+        "region_code": "R-01",
+        "garden_id": 2,
+        "since": "2020-06-17"
+      },
+      {
+        "region_code": "R-02",
+        "garden_id": 1,
+        "since": "2018-02-23"
+      },
+      {
+        "region_code": "R-03",
+        "garden_id": 3,
+        "since": "2023-11-15"
+      },
+      {
+        "region_code": "R-03",
+        "garden_id": 4,
+        "since": "2024-06-08"
+      },
+      {
+        "region_code": "R-04",
+        "garden_id": 2,
+        "since": "2015-02-20"
+      },
+      {
+        "region_code": "R-04",
+        "garden_id": 3,
+        "since": "2023-08-26"
+      },
+      {
+        "region_code": "R-04",
+        "garden_id": 4,
+        "since": "2015-09-20"
+      },
+      {
+        "region_code": "R-05",
+        "garden_id": 3,
+        "since": "2023-02-08"
+      },
+      {
+        "region_code": "R-06",
+        "garden_id": 2,
+        "since": "2024-04-27"
+      },
+      {
+        "region_code": "R-06",
+        "garden_id": 3,
+        "since": "2019-07-07"
+      },
+      {
+        "region_code": "R-07",
+        "garden_id": 1,
+        "since": "2018-10-02"
+      },
+      {
+        "region_code": "R-07",
+        "garden_id": 2,
+        "since": "2019-09-21"
+      }
+    ]
+  }
+}

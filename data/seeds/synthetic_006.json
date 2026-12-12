@@ -1,0 +1,704 @@
+{
+  "name": "synthetic_006",
+  "entities": {
+    "Mentor": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "mentor_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "title": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "start_date": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "mentor_id"
+      ]
+    },
+    "Clerk": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "clerk_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "capacity": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "due_date": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "phone": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "mentor_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "clerk_id"
+      ]
+    },
+    "Vehicle": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "vehicle_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        },
+        "status": {
+          "type": "str",
+          "nullable": true,
+          "unique": true
+        },
+        "score": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "start_date": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "clerk_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "vehicle_code"
+      ]
+    },
+    "Policy": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "policy_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        },
+        "rating": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "due_date": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "mentor_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "policy_code"
+      ]
+    },
+    "Shipment": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "shipment_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "phone": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "start_date": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "mentor_id": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "shipment_id"
+      ]
+    },
+    "ShipmentItem": {
+      "weak": true,
+      "associative": false,
+      "attributes": {
+        "item_no": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        },
+        "note": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "amount": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "shipment_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "shipment_id",
+        "item_no"
+      ]
+    },
+    "MentorVehicleLink": {
+      "weak": false,
+      "associative": true,
+      "attributes": {
+        "since": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "mentor_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "vehicle_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "mentor_id",
+        "vehicle_code"
+      ]
+    }
+  },
+  "relationships": [
+    {
+      "name": "has_shipment_item",
+      "parent": "Shipment",
+      "child": "ShipmentItem",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": true,
+      "fk": {
+        "table": "ShipmentItem",
+        "columns": [
+          "shipment_id"
+        ],
+        "ref_table": "Shipment",
+        "ref_columns": [
+          "shipment_id"
+        ]
+      }
+    },
+    {
+      "name": "mentor_vehicle_link_mentor",
+      "parent": "Mentor",
+      "child": "MentorVehicleLink",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "MentorVehicleLink",
+        "columns": [
+          "mentor_id"
+        ],
+        "ref_table": "Mentor",
+        "ref_columns": [
+          "mentor_id"
+        ]
+      }
+    },
+    {
+      "name": "mentor_vehicle_link_vehicle",
+      "parent": "Vehicle",
+      "child": "MentorVehicleLink",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "MentorVehicleLink",
+        "columns": [
+          "vehicle_code"
+        ],
+        "ref_table": "Vehicle",
+        "ref_columns": [
+          "vehicle_code"
+        ]
+      }
+    },
+    {
+      "name": "mentor_clerk",
+      "parent": "Mentor",
+      "child": "Clerk",
+      "cardinality": "1:N",
+      "parent_participation": "total",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Clerk",
+        "columns": [
+          "mentor_id"
+        ],
+        "ref_table": "Mentor",
+        "ref_columns": [
+          "mentor_id"
+        ]
+      }
+    },
+    {
+      "name": "clerk_vehicle",
+      "parent": "Clerk",
+      "child": "Vehicle",
+      "cardinality": "1:N",
+      "parent_participation": "total",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Vehicle",
+        "columns": [
+          "clerk_id"
+        ],
+        "ref_table": "Clerk",
+        "ref_columns": [
+          "clerk_id"
+        ]
+      }
+    },
+    {
+      "name": "mentor_policy",
+      "parent": "Mentor",
+      "child": "Policy",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Policy",
+        "columns": [
+          "mentor_id"
+        ],
+        "ref_table": "Mentor",
+        "ref_columns": [
+          "mentor_id"
+        ]
+      }
+    },
+    {
+      "name": "mentor_shipment",
+      "parent": "Mentor",
+      "child": "Shipment",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "partial",
+      "identifying": false,
+      "fk": {
+        "table": "Shipment",
+        "columns": [
+          "mentor_id"
+        ],
+        "ref_table": "Mentor",
+        "ref_columns": [
+          "mentor_id"
+        ]
+      }
+    }
+  ],
+  "data": {
+    "Mentor": [
+      {
+        "mentor_id": 1,
+        "title": "Willow Center",
+        "start_date": "2021-08-23"
+      },
+      {
+        "mentor_id": 2,
+        "title": "Maple Annex",
+        "start_date": "2023-11-06"
+      },
+      {
+        "mentor_id": 3,
+        "title": "Willow Depot",
+        "start_date": "2015-04-07"
+      },
+      {
+        "mentor_id": 4,
+        "title": "Union Tower",
+        "start_date": "2026-08-08"
+      },
+      {
+        "mentor_id": 5,
+        "title": "Harbor Studio",
+        "start_date": "2017-02-10"
+      },
+      {
+        "mentor_id": 6,
+        "title": "Summit Depot",
+        "start_date": "2020-11-08"
+      },
+      {
+        "mentor_id": 7,
+        "title": "Valley Center",
+        "start_date": "2016-06-04"
+      },
+      {
+        "mentor_id": 8,
+        "title": "Union Tower",
+        "start_date": "2023-07-22"
+      }
+    ],
+    "Clerk": [
+      {
+        "clerk_id": 1,
+        "mentor_id": 4,
+        "capacity": 400,
+        "due_date": "2019-04-01",
+        "phone": "402-555-5739"
+      },
+      {
+        "clerk_id": 2,
+        "mentor_id": 3,
+        "capacity": 96,
+        "due_date": "2017-09-24",
+        "phone": "402-555-5187"
+      },
+      {
+        "clerk_id": 3,
+        "mentor_id": 7,
+        "capacity": 160,
+        "due_date": "2023-10-19",
+        "phone": "402-555-8451"
+      },
+      {
+        "clerk_id": 4,
+        "mentor_id": 8,
+        "capacity": 475,
+        "due_date": "2018-04-20",
+        "phone": "402-555-2338"
+      },
+      {
+        "clerk_id": 5,
+        "mentor_id": 6,
+        "capacity": 251,
+        "due_date": "2019-07-09",
+        "phone": "402-555-2436"
+      },
+      {
+        "clerk_id": 6,
+        "mentor_id": 5,
+        "capacity": 266,
+        "due_date": "2016-05-12",
+        "phone": "402-555-5456"
+      },
+      {
+        "clerk_id": 7,
+        "mentor_id": 1,
+        "capacity": 384,
+        "due_date": "2023-10-17",
+        "phone": "402-555-7408"
+      },
+      {
+        "clerk_id": 8,
+        "mentor_id": 2,
+        "capacity": 385,
+        "due_date": "2018-04-16",
+        "phone": "402-555-2047"
+      }
+    ],
+    "Vehicle": [
+      {
+        "vehicle_code": "V-01",
+        "clerk_id": 6,
+        "status": "Prairie-1",
+        "score": 770.86,
+        "start_date": "2026-06-22"
+      },
+      {
+        "vehicle_code": "V-02",
+        "clerk_id": 4,
+        "status": "Oak-2",
+        "score": 790.69,
+        "start_date": "2026-07-09"
+      },
+      {
+        "vehicle_code": "V-03",
+        "clerk_id": 5,
+        "status": "Lincoln-3",
+        "score": 918.85,
+        "start_date": "2024-03-17"
+      },
+      {
+        "vehicle_code": "V-04",
+        "clerk_id": 7,
+        "status": "Oak-4",
+        "score": 808.91,
+        "start_date": "2025-06-23"
+      },
+      {
+        "vehicle_code": "V-05",
+        "clerk_id": 2,
+        "status": "Cedar-5",
+        "score": 639.12,
+        "start_date": "2023-10-10"
+      },
+      {
+        "vehicle_code": "V-06",
+        "clerk_id": 3,
+        "status": "River-6",
+        "score": 313.26,
+        "start_date": "2018-05-10"
+      },
+      {
+        "vehicle_code": "V-07",
+        "clerk_id": 1,
+        "status": "Union-7",
+        "score": 504.96,
+        "start_date": "2019-07-26"
+      },
+      {
+        "vehicle_code": "V-08",
+        "clerk_id": 8,
+        "status": "Aurora-8",
+        "score": 423.2,
+        "start_date": "2015-03-16"
+      }
+    ],
+    "Policy": [
+      {
+        "policy_code": "P-01",
+        "mentor_id": 1,
+        "rating": 374,
+        "due_date": "2021-06-20"
+      },
+      {
+        "policy_code": "P-02",
+        "mentor_id": 1,
+        "rating": 75,
+        "due_date": "2018-12-01"
+      },
+      {
+        "policy_code": "P-03",
+        "mentor_id": 2,
+        "rating": 492,
+        "due_date": "2026-10-08"
+      },
+      {
+        "policy_code": "P-04",
+        "mentor_id": 2,
+        "rating": 59,
+        "due_date": "2015-07-14"
+      }
+    ],
+    "Shipment": [
+      {
+        "shipment_id": 1,
+        "mentor_id": 1,
+        "phone": "402-555-6655",
+        "start_date": "2026-09-03"
+      },
+      {
+        "shipment_id": 2,
+        "mentor_id": 8,
+        "phone": "402-555-3422",
+        "start_date": "2024-03-10"
+      },
+      {
+        "shipment_id": 3,
+        "mentor_id": null,
+        "phone": "402-555-9179",
+        "start_date": "2019-01-19"
+      },
+      {
+        "shipment_id": 4,
+        "mentor_id": 5,
+        "phone": "402-555-7828",
+        "start_date": "2018-10-15"
+      },
+      {
+        "shipment_id": 5,
+        "mentor_id": null,
+        "phone": "402-555-6348",
+        "start_date": "2026-07-17"
+      },
+      {
+        "shipment_id": 6,
+        "mentor_id": null,
+        "phone": "402-555-1557",
+        "start_date": "2016-09-28"
+      },
+      {
+        "shipment_id": 7,
+        "mentor_id": 7,
+        "phone": "402-555-2214",
+        "start_date": "2019-10-07"
+      }
+    ],
+    "ShipmentItem": [
+      {
+        "shipment_id": 1,
+        "item_no": "A",
+        "note": "Summit",
+        "amount": 224.53
+      },
+      {
+        "shipment_id": 2,
+        "item_no": "A",
+        "note": "Pioneer",
+        "amount": 931.92
+      },
+      {
+        "shipment_id": 3,
+        "item_no": "A",
+        "note": "Harbor",
+        "amount": 441.68
+      },
+      {
+        "shipment_id": 4,
+        "item_no": "A",
+        "note": "Delta",
+        "amount": 364.21
+      },
+      {
+        "shipment_id": 4,
+        "item_no": "B",
+        "note": "Delta",
+        "amount": 937.3
+      },
+      {
+        "shipment_id": 5,
+        "item_no": "A",
+        "note": "Union",
+        "amount": 793.83
+      },
+      {
+        "shipment_id": 6,
+        "item_no": "A",
+        "note": "Willow",
+        "amount": 925.8
+      },
+      {
+        "shipment_id": 6,
+        "item_no": "B",
+        "note": "Summit",
+        "amount": 744.52
+      },
+      {
+        "shipment_id": 6,
+        "item_no": "C",
+        "note": "Granite",
+        "amount": 956.79
+      },
+      {
+        "shipment_id": 7,
+        "item_no": "A",
+        "note": "Granite",
+        "amount": 996.48
+      }
+    ],
+    "MentorVehicleLink": [
+      {
+        "mentor_id": 1,
+        "vehicle_code": "V-01",
+        "since": "2021-08-05"
+      },
+      {
+        "mentor_id": 1,
+        "vehicle_code": "V-07",
+        "since": "2019-07-14"
+      },
+      {
+        "mentor_id": 2,
+        "vehicle_code": "V-01",
+        "since": "2016-06-10"
+      },
+      {
+        "mentor_id": 2,
+        "vehicle_code": "V-02",
+        "since": "2015-12-27"
+      },
+      {
+        "mentor_id": 3,
+        "vehicle_code": "V-04",
+        "since": "2024-04-25"
+      },
+      {
+        "mentor_id": 4,
+        "vehicle_code": "V-04",
+        "since": "2025-06-13"
+      },
+      {
+        "mentor_id": 4,
+        "vehicle_code": "V-07",
+        "since": "2015-01-21"
+      },
+      {
+        "mentor_id": 5,
+        "vehicle_code": "V-03",
+        "since": "2021-04-16"
+      },
+      {
+        "mentor_id": 5,
+        "vehicle_code": "V-04",
+        "since": "2024-03-01"
+      },
+      {
+        "mentor_id": 6,
+        "vehicle_code": "V-01",
+        "since": "2026-04-02"
+      },
+      {
+        "mentor_id": 7,
+        "vehicle_code": "V-05",
+        "since": "2026-04-18"
+      },
+      {
+        "mentor_id": 7,
+        "vehicle_code": "V-08",
+        "since": "2015-09-16"
+      },
+      {
+        "mentor_id": 8,
+        "vehicle_code": "V-03",
+        "since": "2023-06-20"
+      }
+    ]
+  }
+}

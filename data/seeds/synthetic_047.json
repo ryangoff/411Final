@@ -1,0 +1,730 @@
+{
+  "name": "synthetic_047",
+  "entities": {
+    "Sponsor": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "sponsor_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "score": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "capacity": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "created_on": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "sponsor_id"
+      ]
+    },
+    "Garden": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "garden_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "rating": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "weight": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "start_date": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "sponsor_id": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "garden_id"
+      ]
+    },
+    "Vendor": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "vendor_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "created_on": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "label": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "cost": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "sponsor_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "vendor_id"
+      ]
+    },
+    "Batch": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "batch_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "due_date": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "title": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "garden_id": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "batch_id"
+      ]
+    },
+    "Vehicle": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "vehicle_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "due_date": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "weight": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "title": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "batch_id": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "vehicle_id"
+      ]
+    },
+    "Driver": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "driver_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        },
+        "start_date": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "quantity": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "cost": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "vendor_id": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "driver_code"
+      ]
+    },
+    "Client": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "client_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        },
+        "status": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "score": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "driver_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "client_code"
+      ]
+    },
+    "VehicleItem": {
+      "weak": true,
+      "associative": false,
+      "attributes": {
+        "item_no": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        },
+        "note": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "amount": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "vehicle_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "vehicle_id",
+        "item_no"
+      ]
+    }
+  },
+  "relationships": [
+    {
+      "name": "has_vehicle_item",
+      "parent": "Vehicle",
+      "child": "VehicleItem",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": true,
+      "fk": {
+        "table": "VehicleItem",
+        "columns": [
+          "vehicle_id"
+        ],
+        "ref_table": "Vehicle",
+        "ref_columns": [
+          "vehicle_id"
+        ]
+      }
+    },
+    {
+      "name": "sponsor_garden",
+      "parent": "Sponsor",
+      "child": "Garden",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "partial",
+      "identifying": false,
+      "fk": {
+        "table": "Garden",
+        "columns": [
+          "sponsor_id"
+        ],
+        "ref_table": "Sponsor",
+        "ref_columns": [
+          "sponsor_id"
+        ]
+      }
+    },
+    {
+      "name": "sponsor_vendor",
+      "parent": "Sponsor",
+      "child": "Vendor",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Vendor",
+        "columns": [
+          "sponsor_id"
+        ],
+        "ref_table": "Sponsor",
+        "ref_columns": [
+          "sponsor_id"
+        ]
+      }
+    },
+    {
+      "name": "garden_batch",
+      "parent": "Garden",
+      "child": "Batch",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "partial",
+      "identifying": false,
+      "fk": {
+        "table": "Batch",
+        "columns": [
+          "garden_id"
+        ],
+        "ref_table": "Garden",
+        "ref_columns": [
+          "garden_id"
+        ]
+      }
+    },
+    {
+      "name": "batch_vehicle",
+      "parent": "Batch",
+      "child": "Vehicle",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "partial",
+      "identifying": false,
+      "fk": {
+        "table": "Vehicle",
+        "columns": [
+          "batch_id"
+        ],
+        "ref_table": "Batch",
+        "ref_columns": [
+          "batch_id"
+        ]
+      }
+    },
+    {
+      "name": "vendor_driver",
+      "parent": "Vendor",
+      "child": "Driver",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "partial",
+      "identifying": false,
+      "fk": {
+        "table": "Driver",
+        "columns": [
+          "vendor_id"
+        ],
+        "ref_table": "Vendor",
+        "ref_columns": [
+          "vendor_id"
+        ]
+      }
+    },
+    {
+      "name": "driver_client",
+      "parent": "Driver",
+      "child": "Client",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Client",
+        "columns": [
+          "driver_code"
+        ],
+        "ref_table": "Driver",
+        "ref_columns": [
+          "driver_code"
+        ]
+      }
+    }
+  ],
+  "data": {
+    "Sponsor": [
+      {
+        "sponsor_id": 1,
+        "score": 343.42,
+        "capacity": 4,
+        "created_on": "2020-12-04"
+      },
+      {
+        "sponsor_id": 2,
+        "score": 732.27,
+        "capacity": 153,
+        "created_on": "2019-03-27"
+      },
+      {
+        "sponsor_id": 3,
+        "score": 589.34,
+        "capacity": 460,
+        "created_on": "2015-03-11"
+      },
+      {
+        "sponsor_id": 4,
+        "score": 491.31,
+        "capacity": 138,
+        "created_on": "2022-10-16"
+      },
+      {
+        "sponsor_id": 5,
+        "score": 704.47,
+        "capacity": 192,
+        "created_on": "2019-03-04"
+      },
+      {
+        "sponsor_id": 6,
+        "score": 65.18,
+        "capacity": 472,
+        "created_on": "2017-12-25"
+      }
+    ],
+    "Garden": [
+      {
+        "garden_id": 1,
+        "sponsor_id": 5,
+        "rating": 437,
+        "weight": 56.48,
+        "start_date": "2024-06-17"
+      },
+      {
+        "garden_id": 2,
+        "sponsor_id": 2,
+        "rating": 282,
+        "weight": 190.26,
+        "start_date": "2020-09-04"
+      },
+      {
+        "garden_id": 3,
+        "sponsor_id": 6,
+        "rating": 200,
+        "weight": 463.11,
+        "start_date": "2022-08-08"
+      },
+      {
+        "garden_id": 4,
+        "sponsor_id": 5,
+        "rating": 27,
+        "weight": 544.44,
+        "start_date": "2017-11-23"
+      },
+      {
+        "garden_id": 5,
+        "sponsor_id": 2,
+        "rating": 33,
+        "weight": 955.17,
+        "start_date": "2015-07-21"
+      },
+      {
+        "garden_id": 6,
+        "sponsor_id": 3,
+        "rating": 439,
+        "weight": 574.77,
+        "start_date": "2016-10-17"
+      }
+    ],
+    "Vendor": [
+      {
+        "vendor_id": 1,
+        "sponsor_id": 2,
+        "created_on": "2026-12-20",
+        "label": "Lincoln",
+        "cost": 40.39
+      },
+      {
+        "vendor_id": 2,
+        "sponsor_id": 6,
+        "created_on": "2015-03-19",
+        "label": "Delta",
+        "cost": 744.0
+      },
+      {
+        "vendor_id": 3,
+        "sponsor_id": 6,
+        "created_on": "2023-04-13",
+        "label": "Granite",
+        "cost": 329.4
+      },
+      {
+        "vendor_id": 4,
+        "sponsor_id": 3,
+        "created_on": "2021-10-21",
+        "label": "Oak",
+        "cost": 859.05
+      }
+    ],
+    "Batch": [
+      {
+        "batch_id": 1,
+        "garden_id": 4,
+        "due_date": "2025-02-17",
+        "title": "Pioneer Depot"
+      },
+      {
+        "batch_id": 2,
+        "garden_id": 5,
+        "due_date": "2020-04-18",
+        "title": "Willow Plaza"
+      },
+      {
+        "batch_id": 3,
+        "garden_id": 2,
+        "due_date": "2022-01-21",
+        "title": "Delta Lab"
+      },
+      {
+        "batch_id": 4,
+        "garden_id": 2,
+        "due_date": "2016-01-12",
+        "title": "River Point"
+      },
+      {
+        "batch_id": 5,
+        "garden_id": 5,
+        "due_date": "2025-07-23",
+        "title": "Maple Center"
+      },
+      {
+        "batch_id": 6,
+        "garden_id": 2,
+        "due_date": "2021-07-19",
+        "title": "Oak Plaza"
+      },
+      {
+        "batch_id": 7,
+        "garden_id": 5,
+        "due_date": "2023-10-20",
+        "title": "Maple Depot"
+      }
+    ],
+    "Vehicle": [
+      {
+        "vehicle_id": 1,
+        "batch_id": null,
+        "due_date": "2016-07-24",
+        "weight": 577.26,
+        "title": "Cedar Annex"
+      },
+      {
+        "vehicle_id": 2,
+        "batch_id": 3,
+        "due_date": "2019-08-19",
+        "weight": 838.99,
+        "title": "Union Point"
+      },
+      {
+        "vehicle_id": 3,
+        "batch_id": null,
+        "due_date": "2025-01-11",
+        "weight": 958.67,
+        "title": "Oak Annex"
+      },
+      {
+        "vehicle_id": 4,
+        "batch_id": 7,
+        "due_date": "2024-06-22",
+        "weight": 219.9,
+        "title": "Aurora Center"
+      },
+      {
+        "vehicle_id": 5,
+        "batch_id": 1,
+        "due_date": "2026-12-25",
+        "weight": 643.18,
+        "title": "Prairie Annex"
+      }
+    ],
+    "Driver": [
+      {
+        "driver_code": "D-01",
+        "vendor_id": null,
+        "start_date": "2026-12-16",
+        "quantity": 174,
+        "cost": 580.93
+      },
+      {
+        "driver_code": "D-02",
+        "vendor_id": 3,
+        "start_date": "2019-03-07",
+        "quantity": 55,
+        "cost": 868.73
+      },
+      {
+        "driver_code": "D-03",
+        "vendor_id": 3,
+        "start_date": "2015-07-24",
+        "quantity": 78,
+        "cost": 937.62
+      },
+      {
+        "driver_code": "D-04",
+        "vendor_id": 2,
+        "start_date": "2021-09-19",
+        "quantity": 210,
+        "cost": 441.34
+      }
+    ],
+    "Client": [
+      {
+        "client_code": "C-01",
+        "driver_code": "D-03",
+        "status": "Maple",
+        "score": 307.05
+      },
+      {
+        "client_code": "C-02",
+        "driver_code": "D-02",
+        "status": "Union",
+        "score": 687.44
+      },
+      {
+        "client_code": "C-03",
+        "driver_code": "D-02",
+        "status": "Granite",
+        "score": 671.62
+      },
+      {
+        "client_code": "C-04",
+        "driver_code": "D-01",
+        "status": "Delta",
+        "score": 933.04
+      },
+      {
+        "client_code": "C-05",
+        "driver_code": "D-01",
+        "status": "Central",
+        "score": 790.29
+      },
+      {
+        "client_code": "C-06",
+        "driver_code": "D-04",
+        "status": "Valley",
+        "score": 95.01
+      },
+      {
+        "client_code": "C-07",
+        "driver_code": "D-02",
+        "status": "Maple",
+        "score": 851.22
+      },
+      {
+        "client_code": "C-08",
+        "driver_code": "D-02",
+        "status": "Prairie",
+        "score": 928.08
+      }
+    ],
+    "VehicleItem": [
+      {
+        "vehicle_id": 1,
+        "item_no": "A",
+        "note": "Delta",
+        "amount": 391.96
+      },
+      {
+        "vehicle_id": 1,
+        "item_no": "B",
+        "note": "Cedar",
+        "amount": 771.97
+      },
+      {
+        "vehicle_id": 1,
+        "item_no": "C",
+        "note": "Pioneer",
+        "amount": 891.52
+      },
+      {
+        "vehicle_id": 2,
+        "item_no": "A",
+        "note": "Oak",
+        "amount": 825.96
+      },
+      {
+        "vehicle_id": 2,
+        "item_no": "B",
+        "note": "Aurora",
+        "amount": 190.0
+      },
+      {
+        "vehicle_id": 3,
+        "item_no": "A",
+        "note": "Liberty",
+        "amount": 906.35
+      },
+      {
+        "vehicle_id": 4,
+        "item_no": "A",
+        "note": "Liberty",
+        "amount": 552.37
+      },
+      {
+        "vehicle_id": 4,
+        "item_no": "B",
+        "note": "Valley",
+        "amount": 526.64
+      },
+      {
+        "vehicle_id": 4,
+        "item_no": "C",
+        "note": "Summit",
+        "amount": 262.62
+      },
+      {
+        "vehicle_id": 5,
+        "item_no": "A",
+        "note": "North",
+        "amount": 637.88
+      }
+    ]
+  }
+}

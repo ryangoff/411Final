@@ -1,0 +1,642 @@
+{
+  "name": "synthetic_042",
+  "entities": {
+    "Clerk": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "clerk_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        },
+        "score": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "quantity": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "category": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "clerk_code"
+      ]
+    },
+    "Claim": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "claim_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "score": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "phone": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "quantity": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "clerk_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "claim_id"
+      ]
+    },
+    "Sensor": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "sensor_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        },
+        "price": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "status": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "created_on": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "claim_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "sensor_code"
+      ]
+    },
+    "Ticket": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "ticket_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "weight": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "created_on": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "sensor_code": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "ticket_id"
+      ]
+    },
+    "Track": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "track_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        },
+        "level": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "due_date": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "claim_id": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "track_code"
+      ]
+    },
+    "ClerkItem": {
+      "weak": true,
+      "associative": false,
+      "attributes": {
+        "item_no": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        },
+        "note": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "amount": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "clerk_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "clerk_code",
+        "item_no"
+      ]
+    },
+    "ClaimTicketLink": {
+      "weak": false,
+      "associative": true,
+      "attributes": {
+        "since": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "claim_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "ticket_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "claim_id",
+        "ticket_id"
+      ]
+    }
+  },
+  "relationships": [
+    {
+      "name": "has_clerk_item",
+      "parent": "Clerk",
+      "child": "ClerkItem",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": true,
+      "fk": {
+        "table": "ClerkItem",
+        "columns": [
+          "clerk_code"
+        ],
+        "ref_table": "Clerk",
+        "ref_columns": [
+          "clerk_code"
+        ]
+      }
+    },
+    {
+      "name": "claim_ticket_link_claim",
+      "parent": "Claim",
+      "child": "ClaimTicketLink",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "ClaimTicketLink",
+        "columns": [
+          "claim_id"
+        ],
+        "ref_table": "Claim",
+        "ref_columns": [
+          "claim_id"
+        ]
+      }
+    },
+    {
+      "name": "claim_ticket_link_ticket",
+      "parent": "Ticket",
+      "child": "ClaimTicketLink",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "ClaimTicketLink",
+        "columns": [
+          "ticket_id"
+        ],
+        "ref_table": "Ticket",
+        "ref_columns": [
+          "ticket_id"
+        ]
+      }
+    },
+    {
+      "name": "clerk_claim",
+      "parent": "Clerk",
+      "child": "Claim",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Claim",
+        "columns": [
+          "clerk_code"
+        ],
+        "ref_table": "Clerk",
+        "ref_columns": [
+          "clerk_code"
+        ]
+      }
+    },
+    {
+      "name": "claim_sensor",
+      "parent": "Claim",
+      "child": "Sensor",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Sensor",
+        "columns": [
+          "claim_id"
+        ],
+        "ref_table": "Claim",
+        "ref_columns": [
+          "claim_id"
+        ]
+      }
+    },
+    {
+      "name": "sensor_ticket",
+      "parent": "Sensor",
+      "child": "Ticket",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "partial",
+      "identifying": false,
+      "fk": {
+        "table": "Ticket",
+        "columns": [
+          "sensor_code"
+        ],
+        "ref_table": "Sensor",
+        "ref_columns": [
+          "sensor_code"
+        ]
+      }
+    },
+    {
+      "name": "claim_track",
+      "parent": "Claim",
+      "child": "Track",
+      "cardinality": "1:N",
+      "parent_participation": "total",
+      "child_participation": "partial",
+      "identifying": false,
+      "fk": {
+        "table": "Track",
+        "columns": [
+          "claim_id"
+        ],
+        "ref_table": "Claim",
+        "ref_columns": [
+          "claim_id"
+        ]
+      }
+    }
+  ],
+  "data": {
+    "Clerk": [
+      {
+        "clerk_code": "C-01",
+        "score": 381.37,
+        "quantity": 301,
+        "category": "River"
+      },
+      {
+        "clerk_code": "C-02",
+        "score": 187.83,
+        "quantity": 330,
+        "category": "Valley"
+      },
+      {
+        "clerk_code": "C-03",
+        "score": 151.94,
+        "quantity": 278,
+        "category": "Granite"
+      },
+      {
+        "clerk_code": "C-04",
+        "score": 866.54,
+        "quantity": 217,
+        "category": "Lincoln"
+      },
+      {
+        "clerk_code": "C-05",
+        "score": 759.19,
+        "quantity": 437,
+        "category": "Lincoln"
+      }
+    ],
+    "Claim": [
+      {
+        "claim_id": 1,
+        "clerk_code": "C-04",
+        "score": 245.96,
+        "phone": "402-555-6323",
+        "quantity": 469
+      },
+      {
+        "claim_id": 2,
+        "clerk_code": "C-04",
+        "score": 748.89,
+        "phone": "402-555-6084",
+        "quantity": 56
+      },
+      {
+        "claim_id": 3,
+        "clerk_code": "C-02",
+        "score": 285.74,
+        "phone": "402-555-3319",
+        "quantity": 279
+      },
+      {
+        "claim_id": 4,
+        "clerk_code": "C-01",
+        "score": 296.0,
+        "phone": "402-555-4304",
+        "quantity": 9
+      },
+      {
+        "claim_id": 5,
+        "clerk_code": "C-01",
+        "score": 93.17,
+        "phone": "402-555-3489",
+        "quantity": 167
+      }
+    ],
+    "Sensor": [
+      {
+        "sensor_code": "S-01",
+        "claim_id": 2,
+        "price": 943.91,
+        "status": "Pioneer",
+        "created_on": "2020-02-17"
+      },
+      {
+        "sensor_code": "S-02",
+        "claim_id": 5,
+        "price": 361.46,
+        "status": "Prairie",
+        "created_on": "2021-04-19"
+      },
+      {
+        "sensor_code": "S-03",
+        "claim_id": 5,
+        "price": 490.68,
+        "status": "Central",
+        "created_on": "2025-07-19"
+      },
+      {
+        "sensor_code": "S-04",
+        "claim_id": 2,
+        "price": 84.39,
+        "status": "River",
+        "created_on": "2017-05-06"
+      }
+    ],
+    "Ticket": [
+      {
+        "ticket_id": 1,
+        "sensor_code": "S-03",
+        "weight": 16.03,
+        "created_on": "2020-06-03"
+      },
+      {
+        "ticket_id": 2,
+        "sensor_code": "S-01",
+        "weight": 362.71,
+        "created_on": "2022-09-18"
+      },
+      {
+        "ticket_id": 3,
+        "sensor_code": null,
+        "weight": 212.44,
+        "created_on": "2019-05-19"
+      },
+      {
+        "ticket_id": 4,
+        "sensor_code": "S-01",
+        "weight": 549.26,
+        "created_on": "2024-03-17"
+      },
+      {
+        "ticket_id": 5,
+        "sensor_code": "S-02",
+        "weight": 574.17,
+        "created_on": "2023-05-06"
+      },
+      {
+        "ticket_id": 6,
+        "sensor_code": "S-03",
+        "weight": 950.57,
+        "created_on": "2026-01-11"
+      }
+    ],
+    "Track": [
+      {
+        "track_code": "T-01",
+        "claim_id": 2,
+        "level": 176,
+        "due_date": "2024-07-17"
+      },
+      {
+        "track_code": "T-02",
+        "claim_id": 5,
+        "level": 173,
+        "due_date": "2021-01-08"
+      },
+      {
+        "track_code": "T-03",
+        "claim_id": 1,
+        "level": 5,
+        "due_date": "2016-04-02"
+      },
+      {
+        "track_code": "T-04",
+        "claim_id": 3,
+        "level": 397,
+        "due_date": "2016-12-15"
+      },
+      {
+        "track_code": "T-05",
+        "claim_id": 4,
+        "level": 367,
+        "due_date": "2020-11-14"
+      },
+      {
+        "track_code": "T-06",
+        "claim_id": 1,
+        "level": 276,
+        "due_date": "2018-09-12"
+      }
+    ],
+    "ClerkItem": [
+      {
+        "clerk_code": "C-01",
+        "item_no": "A",
+        "note": "Union",
+        "amount": 28.68
+      },
+      {
+        "clerk_code": "C-01",
+        "item_no": "B",
+        "note": "Delta",
+        "amount": 375.79
+      },
+      {
+        "clerk_code": "C-01",
+        "item_no": "C",
+        "note": "North",
+        "amount": 643.54
+      },
+      {
+        "clerk_code": "C-02",
+        "item_no": "A",
+        "note": "Pioneer",
+        "amount": 700.61
+      },
+      {
+        "clerk_code": "C-02",
+        "item_no": "B",
+        "note": "Maple",
+        "amount": 248.1
+      },
+      {
+        "clerk_code": "C-03",
+        "item_no": "A",
+        "note": "Willow",
+        "amount": 368.02
+      },
+      {
+        "clerk_code": "C-04",
+        "item_no": "A",
+        "note": "North",
+        "amount": 174.4
+      },
+      {
+        "clerk_code": "C-04",
+        "item_no": "B",
+        "note": "Prairie",
+        "amount": 63.15
+      },
+      {
+        "clerk_code": "C-05",
+        "item_no": "A",
+        "note": "Central",
+        "amount": 917.61
+      },
+      {
+        "clerk_code": "C-05",
+        "item_no": "B",
+        "note": "Prairie",
+        "amount": 413.86
+      },
+      {
+        "clerk_code": "C-05",
+        "item_no": "C",
+        "note": "Summit",
+        "amount": 840.68
+      }
+    ],
+    "ClaimTicketLink": [
+      {
+        "claim_id": 1,
+        "ticket_id": 2,
+        "since": "2026-01-20"
+      },
+      {
+        "claim_id": 2,
+        "ticket_id": 1,
+        "since": "2022-03-12"
+      },
+      {
+        "claim_id": 2,
+        "ticket_id": 2,
+        "since": "2020-02-03"
+      },
+      {
+        "claim_id": 2,
+        "ticket_id": 5,
+        "since": "2020-08-08"
+      },
+      {
+        "claim_id": 3,
+        "ticket_id": 6,
+        "since": "2023-12-07"
+      },
+      {
+        "claim_id": 4,
+        "ticket_id": 6,
+        "since": "2015-04-08"
+      },
+      {
+        "claim_id": 5,
+        "ticket_id": 1,
+        "since": "2020-06-16"
+      },
+      {
+        "claim_id": 5,
+        "ticket_id": 4,
+        "since": "2021-08-13"
+      },
+      {
+        "claim_id": 5,
+        "ticket_id": 5,
+        "since": "2021-10-24"
+      }
+    ]
+  }
+}

@@ -1,0 +1,685 @@
+{
+  "name": "synthetic_041",
+  "entities": {
+    "Artist": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "artist_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "start_date": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "quantity": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "artist_id"
+      ]
+    },
+    "Track": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "track_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        },
+        "weight": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "status": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "artist_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "track_code"
+      ]
+    },
+    "Task": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "task_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "score": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "created_on": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "code_name": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "artist_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "task_id"
+      ]
+    },
+    "Garden": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "garden_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        },
+        "price": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "rating": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "track_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "garden_code"
+      ]
+    },
+    "Mentor": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "mentor_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "quantity": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "start_date": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "track_code": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "mentor_id"
+      ]
+    },
+    "TrackItem": {
+      "weak": true,
+      "associative": false,
+      "attributes": {
+        "item_no": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "note": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "amount": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "track_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "track_code",
+        "item_no"
+      ]
+    },
+    "GardenArtistLink": {
+      "weak": false,
+      "associative": true,
+      "attributes": {
+        "since": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "garden_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        },
+        "artist_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "garden_code",
+        "artist_id"
+      ]
+    }
+  },
+  "relationships": [
+    {
+      "name": "has_track_item",
+      "parent": "Track",
+      "child": "TrackItem",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": true,
+      "fk": {
+        "table": "TrackItem",
+        "columns": [
+          "track_code"
+        ],
+        "ref_table": "Track",
+        "ref_columns": [
+          "track_code"
+        ]
+      }
+    },
+    {
+      "name": "garden_artist_link_garden",
+      "parent": "Garden",
+      "child": "GardenArtistLink",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "GardenArtistLink",
+        "columns": [
+          "garden_code"
+        ],
+        "ref_table": "Garden",
+        "ref_columns": [
+          "garden_code"
+        ]
+      }
+    },
+    {
+      "name": "garden_artist_link_artist",
+      "parent": "Artist",
+      "child": "GardenArtistLink",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "GardenArtistLink",
+        "columns": [
+          "artist_id"
+        ],
+        "ref_table": "Artist",
+        "ref_columns": [
+          "artist_id"
+        ]
+      }
+    },
+    {
+      "name": "artist_track",
+      "parent": "Artist",
+      "child": "Track",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Track",
+        "columns": [
+          "artist_id"
+        ],
+        "ref_table": "Artist",
+        "ref_columns": [
+          "artist_id"
+        ]
+      }
+    },
+    {
+      "name": "artist_task",
+      "parent": "Artist",
+      "child": "Task",
+      "cardinality": "1:N",
+      "parent_participation": "total",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Task",
+        "columns": [
+          "artist_id"
+        ],
+        "ref_table": "Artist",
+        "ref_columns": [
+          "artist_id"
+        ]
+      }
+    },
+    {
+      "name": "track_garden",
+      "parent": "Track",
+      "child": "Garden",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Garden",
+        "columns": [
+          "track_code"
+        ],
+        "ref_table": "Track",
+        "ref_columns": [
+          "track_code"
+        ]
+      }
+    },
+    {
+      "name": "track_mentor",
+      "parent": "Track",
+      "child": "Mentor",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "partial",
+      "identifying": false,
+      "fk": {
+        "table": "Mentor",
+        "columns": [
+          "track_code"
+        ],
+        "ref_table": "Track",
+        "ref_columns": [
+          "track_code"
+        ]
+      }
+    }
+  ],
+  "data": {
+    "Artist": [
+      {
+        "artist_id": 1,
+        "start_date": "2022-07-03",
+        "quantity": 13
+      },
+      {
+        "artist_id": 2,
+        "start_date": "2021-02-18",
+        "quantity": 450
+      },
+      {
+        "artist_id": 3,
+        "start_date": "2019-05-14",
+        "quantity": 441
+      },
+      {
+        "artist_id": 4,
+        "start_date": "2016-11-06",
+        "quantity": 50
+      },
+      {
+        "artist_id": 5,
+        "start_date": "2017-05-04",
+        "quantity": 115
+      },
+      {
+        "artist_id": 6,
+        "start_date": "2021-03-11",
+        "quantity": 60
+      }
+    ],
+    "Track": [
+      {
+        "track_code": "T-01",
+        "artist_id": 6,
+        "weight": 835.99,
+        "status": "Granite"
+      },
+      {
+        "track_code": "T-02",
+        "artist_id": 3,
+        "weight": 543.27,
+        "status": "Central"
+      },
+      {
+        "track_code": "T-03",
+        "artist_id": 1,
+        "weight": 210.4,
+        "status": "Valley"
+      },
+      {
+        "track_code": "T-04",
+        "artist_id": 5,
+        "weight": 731.15,
+        "status": "Maple"
+      },
+      {
+        "track_code": "T-05",
+        "artist_id": 1,
+        "weight": 250.31,
+        "status": "Liberty"
+      },
+      {
+        "track_code": "T-06",
+        "artist_id": 1,
+        "weight": 21.11,
+        "status": "Lincoln"
+      },
+      {
+        "track_code": "T-07",
+        "artist_id": 4,
+        "weight": 318.54,
+        "status": "Lincoln"
+      }
+    ],
+    "Task": [
+      {
+        "task_id": 1,
+        "artist_id": 4,
+        "score": 85.97,
+        "created_on": "2024-07-04",
+        "code_name": "Maple Depot"
+      },
+      {
+        "task_id": 2,
+        "artist_id": 4,
+        "score": 686.09,
+        "created_on": "2020-02-10",
+        "code_name": "Central Studio"
+      },
+      {
+        "task_id": 3,
+        "artist_id": 1,
+        "score": 74.35,
+        "created_on": "2015-10-19",
+        "code_name": "Oak Tower"
+      },
+      {
+        "task_id": 4,
+        "artist_id": 6,
+        "score": 582.64,
+        "created_on": "2020-07-25",
+        "code_name": "Liberty Hall"
+      },
+      {
+        "task_id": 5,
+        "artist_id": 3,
+        "score": 927.45,
+        "created_on": "2025-03-02",
+        "code_name": "River Point"
+      },
+      {
+        "task_id": 6,
+        "artist_id": 3,
+        "score": 461.84,
+        "created_on": "2017-09-27",
+        "code_name": "Pioneer Depot"
+      },
+      {
+        "task_id": 7,
+        "artist_id": 5,
+        "score": 111.47,
+        "created_on": "2019-06-25",
+        "code_name": "North Tower"
+      },
+      {
+        "task_id": 8,
+        "artist_id": 2,
+        "score": 838.47,
+        "created_on": "2025-10-22",
+        "code_name": "Summit Hall"
+      }
+    ],
+    "Garden": [
+      {
+        "garden_code": "G-01",
+        "track_code": "T-06",
+        "price": 538.33,
+        "rating": 171
+      },
+      {
+        "garden_code": "G-02",
+        "track_code": "T-04",
+        "price": 722.74,
+        "rating": 367
+      },
+      {
+        "garden_code": "G-03",
+        "track_code": "T-01",
+        "price": 994.23,
+        "rating": 157
+      },
+      {
+        "garden_code": "G-04",
+        "track_code": "T-04",
+        "price": 971.9,
+        "rating": 412
+      },
+      {
+        "garden_code": "G-05",
+        "track_code": "T-01",
+        "price": 588.23,
+        "rating": 12
+      },
+      {
+        "garden_code": "G-06",
+        "track_code": "T-02",
+        "price": 909.94,
+        "rating": 330
+      },
+      {
+        "garden_code": "G-07",
+        "track_code": "T-02",
+        "price": 931.5,
+        "rating": 447
+      }
+    ],
+    "Mentor": [
+      {
+        "mentor_id": 1,
+        "track_code": null,
+        "quantity": 273,
+        "start_date": "2017-03-25"
+      },
+      {
+        "mentor_id": 2,
+        "track_code": "T-03",
+        "quantity": 457,
+        "start_date": "2015-01-16"
+      },
+      {
+        "mentor_id": 3,
+        "track_code": "T-02",
+        "quantity": 33,
+        "start_date": "2024-02-18"
+      },
+      {
+        "mentor_id": 4,
+        "track_code": "T-01",
+        "quantity": 313,
+        "start_date": "2021-02-28"
+      },
+      {
+        "mentor_id": 5,
+        "track_code": "T-02",
+        "quantity": 202,
+        "start_date": "2025-01-01"
+      },
+      {
+        "mentor_id": 6,
+        "track_code": "T-03",
+        "quantity": 479,
+        "start_date": "2020-09-14"
+      },
+      {
+        "mentor_id": 7,
+        "track_code": null,
+        "quantity": 437,
+        "start_date": "2026-05-13"
+      }
+    ],
+    "TrackItem": [
+      {
+        "track_code": "T-01",
+        "item_no": 1,
+        "note": "North",
+        "amount": 613.94
+      },
+      {
+        "track_code": "T-01",
+        "item_no": 2,
+        "note": "Central",
+        "amount": 885.35
+      },
+      {
+        "track_code": "T-02",
+        "item_no": 1,
+        "note": "Granite",
+        "amount": 645.39
+      },
+      {
+        "track_code": "T-02",
+        "item_no": 2,
+        "note": "Central",
+        "amount": 59.03
+      },
+      {
+        "track_code": "T-03",
+        "item_no": 1,
+        "note": "Union",
+        "amount": 547.47
+      },
+      {
+        "track_code": "T-04",
+        "item_no": 1,
+        "note": "Willow",
+        "amount": 914.48
+      },
+      {
+        "track_code": "T-04",
+        "item_no": 2,
+        "note": "Valley",
+        "amount": 90.06
+      },
+      {
+        "track_code": "T-04",
+        "item_no": 3,
+        "note": "Willow",
+        "amount": 865.16
+      },
+      {
+        "track_code": "T-05",
+        "item_no": 1,
+        "note": "Lincoln",
+        "amount": 684.59
+      },
+      {
+        "track_code": "T-05",
+        "item_no": 2,
+        "note": "Granite",
+        "amount": 351.55
+      },
+      {
+        "track_code": "T-06",
+        "item_no": 1,
+        "note": "Granite",
+        "amount": 270.57
+      },
+      {
+        "track_code": "T-07",
+        "item_no": 1,
+        "note": "Maple",
+        "amount": 512.71
+      }
+    ],
+    "GardenArtistLink": [
+      {
+        "garden_code": "G-02",
+        "artist_id": 1,
+        "since": "2022-08-06"
+      },
+      {
+        "garden_code": "G-03",
+        "artist_id": 3,
+        "since": "2024-02-14"
+      },
+      {
+        "garden_code": "G-03",
+        "artist_id": 6,
+        "since": "2023-07-15"
+      },
+      {
+        "garden_code": "G-04",
+        "artist_id": 5,
+        "since": "2017-10-01"
+      },
+      {
+        "garden_code": "G-05",
+        "artist_id": 1,
+        "since": "2025-07-16"
+      },
+      {
+        "garden_code": "G-05",
+        "artist_id": 2,
+        "since": "2018-11-21"
+      },
+      {
+        "garden_code": "G-06",
+        "artist_id": 5,
+        "since": "2021-11-14"
+      },
+      {
+        "garden_code": "G-07",
+        "artist_id": 2,
+        "since": "2017-10-27"
+      },
+      {
+        "garden_code": "G-07",
+        "artist_id": 5,
+        "since": "2015-05-24"
+      }
+    ]
+  }
+}

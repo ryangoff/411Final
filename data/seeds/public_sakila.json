@@ -1,0 +1,1483 @@
+{
+  "name": "public_sakila",
+  "entities": {
+    "Country": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "country_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "country": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "country_id"
+      ]
+    },
+    "City": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "city_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "city": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "country_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "city_id"
+      ]
+    },
+    "Address": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "address_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "address": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "district": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "phone": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "city_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "address_id"
+      ]
+    },
+    "Language": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "language_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "name": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "language_id"
+      ]
+    },
+    "Film": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "film_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "title": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "release_year": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "rental_rate": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "length": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "language_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "original_language_language_id": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "film_id"
+      ]
+    },
+    "Actor": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "actor_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "first_name": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "last_name": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "actor_id"
+      ]
+    },
+    "FilmActor": {
+      "weak": false,
+      "associative": true,
+      "attributes": {
+        "actor_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "film_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "actor_id",
+        "film_id"
+      ]
+    },
+    "Category": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "category_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "name": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "category_id"
+      ]
+    },
+    "FilmCategory": {
+      "weak": false,
+      "associative": true,
+      "attributes": {
+        "film_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "category_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "film_id",
+        "category_id"
+      ]
+    },
+    "Store": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "store_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "opened": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "address_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "staff_id": {
+          "type": "int",
+          "nullable": true,
+          "unique": true
+        }
+      },
+      "primary_key": [
+        "store_id"
+      ]
+    },
+    "Staff": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "staff_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "first_name": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "last_name": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "email": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "username": {
+          "type": "str",
+          "nullable": true,
+          "unique": true
+        },
+        "address_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "store_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "staff_id"
+      ]
+    },
+    "Inventory": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "inventory_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "last_update": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "store_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "film_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "inventory_id"
+      ]
+    },
+    "Customer": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "customer_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "first_name": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "last_name": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "email": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "create_date": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "store_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "address_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "customer_id"
+      ]
+    },
+    "Rental": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "rental_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "rental_date": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "return_date": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "customer_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "inventory_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "staff_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "rental_id"
+      ]
+    },
+    "Payment": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "payment_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "amount": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "payment_date": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "customer_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "staff_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "rental_id": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "payment_id"
+      ]
+    }
+  },
+  "relationships": [
+    {
+      "name": "film_actor_actor",
+      "parent": "Actor",
+      "child": "FilmActor",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "FilmActor",
+        "columns": [
+          "actor_id"
+        ],
+        "ref_table": "Actor",
+        "ref_columns": [
+          "actor_id"
+        ]
+      }
+    },
+    {
+      "name": "film_actor_film",
+      "parent": "Film",
+      "child": "FilmActor",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "FilmActor",
+        "columns": [
+          "film_id"
+        ],
+        "ref_table": "Film",
+        "ref_columns": [
+          "film_id"
+        ]
+      }
+    },
+    {
+      "name": "film_category_film",
+      "parent": "Film",
+      "child": "FilmCategory",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "FilmCategory",
+        "columns": [
+          "film_id"
+        ],
+        "ref_table": "Film",
+        "ref_columns": [
+          "film_id"
+        ]
+      }
+    },
+    {
+      "name": "film_category_category",
+      "parent": "Category",
+      "child": "FilmCategory",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "FilmCategory",
+        "columns": [
+          "category_id"
+        ],
+        "ref_table": "Category",
+        "ref_columns": [
+          "category_id"
+        ]
+      }
+    },
+    {
+      "name": "in_country",
+      "parent": "Country",
+      "child": "City",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "City",
+        "columns": [
+          "country_id"
+        ],
+        "ref_table": "Country",
+        "ref_columns": [
+          "country_id"
+        ]
+      }
+    },
+    {
+      "name": "in_city",
+      "parent": "City",
+      "child": "Address",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Address",
+        "columns": [
+          "city_id"
+        ],
+        "ref_table": "City",
+        "ref_columns": [
+          "city_id"
+        ]
+      }
+    },
+    {
+      "name": "film_language",
+      "parent": "Language",
+      "child": "Film",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Film",
+        "columns": [
+          "language_id"
+        ],
+        "ref_table": "Language",
+        "ref_columns": [
+          "language_id"
+        ]
+      }
+    },
+    {
+      "name": "original_language",
+      "parent": "Language",
+      "child": "Film",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "partial",
+      "identifying": false,
+      "fk": {
+        "table": "Film",
+        "columns": [
+          "original_language_language_id"
+        ],
+        "ref_table": "Language",
+        "ref_columns": [
+          "language_id"
+        ]
+      }
+    },
+    {
+      "name": "store_address",
+      "parent": "Address",
+      "child": "Store",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Store",
+        "columns": [
+          "address_id"
+        ],
+        "ref_table": "Address",
+        "ref_columns": [
+          "address_id"
+        ]
+      }
+    },
+    {
+      "name": "staff_address",
+      "parent": "Address",
+      "child": "Staff",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Staff",
+        "columns": [
+          "address_id"
+        ],
+        "ref_table": "Address",
+        "ref_columns": [
+          "address_id"
+        ]
+      }
+    },
+    {
+      "name": "works_at",
+      "parent": "Store",
+      "child": "Staff",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Staff",
+        "columns": [
+          "store_id"
+        ],
+        "ref_table": "Store",
+        "ref_columns": [
+          "store_id"
+        ]
+      }
+    },
+    {
+      "name": "manager",
+      "parent": "Staff",
+      "child": "Store",
+      "cardinality": "1:1",
+      "parent_participation": "partial",
+      "child_participation": "partial",
+      "identifying": false,
+      "fk": {
+        "table": "Store",
+        "columns": [
+          "staff_id"
+        ],
+        "ref_table": "Staff",
+        "ref_columns": [
+          "staff_id"
+        ]
+      }
+    },
+    {
+      "name": "stocks",
+      "parent": "Store",
+      "child": "Inventory",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Inventory",
+        "columns": [
+          "store_id"
+        ],
+        "ref_table": "Store",
+        "ref_columns": [
+          "store_id"
+        ]
+      }
+    },
+    {
+      "name": "copy_of",
+      "parent": "Film",
+      "child": "Inventory",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Inventory",
+        "columns": [
+          "film_id"
+        ],
+        "ref_table": "Film",
+        "ref_columns": [
+          "film_id"
+        ]
+      }
+    },
+    {
+      "name": "registered_at",
+      "parent": "Store",
+      "child": "Customer",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Customer",
+        "columns": [
+          "store_id"
+        ],
+        "ref_table": "Store",
+        "ref_columns": [
+          "store_id"
+        ]
+      }
+    },
+    {
+      "name": "customer_address",
+      "parent": "Address",
+      "child": "Customer",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Customer",
+        "columns": [
+          "address_id"
+        ],
+        "ref_table": "Address",
+        "ref_columns": [
+          "address_id"
+        ]
+      }
+    },
+    {
+      "name": "rents",
+      "parent": "Customer",
+      "child": "Rental",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Rental",
+        "columns": [
+          "customer_id"
+        ],
+        "ref_table": "Customer",
+        "ref_columns": [
+          "customer_id"
+        ]
+      }
+    },
+    {
+      "name": "rented_item",
+      "parent": "Inventory",
+      "child": "Rental",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Rental",
+        "columns": [
+          "inventory_id"
+        ],
+        "ref_table": "Inventory",
+        "ref_columns": [
+          "inventory_id"
+        ]
+      }
+    },
+    {
+      "name": "rented_by_staff",
+      "parent": "Staff",
+      "child": "Rental",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Rental",
+        "columns": [
+          "staff_id"
+        ],
+        "ref_table": "Staff",
+        "ref_columns": [
+          "staff_id"
+        ]
+      }
+    },
+    {
+      "name": "pays",
+      "parent": "Customer",
+      "child": "Payment",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Payment",
+        "columns": [
+          "customer_id"
+        ],
+        "ref_table": "Customer",
+        "ref_columns": [
+          "customer_id"
+        ]
+      }
+    },
+    {
+      "name": "paid_to",
+      "parent": "Staff",
+      "child": "Payment",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Payment",
+        "columns": [
+          "staff_id"
+        ],
+        "ref_table": "Staff",
+        "ref_columns": [
+          "staff_id"
+        ]
+      }
+    },
+    {
+      "name": "for_rental",
+      "parent": "Rental",
+      "child": "Payment",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "partial",
+      "identifying": false,
+      "fk": {
+        "table": "Payment",
+        "columns": [
+          "rental_id"
+        ],
+        "ref_table": "Rental",
+        "ref_columns": [
+          "rental_id"
+        ]
+      }
+    }
+  ],
+  "data": {
+    "Country": [
+      {
+        "country_id": 1,
+        "country": "Granite"
+      },
+      {
+        "country_id": 2,
+        "country": "Oak"
+      },
+      {
+        "country_id": 3,
+        "country": "Central"
+      },
+      {
+        "country_id": 4,
+        "country": "Liberty"
+      },
+      {
+        "country_id": 5,
+        "country": "River"
+      },
+      {
+        "country_id": 6,
+        "country": "Pioneer"
+      },
+      {
+        "country_id": 7,
+        "country": "Maple"
+      },
+      {
+        "country_id": 8,
+        "country": "North"
+      }
+    ],
+    "City": [
+      {
+        "city_id": 1,
+        "country_id": 7,
+        "city": "Prairie"
+      },
+      {
+        "city_id": 2,
+        "country_id": 4,
+        "city": "Summit"
+      },
+      {
+        "city_id": 3,
+        "country_id": 4,
+        "city": "Granite"
+      },
+      {
+        "city_id": 4,
+        "country_id": 2,
+        "city": "Valley"
+      },
+      {
+        "city_id": 5,
+        "country_id": 4,
+        "city": "Granite"
+      }
+    ],
+    "Address": [
+      {
+        "address_id": 1,
+        "city_id": 2,
+        "address": "Prairie",
+        "district": "Union",
+        "phone": "402-555-4707"
+      },
+      {
+        "address_id": 2,
+        "city_id": 5,
+        "address": "Aurora",
+        "district": "Lincoln",
+        "phone": "402-555-3830"
+      },
+      {
+        "address_id": 3,
+        "city_id": 4,
+        "address": "Lincoln",
+        "district": "Oak",
+        "phone": "402-555-1215"
+      },
+      {
+        "address_id": 4,
+        "city_id": 5,
+        "address": "Lincoln",
+        "district": "Oak",
+        "phone": "402-555-2022"
+      },
+      {
+        "address_id": 5,
+        "city_id": 5,
+        "address": "Lincoln",
+        "district": "Oak",
+        "phone": "402-555-8961"
+      },
+      {
+        "address_id": 6,
+        "city_id": 3,
+        "address": "Cedar",
+        "district": "Delta",
+        "phone": "402-555-9746"
+      }
+    ],
+    "Language": [
+      {
+        "language_id": 1,
+        "name": "Yusuf Brown"
+      },
+      {
+        "language_id": 2,
+        "name": "Priya Olsen"
+      },
+      {
+        "language_id": 3,
+        "name": "Dev Chen"
+      },
+      {
+        "language_id": 4,
+        "name": "Ava Ali"
+      },
+      {
+        "language_id": 5,
+        "name": "Yusuf Kim"
+      },
+      {
+        "language_id": 6,
+        "name": "Omar Patel"
+      },
+      {
+        "language_id": 7,
+        "name": "Hiro Kim"
+      }
+    ],
+    "Film": [
+      {
+        "film_id": 1,
+        "language_id": 5,
+        "original_language_language_id": 5,
+        "title": "River Studio",
+        "release_year": 287,
+        "rental_rate": 50.75,
+        "length": 475
+      },
+      {
+        "film_id": 2,
+        "language_id": 4,
+        "original_language_language_id": 1,
+        "title": "Oak Point",
+        "release_year": 310,
+        "rental_rate": 478.32,
+        "length": 252
+      },
+      {
+        "film_id": 3,
+        "language_id": 4,
+        "original_language_language_id": 4,
+        "title": "Summit Hall",
+        "release_year": 228,
+        "rental_rate": 11.58,
+        "length": 45
+      },
+      {
+        "film_id": 4,
+        "language_id": 6,
+        "original_language_language_id": 1,
+        "title": "Willow Lab",
+        "release_year": 203,
+        "rental_rate": 391.39,
+        "length": 51
+      },
+      {
+        "film_id": 5,
+        "language_id": 7,
+        "original_language_language_id": 7,
+        "title": "Lincoln Lab",
+        "release_year": 11,
+        "rental_rate": 851.75,
+        "length": 392
+      },
+      {
+        "film_id": 6,
+        "language_id": 6,
+        "original_language_language_id": 6,
+        "title": "Delta Center",
+        "release_year": 25,
+        "rental_rate": 375.54,
+        "length": 410
+      }
+    ],
+    "Actor": [
+      {
+        "actor_id": 1,
+        "first_name": "Ben Smith",
+        "last_name": "Priya Kim"
+      },
+      {
+        "actor_id": 2,
+        "first_name": "Grace Chen",
+        "last_name": "Ava Smith"
+      },
+      {
+        "actor_id": 3,
+        "first_name": "Maya Chen",
+        "last_name": "Elena Brown"
+      },
+      {
+        "actor_id": 4,
+        "first_name": "Victor Kim",
+        "last_name": "Priya Chen"
+      },
+      {
+        "actor_id": 5,
+        "first_name": "Hiro Ali",
+        "last_name": "Zoe Brown"
+      },
+      {
+        "actor_id": 6,
+        "first_name": "Dev Garcia",
+        "last_name": "Chloe Smith"
+      }
+    ],
+    "FilmActor": [
+      {
+        "actor_id": 1,
+        "film_id": 3
+      },
+      {
+        "actor_id": 2,
+        "film_id": 2
+      },
+      {
+        "actor_id": 2,
+        "film_id": 3
+      },
+      {
+        "actor_id": 2,
+        "film_id": 6
+      },
+      {
+        "actor_id": 3,
+        "film_id": 5
+      },
+      {
+        "actor_id": 4,
+        "film_id": 2
+      },
+      {
+        "actor_id": 5,
+        "film_id": 4
+      },
+      {
+        "actor_id": 6,
+        "film_id": 6
+      }
+    ],
+    "Category": [
+      {
+        "category_id": 1,
+        "name": "Quinn Olsen"
+      },
+      {
+        "category_id": 2,
+        "name": "Jamal Lopez"
+      },
+      {
+        "category_id": 3,
+        "name": "Quinn Kim"
+      },
+      {
+        "category_id": 4,
+        "name": "Sam Lopez"
+      },
+      {
+        "category_id": 5,
+        "name": "Ava Brown"
+      }
+    ],
+    "FilmCategory": [
+      {
+        "film_id": 1,
+        "category_id": 4
+      },
+      {
+        "film_id": 1,
+        "category_id": 5
+      },
+      {
+        "film_id": 3,
+        "category_id": 3
+      },
+      {
+        "film_id": 3,
+        "category_id": 4
+      },
+      {
+        "film_id": 4,
+        "category_id": 1
+      },
+      {
+        "film_id": 4,
+        "category_id": 2
+      },
+      {
+        "film_id": 4,
+        "category_id": 3
+      },
+      {
+        "film_id": 4,
+        "category_id": 5
+      },
+      {
+        "film_id": 5,
+        "category_id": 1
+      }
+    ],
+    "Store": [
+      {
+        "store_id": 1,
+        "address_id": 2,
+        "staff_id": 1,
+        "opened": "2015-01-27"
+      },
+      {
+        "store_id": 2,
+        "address_id": 4,
+        "staff_id": null,
+        "opened": "2025-09-23"
+      },
+      {
+        "store_id": 3,
+        "address_id": 3,
+        "staff_id": null,
+        "opened": "2024-01-08"
+      },
+      {
+        "store_id": 4,
+        "address_id": 4,
+        "staff_id": 2,
+        "opened": "2017-08-06"
+      },
+      {
+        "store_id": 5,
+        "address_id": 4,
+        "staff_id": null,
+        "opened": "2018-10-23"
+      },
+      {
+        "store_id": 6,
+        "address_id": 5,
+        "staff_id": 4,
+        "opened": "2016-06-28"
+      },
+      {
+        "store_id": 7,
+        "address_id": 5,
+        "staff_id": 3,
+        "opened": "2022-12-20"
+      }
+    ],
+    "Staff": [
+      {
+        "staff_id": 1,
+        "address_id": 5,
+        "store_id": 5,
+        "first_name": "Wen Chen",
+        "last_name": "Farid Ali",
+        "email": "victor.brown0@example.edu",
+        "username": "Granite Lab-1"
+      },
+      {
+        "staff_id": 2,
+        "address_id": 5,
+        "store_id": 7,
+        "first_name": "Ines Garcia",
+        "last_name": "Sam Chen",
+        "email": "elena.brown1@example.edu",
+        "username": "Union Plaza-2"
+      },
+      {
+        "staff_id": 3,
+        "address_id": 2,
+        "store_id": 3,
+        "first_name": "Farid Garcia",
+        "last_name": "Ben Ali",
+        "email": "dev.lopez2@example.edu",
+        "username": "Willow Studio-3"
+      },
+      {
+        "staff_id": 4,
+        "address_id": 1,
+        "store_id": 5,
+        "first_name": "Noah Lopez",
+        "last_name": "Hiro Nguyen",
+        "email": "ava.patel3@example.edu",
+        "username": "Harbor House-4"
+      }
+    ],
+    "Inventory": [
+      {
+        "inventory_id": 1,
+        "store_id": 3,
+        "film_id": 2,
+        "last_update": "2023-02-22"
+      },
+      {
+        "inventory_id": 2,
+        "store_id": 1,
+        "film_id": 1,
+        "last_update": "2025-07-10"
+      },
+      {
+        "inventory_id": 3,
+        "store_id": 3,
+        "film_id": 2,
+        "last_update": "2025-04-18"
+      },
+      {
+        "inventory_id": 4,
+        "store_id": 7,
+        "film_id": 3,
+        "last_update": "2021-04-04"
+      },
+      {
+        "inventory_id": 5,
+        "store_id": 2,
+        "film_id": 4,
+        "last_update": "2026-01-01"
+      },
+      {
+        "inventory_id": 6,
+        "store_id": 1,
+        "film_id": 3,
+        "last_update": "2018-04-15"
+      },
+      {
+        "inventory_id": 7,
+        "store_id": 2,
+        "film_id": 5,
+        "last_update": "2016-11-11"
+      }
+    ],
+    "Customer": [
+      {
+        "customer_id": 1,
+        "store_id": 6,
+        "address_id": 2,
+        "first_name": "Farid Nguyen",
+        "last_name": "Ben Olsen",
+        "email": "chloe.patel0@example.edu",
+        "create_date": "2020-09-04"
+      },
+      {
+        "customer_id": 2,
+        "store_id": 2,
+        "address_id": 2,
+        "first_name": "Kira Smith",
+        "last_name": "Victor Garcia",
+        "email": "elena.ali1@example.edu",
+        "create_date": "2018-10-24"
+      },
+      {
+        "customer_id": 3,
+        "store_id": 2,
+        "address_id": 6,
+        "first_name": "Victor Garcia",
+        "last_name": "Wen Chen",
+        "email": "zoe.garcia2@example.edu",
+        "create_date": "2026-05-12"
+      },
+      {
+        "customer_id": 4,
+        "store_id": 1,
+        "address_id": 1,
+        "first_name": "Ines Olsen",
+        "last_name": "Maya Patel",
+        "email": "maya.patel3@example.edu",
+        "create_date": "2025-12-12"
+      },
+      {
+        "customer_id": 5,
+        "store_id": 4,
+        "address_id": 4,
+        "first_name": "Kira Patel",
+        "last_name": "Kira Smith",
+        "email": "zoe.brown4@example.edu",
+        "create_date": "2017-09-20"
+      },
+      {
+        "customer_id": 6,
+        "store_id": 7,
+        "address_id": 4,
+        "first_name": "Sam Olsen",
+        "last_name": "Dev Olsen",
+        "email": "wen.smith5@example.edu",
+        "create_date": "2019-05-14"
+      },
+      {
+        "customer_id": 7,
+        "store_id": 1,
+        "address_id": 4,
+        "first_name": "Farid Brown",
+        "last_name": "Uma Nguyen",
+        "email": "rosa.nguyen6@example.edu",
+        "create_date": "2017-04-25"
+      },
+      {
+        "customer_id": 8,
+        "store_id": 5,
+        "address_id": 6,
+        "first_name": "Farid Kim",
+        "last_name": "Sam Olsen",
+        "email": "uma.brown7@example.edu",
+        "create_date": "2017-06-15"
+      }
+    ],
+    "Rental": [
+      {
+        "rental_id": 1,
+        "customer_id": 4,
+        "inventory_id": 6,
+        "staff_id": 3,
+        "rental_date": "2015-12-28",
+        "return_date": "2022-04-08"
+      },
+      {
+        "rental_id": 2,
+        "customer_id": 3,
+        "inventory_id": 6,
+        "staff_id": 3,
+        "rental_date": "2015-12-04",
+        "return_date": "2023-11-11"
+      },
+      {
+        "rental_id": 3,
+        "customer_id": 4,
+        "inventory_id": 2,
+        "staff_id": 1,
+        "rental_date": "2023-10-01",
+        "return_date": "2021-08-19"
+      },
+      {
+        "rental_id": 4,
+        "customer_id": 4,
+        "inventory_id": 4,
+        "staff_id": 3,
+        "rental_date": "2016-12-10",
+        "return_date": "2016-08-21"
+      }
+    ],
+    "Payment": [
+      {
+        "payment_id": 1,
+        "customer_id": 1,
+        "staff_id": 4,
+        "rental_id": 2,
+        "amount": 858.63,
+        "payment_date": "2017-07-11"
+      },
+      {
+        "payment_id": 2,
+        "customer_id": 5,
+        "staff_id": 3,
+        "rental_id": 4,
+        "amount": 599.09,
+        "payment_date": "2019-01-27"
+      },
+      {
+        "payment_id": 3,
+        "customer_id": 2,
+        "staff_id": 4,
+        "rental_id": 1,
+        "amount": 221.45,
+        "payment_date": "2021-01-25"
+      },
+      {
+        "payment_id": 4,
+        "customer_id": 1,
+        "staff_id": 3,
+        "rental_id": 2,
+        "amount": 141.25,
+        "payment_date": "2017-09-01"
+      },
+      {
+        "payment_id": 5,
+        "customer_id": 6,
+        "staff_id": 3,
+        "rental_id": 2,
+        "amount": 378.83,
+        "payment_date": "2020-04-15"
+      },
+      {
+        "payment_id": 6,
+        "customer_id": 2,
+        "staff_id": 2,
+        "rental_id": 4,
+        "amount": 167.66,
+        "payment_date": "2017-07-04"
+      },
+      {
+        "payment_id": 7,
+        "customer_id": 3,
+        "staff_id": 1,
+        "rental_id": 1,
+        "amount": 625.38,
+        "payment_date": "2025-07-07"
+      }
+    ]
+  }
+}

@@ -1,0 +1,537 @@
+{
+  "name": "company",
+  "entities": {
+    "Department": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "dept_no": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "dept_name": {
+          "type": "str",
+          "nullable": true,
+          "unique": true
+        },
+        "location": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "ssn": {
+          "type": "str",
+          "nullable": true,
+          "unique": true
+        }
+      },
+      "primary_key": [
+        "dept_no"
+      ]
+    },
+    "Employee": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "ssn": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        },
+        "name": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "salary": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "birth_date": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "dept_no": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "ssn"
+      ]
+    },
+    "Project": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "project_no": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "title": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "budget": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "dept_no": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "ssn": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "project_no"
+      ]
+    },
+    "Dependent": {
+      "weak": true,
+      "associative": false,
+      "attributes": {
+        "dependent_name": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        },
+        "relationship": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "birth_date": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "ssn": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "ssn",
+        "dependent_name"
+      ]
+    },
+    "WorksOn": {
+      "weak": false,
+      "associative": true,
+      "attributes": {
+        "hours": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "ssn": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        },
+        "project_no": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "ssn",
+        "project_no"
+      ]
+    }
+  },
+  "relationships": [
+    {
+      "name": "supports",
+      "parent": "Employee",
+      "child": "Dependent",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": true,
+      "fk": {
+        "table": "Dependent",
+        "columns": [
+          "ssn"
+        ],
+        "ref_table": "Employee",
+        "ref_columns": [
+          "ssn"
+        ]
+      }
+    },
+    {
+      "name": "works_on_employee",
+      "parent": "Employee",
+      "child": "WorksOn",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "WorksOn",
+        "columns": [
+          "ssn"
+        ],
+        "ref_table": "Employee",
+        "ref_columns": [
+          "ssn"
+        ]
+      }
+    },
+    {
+      "name": "works_on_project",
+      "parent": "Project",
+      "child": "WorksOn",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "WorksOn",
+        "columns": [
+          "project_no"
+        ],
+        "ref_table": "Project",
+        "ref_columns": [
+          "project_no"
+        ]
+      }
+    },
+    {
+      "name": "works_for",
+      "parent": "Department",
+      "child": "Employee",
+      "cardinality": "1:N",
+      "parent_participation": "total",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Employee",
+        "columns": [
+          "dept_no"
+        ],
+        "ref_table": "Department",
+        "ref_columns": [
+          "dept_no"
+        ]
+      }
+    },
+    {
+      "name": "controls",
+      "parent": "Department",
+      "child": "Project",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Project",
+        "columns": [
+          "dept_no"
+        ],
+        "ref_table": "Department",
+        "ref_columns": [
+          "dept_no"
+        ]
+      }
+    },
+    {
+      "name": "manages",
+      "parent": "Employee",
+      "child": "Department",
+      "cardinality": "1:1",
+      "parent_participation": "partial",
+      "child_participation": "partial",
+      "identifying": false,
+      "fk": {
+        "table": "Department",
+        "columns": [
+          "ssn"
+        ],
+        "ref_table": "Employee",
+        "ref_columns": [
+          "ssn"
+        ]
+      }
+    },
+    {
+      "name": "supervises",
+      "parent": "Employee",
+      "child": "Project",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "partial",
+      "identifying": false,
+      "fk": {
+        "table": "Project",
+        "columns": [
+          "ssn"
+        ],
+        "ref_table": "Employee",
+        "ref_columns": [
+          "ssn"
+        ]
+      }
+    }
+  ],
+  "data": {
+    "Department": [
+      {
+        "dept_no": 1,
+        "ssn": "E-03",
+        "dept_name": "North Depot-1",
+        "location": "Lincoln"
+      },
+      {
+        "dept_no": 2,
+        "ssn": "E-01",
+        "dept_name": "Aurora House-2",
+        "location": "Granite"
+      },
+      {
+        "dept_no": 3,
+        "ssn": "E-05",
+        "dept_name": "Central Depot-3",
+        "location": "Union"
+      },
+      {
+        "dept_no": 4,
+        "ssn": "E-06",
+        "dept_name": "Central Annex-4",
+        "location": "Willow"
+      },
+      {
+        "dept_no": 5,
+        "ssn": "E-04",
+        "dept_name": "Aurora Studio-5",
+        "location": "Pioneer"
+      },
+      {
+        "dept_no": 6,
+        "ssn": "E-02",
+        "dept_name": "Valley Point-6",
+        "location": "North"
+      }
+    ],
+    "Employee": [
+      {
+        "ssn": "E-01",
+        "dept_no": 1,
+        "name": "Dev Chen",
+        "salary": 884.51,
+        "birth_date": "2018-09-16"
+      },
+      {
+        "ssn": "E-02",
+        "dept_no": 5,
+        "name": "Uma Patel",
+        "salary": 918.52,
+        "birth_date": "2017-11-02"
+      },
+      {
+        "ssn": "E-03",
+        "dept_no": 2,
+        "name": "Sam Garcia",
+        "salary": 826.06,
+        "birth_date": "2020-01-02"
+      },
+      {
+        "ssn": "E-04",
+        "dept_no": 3,
+        "name": "Yusuf Smith",
+        "salary": 431.61,
+        "birth_date": "2020-08-14"
+      },
+      {
+        "ssn": "E-05",
+        "dept_no": 4,
+        "name": "Rosa Lopez",
+        "salary": 673.3,
+        "birth_date": "2017-06-13"
+      },
+      {
+        "ssn": "E-06",
+        "dept_no": 6,
+        "name": "Noah Ali",
+        "salary": 137.71,
+        "birth_date": "2020-02-10"
+      }
+    ],
+    "Project": [
+      {
+        "project_no": 1,
+        "dept_no": 3,
+        "ssn": "E-03",
+        "title": "Harbor Tower",
+        "budget": 120.98
+      },
+      {
+        "project_no": 2,
+        "dept_no": 3,
+        "ssn": "E-01",
+        "title": "Delta Hall",
+        "budget": 737.4
+      },
+      {
+        "project_no": 3,
+        "dept_no": 2,
+        "ssn": "E-06",
+        "title": "Aurora Annex",
+        "budget": 964.76
+      },
+      {
+        "project_no": 4,
+        "dept_no": 2,
+        "ssn": "E-04",
+        "title": "Lincoln Point",
+        "budget": 292.69
+      }
+    ],
+    "Dependent": [
+      {
+        "ssn": "E-01",
+        "dependent_name": "A",
+        "relationship": "Liberty",
+        "birth_date": "2018-06-01"
+      },
+      {
+        "ssn": "E-02",
+        "dependent_name": "A",
+        "relationship": "Cedar",
+        "birth_date": "2024-10-21"
+      },
+      {
+        "ssn": "E-03",
+        "dependent_name": "A",
+        "relationship": "Valley",
+        "birth_date": "2023-06-23"
+      },
+      {
+        "ssn": "E-03",
+        "dependent_name": "B",
+        "relationship": "Cedar",
+        "birth_date": "2026-04-24"
+      },
+      {
+        "ssn": "E-04",
+        "dependent_name": "A",
+        "relationship": "North",
+        "birth_date": "2024-06-26"
+      },
+      {
+        "ssn": "E-04",
+        "dependent_name": "B",
+        "relationship": "Willow",
+        "birth_date": "2025-02-27"
+      },
+      {
+        "ssn": "E-05",
+        "dependent_name": "A",
+        "relationship": "River",
+        "birth_date": "2024-08-13"
+      },
+      {
+        "ssn": "E-05",
+        "dependent_name": "B",
+        "relationship": "Union",
+        "birth_date": "2021-02-27"
+      },
+      {
+        "ssn": "E-05",
+        "dependent_name": "C",
+        "relationship": "Maple",
+        "birth_date": "2017-11-06"
+      },
+      {
+        "ssn": "E-06",
+        "dependent_name": "A",
+        "relationship": "Pioneer",
+        "birth_date": "2025-01-03"
+      },
+      {
+        "ssn": "E-06",
+        "dependent_name": "B",
+        "relationship": "River",
+        "birth_date": "2015-07-07"
+      },
+      {
+        "ssn": "E-06",
+        "dependent_name": "C",
+        "relationship": "Oak",
+        "birth_date": "2019-03-20"
+      }
+    ],
+    "WorksOn": [
+      {
+        "ssn": "E-01",
+        "project_no": 2,
+        "hours": 524.15
+      },
+      {
+        "ssn": "E-01",
+        "project_no": 4,
+        "hours": 364.26
+      },
+      {
+        "ssn": "E-02",
+        "project_no": 4,
+        "hours": 725.57
+      },
+      {
+        "ssn": "E-03",
+        "project_no": 2,
+        "hours": 876.95
+      },
+      {
+        "ssn": "E-03",
+        "project_no": 3,
+        "hours": 218.04
+      },
+      {
+        "ssn": "E-03",
+        "project_no": 4,
+        "hours": 806.97
+      },
+      {
+        "ssn": "E-04",
+        "project_no": 4,
+        "hours": 168.99
+      },
+      {
+        "ssn": "E-05",
+        "project_no": 1,
+        "hours": 876.59
+      },
+      {
+        "ssn": "E-05",
+        "project_no": 3,
+        "hours": 828.47
+      },
+      {
+        "ssn": "E-06",
+        "project_no": 2,
+        "hours": 529.25
+      },
+      {
+        "ssn": "E-06",
+        "project_no": 4,
+        "hours": 936.81
+      }
+    ]
+  }
+}

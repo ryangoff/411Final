@@ -1,0 +1,470 @@
+{
+  "name": "synthetic_005",
+  "entities": {
+    "Lab": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "lab_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        },
+        "priority": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "due_date": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "lab_code"
+      ]
+    },
+    "Invoice": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "invoice_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        },
+        "level": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "category": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "lab_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "invoice_code"
+      ]
+    },
+    "Sample": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "sample_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "cost": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "start_date": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "name": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "invoice_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "sample_id"
+      ]
+    },
+    "Client": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "client_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "weight": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "start_date": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "lab_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "client_id"
+      ]
+    },
+    "SampleItem": {
+      "weak": true,
+      "associative": false,
+      "attributes": {
+        "item_no": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "note": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "amount": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "sample_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "sample_id",
+        "item_no"
+      ]
+    }
+  },
+  "relationships": [
+    {
+      "name": "has_sample_item",
+      "parent": "Sample",
+      "child": "SampleItem",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": true,
+      "fk": {
+        "table": "SampleItem",
+        "columns": [
+          "sample_id"
+        ],
+        "ref_table": "Sample",
+        "ref_columns": [
+          "sample_id"
+        ]
+      }
+    },
+    {
+      "name": "lab_invoice",
+      "parent": "Lab",
+      "child": "Invoice",
+      "cardinality": "1:N",
+      "parent_participation": "total",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Invoice",
+        "columns": [
+          "lab_code"
+        ],
+        "ref_table": "Lab",
+        "ref_columns": [
+          "lab_code"
+        ]
+      }
+    },
+    {
+      "name": "invoice_sample",
+      "parent": "Invoice",
+      "child": "Sample",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Sample",
+        "columns": [
+          "invoice_code"
+        ],
+        "ref_table": "Invoice",
+        "ref_columns": [
+          "invoice_code"
+        ]
+      }
+    },
+    {
+      "name": "lab_client",
+      "parent": "Lab",
+      "child": "Client",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Client",
+        "columns": [
+          "lab_code"
+        ],
+        "ref_table": "Lab",
+        "ref_columns": [
+          "lab_code"
+        ]
+      }
+    }
+  ],
+  "data": {
+    "Lab": [
+      {
+        "lab_code": "L-01",
+        "priority": 398,
+        "due_date": "2015-12-26"
+      },
+      {
+        "lab_code": "L-02",
+        "priority": 18,
+        "due_date": "2015-11-14"
+      },
+      {
+        "lab_code": "L-03",
+        "priority": 322,
+        "due_date": "2017-04-17"
+      },
+      {
+        "lab_code": "L-04",
+        "priority": 424,
+        "due_date": "2018-07-18"
+      },
+      {
+        "lab_code": "L-05",
+        "priority": 128,
+        "due_date": "2020-02-27"
+      },
+      {
+        "lab_code": "L-06",
+        "priority": 151,
+        "due_date": "2021-02-25"
+      }
+    ],
+    "Invoice": [
+      {
+        "invoice_code": "I-01",
+        "lab_code": "L-02",
+        "level": 383,
+        "category": "Oak"
+      },
+      {
+        "invoice_code": "I-02",
+        "lab_code": "L-01",
+        "level": 496,
+        "category": "Prairie"
+      },
+      {
+        "invoice_code": "I-03",
+        "lab_code": "L-03",
+        "level": 441,
+        "category": "Aurora"
+      },
+      {
+        "invoice_code": "I-04",
+        "lab_code": "L-05",
+        "level": 263,
+        "category": "Cedar"
+      },
+      {
+        "invoice_code": "I-05",
+        "lab_code": "L-04",
+        "level": 188,
+        "category": "Lincoln"
+      },
+      {
+        "invoice_code": "I-06",
+        "lab_code": "L-06",
+        "level": 486,
+        "category": "Central"
+      }
+    ],
+    "Sample": [
+      {
+        "sample_id": 1,
+        "invoice_code": "I-05",
+        "cost": 642.78,
+        "start_date": "2022-07-14",
+        "name": "Dev Ali"
+      },
+      {
+        "sample_id": 2,
+        "invoice_code": "I-06",
+        "cost": 1.14,
+        "start_date": "2026-01-07",
+        "name": "Rosa Kim"
+      },
+      {
+        "sample_id": 3,
+        "invoice_code": "I-05",
+        "cost": 76.37,
+        "start_date": "2017-07-24",
+        "name": "Zoe Brown"
+      },
+      {
+        "sample_id": 4,
+        "invoice_code": "I-05",
+        "cost": 227.55,
+        "start_date": "2019-10-23",
+        "name": "Rosa Patel"
+      },
+      {
+        "sample_id": 5,
+        "invoice_code": "I-01",
+        "cost": 745.94,
+        "start_date": "2016-07-17",
+        "name": "Victor Kim"
+      },
+      {
+        "sample_id": 6,
+        "invoice_code": "I-06",
+        "cost": 690.57,
+        "start_date": "2017-06-15",
+        "name": "Chloe Brown"
+      },
+      {
+        "sample_id": 7,
+        "invoice_code": "I-02",
+        "cost": 936.28,
+        "start_date": "2020-03-14",
+        "name": "Ava Patel"
+      }
+    ],
+    "Client": [
+      {
+        "client_id": 1,
+        "lab_code": "L-06",
+        "weight": 568.38,
+        "start_date": "2023-06-17"
+      },
+      {
+        "client_id": 2,
+        "lab_code": "L-03",
+        "weight": 507.55,
+        "start_date": "2026-12-03"
+      },
+      {
+        "client_id": 3,
+        "lab_code": "L-04",
+        "weight": 56.89,
+        "start_date": "2018-09-17"
+      },
+      {
+        "client_id": 4,
+        "lab_code": "L-05",
+        "weight": 881.19,
+        "start_date": "2015-05-08"
+      },
+      {
+        "client_id": 5,
+        "lab_code": "L-05",
+        "weight": 797.41,
+        "start_date": "2022-07-08"
+      },
+      {
+        "client_id": 6,
+        "lab_code": "L-01",
+        "weight": 868.68,
+        "start_date": "2023-08-23"
+      },
+      {
+        "client_id": 7,
+        "lab_code": "L-04",
+        "weight": 100.05,
+        "start_date": "2017-06-02"
+      },
+      {
+        "client_id": 8,
+        "lab_code": "L-03",
+        "weight": 878.85,
+        "start_date": "2022-08-02"
+      }
+    ],
+    "SampleItem": [
+      {
+        "sample_id": 1,
+        "item_no": 1,
+        "note": "North",
+        "amount": 115.5
+      },
+      {
+        "sample_id": 2,
+        "item_no": 1,
+        "note": "Granite",
+        "amount": 994.74
+      },
+      {
+        "sample_id": 3,
+        "item_no": 1,
+        "note": "Lincoln",
+        "amount": 153.91
+      },
+      {
+        "sample_id": 3,
+        "item_no": 2,
+        "note": "Granite",
+        "amount": 866.44
+      },
+      {
+        "sample_id": 3,
+        "item_no": 3,
+        "note": "North",
+        "amount": 464.59
+      },
+      {
+        "sample_id": 4,
+        "item_no": 1,
+        "note": "Liberty",
+        "amount": 377.77
+      },
+      {
+        "sample_id": 5,
+        "item_no": 1,
+        "note": "Valley",
+        "amount": 105.52
+      },
+      {
+        "sample_id": 6,
+        "item_no": 1,
+        "note": "Pioneer",
+        "amount": 278.56
+      },
+      {
+        "sample_id": 6,
+        "item_no": 2,
+        "note": "Cedar",
+        "amount": 208.4
+      },
+      {
+        "sample_id": 7,
+        "item_no": 1,
+        "note": "Oak",
+        "amount": 934.26
+      },
+      {
+        "sample_id": 7,
+        "item_no": 2,
+        "note": "Summit",
+        "amount": 558.3
+      }
+    ]
+  }
+}

@@ -1,0 +1,939 @@
+{
+  "name": "synthetic_038",
+  "entities": {
+    "Policy": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "policy_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        },
+        "label": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "created_on": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "policy_code"
+      ]
+    },
+    "Site": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "site_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        },
+        "score": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "due_date": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "policy_code": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "site_code"
+      ]
+    },
+    "Route": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "route_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        },
+        "level": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "city": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "site_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "route_code"
+      ]
+    },
+    "Visit": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "visit_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        },
+        "duration": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "category": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "site_code": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "visit_code"
+      ]
+    },
+    "Farm": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "farm_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "capacity": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "start_date": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "route_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "farm_id"
+      ]
+    },
+    "Warehouse": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "warehouse_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        },
+        "code_name": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "price": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "capacity": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "route_code": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "warehouse_code"
+      ]
+    },
+    "Clerk": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "clerk_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        },
+        "price": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "category": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "start_date": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "policy_code": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "clerk_code"
+      ]
+    },
+    "FarmItem": {
+      "weak": true,
+      "associative": false,
+      "attributes": {
+        "item_no": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        },
+        "note": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "amount": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "farm_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "farm_id",
+        "item_no"
+      ]
+    },
+    "ClerkWarehouseLink": {
+      "weak": false,
+      "associative": true,
+      "attributes": {
+        "since": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "clerk_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        },
+        "warehouse_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "clerk_code",
+        "warehouse_code"
+      ]
+    }
+  },
+  "relationships": [
+    {
+      "name": "has_farm_item",
+      "parent": "Farm",
+      "child": "FarmItem",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": true,
+      "fk": {
+        "table": "FarmItem",
+        "columns": [
+          "farm_id"
+        ],
+        "ref_table": "Farm",
+        "ref_columns": [
+          "farm_id"
+        ]
+      }
+    },
+    {
+      "name": "clerk_warehouse_link_clerk",
+      "parent": "Clerk",
+      "child": "ClerkWarehouseLink",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "ClerkWarehouseLink",
+        "columns": [
+          "clerk_code"
+        ],
+        "ref_table": "Clerk",
+        "ref_columns": [
+          "clerk_code"
+        ]
+      }
+    },
+    {
+      "name": "clerk_warehouse_link_warehouse",
+      "parent": "Warehouse",
+      "child": "ClerkWarehouseLink",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "ClerkWarehouseLink",
+        "columns": [
+          "warehouse_code"
+        ],
+        "ref_table": "Warehouse",
+        "ref_columns": [
+          "warehouse_code"
+        ]
+      }
+    },
+    {
+      "name": "policy_site",
+      "parent": "Policy",
+      "child": "Site",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "partial",
+      "identifying": false,
+      "fk": {
+        "table": "Site",
+        "columns": [
+          "policy_code"
+        ],
+        "ref_table": "Policy",
+        "ref_columns": [
+          "policy_code"
+        ]
+      }
+    },
+    {
+      "name": "site_route",
+      "parent": "Site",
+      "child": "Route",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Route",
+        "columns": [
+          "site_code"
+        ],
+        "ref_table": "Site",
+        "ref_columns": [
+          "site_code"
+        ]
+      }
+    },
+    {
+      "name": "site_visit",
+      "parent": "Site",
+      "child": "Visit",
+      "cardinality": "1:N",
+      "parent_participation": "total",
+      "child_participation": "partial",
+      "identifying": false,
+      "fk": {
+        "table": "Visit",
+        "columns": [
+          "site_code"
+        ],
+        "ref_table": "Site",
+        "ref_columns": [
+          "site_code"
+        ]
+      }
+    },
+    {
+      "name": "route_farm",
+      "parent": "Route",
+      "child": "Farm",
+      "cardinality": "1:N",
+      "parent_participation": "total",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Farm",
+        "columns": [
+          "route_code"
+        ],
+        "ref_table": "Route",
+        "ref_columns": [
+          "route_code"
+        ]
+      }
+    },
+    {
+      "name": "route_warehouse",
+      "parent": "Route",
+      "child": "Warehouse",
+      "cardinality": "1:N",
+      "parent_participation": "total",
+      "child_participation": "partial",
+      "identifying": false,
+      "fk": {
+        "table": "Warehouse",
+        "columns": [
+          "route_code"
+        ],
+        "ref_table": "Route",
+        "ref_columns": [
+          "route_code"
+        ]
+      }
+    },
+    {
+      "name": "policy_clerk",
+      "parent": "Policy",
+      "child": "Clerk",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "partial",
+      "identifying": false,
+      "fk": {
+        "table": "Clerk",
+        "columns": [
+          "policy_code"
+        ],
+        "ref_table": "Policy",
+        "ref_columns": [
+          "policy_code"
+        ]
+      }
+    }
+  ],
+  "data": {
+    "Policy": [
+      {
+        "policy_code": "P-01",
+        "label": "Maple",
+        "created_on": "2023-10-08"
+      },
+      {
+        "policy_code": "P-02",
+        "label": "Pioneer",
+        "created_on": "2019-09-06"
+      },
+      {
+        "policy_code": "P-03",
+        "label": "Union",
+        "created_on": "2023-02-14"
+      },
+      {
+        "policy_code": "P-04",
+        "label": "Lincoln",
+        "created_on": "2023-08-26"
+      },
+      {
+        "policy_code": "P-05",
+        "label": "Aurora",
+        "created_on": "2022-01-26"
+      },
+      {
+        "policy_code": "P-06",
+        "label": "Valley",
+        "created_on": "2025-10-28"
+      }
+    ],
+    "Site": [
+      {
+        "site_code": "S-01",
+        "policy_code": "P-01",
+        "score": 738.12,
+        "due_date": "2021-01-27"
+      },
+      {
+        "site_code": "S-02",
+        "policy_code": "P-06",
+        "score": 746.47,
+        "due_date": "2025-09-04"
+      },
+      {
+        "site_code": "S-03",
+        "policy_code": null,
+        "score": 355.34,
+        "due_date": "2020-11-28"
+      },
+      {
+        "site_code": "S-04",
+        "policy_code": null,
+        "score": 705.33,
+        "due_date": "2017-05-25"
+      },
+      {
+        "site_code": "S-05",
+        "policy_code": "P-02",
+        "score": 578.92,
+        "due_date": "2023-04-01"
+      }
+    ],
+    "Route": [
+      {
+        "route_code": "R-01",
+        "site_code": "S-05",
+        "level": 481,
+        "city": "Lincoln"
+      },
+      {
+        "route_code": "R-02",
+        "site_code": "S-03",
+        "level": 105,
+        "city": "Union"
+      },
+      {
+        "route_code": "R-03",
+        "site_code": "S-01",
+        "level": 341,
+        "city": "Harbor"
+      },
+      {
+        "route_code": "R-04",
+        "site_code": "S-03",
+        "level": 150,
+        "city": "Delta"
+      },
+      {
+        "route_code": "R-05",
+        "site_code": "S-02",
+        "level": 334,
+        "city": "Maple"
+      },
+      {
+        "route_code": "R-06",
+        "site_code": "S-02",
+        "level": 397,
+        "city": "Valley"
+      },
+      {
+        "route_code": "R-07",
+        "site_code": "S-01",
+        "level": 377,
+        "city": "Oak"
+      },
+      {
+        "route_code": "R-08",
+        "site_code": "S-05",
+        "level": 171,
+        "city": "River"
+      }
+    ],
+    "Visit": [
+      {
+        "visit_code": "V-01",
+        "site_code": "S-01",
+        "duration": 311,
+        "category": "Cedar"
+      },
+      {
+        "visit_code": "V-02",
+        "site_code": "S-05",
+        "duration": 357,
+        "category": "Cedar"
+      },
+      {
+        "visit_code": "V-03",
+        "site_code": "S-02",
+        "duration": 459,
+        "category": "Granite"
+      },
+      {
+        "visit_code": "V-04",
+        "site_code": null,
+        "duration": 99,
+        "category": "Aurora"
+      },
+      {
+        "visit_code": "V-05",
+        "site_code": "S-03",
+        "duration": 157,
+        "category": "Oak"
+      },
+      {
+        "visit_code": "V-06",
+        "site_code": "S-04",
+        "duration": 120,
+        "category": "North"
+      }
+    ],
+    "Farm": [
+      {
+        "farm_id": 1,
+        "route_code": "R-01",
+        "capacity": 35,
+        "start_date": "2023-10-18"
+      },
+      {
+        "farm_id": 2,
+        "route_code": "R-07",
+        "capacity": 472,
+        "start_date": "2024-02-23"
+      },
+      {
+        "farm_id": 3,
+        "route_code": "R-06",
+        "capacity": 296,
+        "start_date": "2022-06-08"
+      },
+      {
+        "farm_id": 4,
+        "route_code": "R-04",
+        "capacity": 353,
+        "start_date": "2020-11-19"
+      },
+      {
+        "farm_id": 5,
+        "route_code": "R-08",
+        "capacity": 197,
+        "start_date": "2023-02-11"
+      },
+      {
+        "farm_id": 6,
+        "route_code": "R-03",
+        "capacity": 500,
+        "start_date": "2023-11-24"
+      },
+      {
+        "farm_id": 7,
+        "route_code": "R-05",
+        "capacity": 446,
+        "start_date": "2016-05-24"
+      },
+      {
+        "farm_id": 8,
+        "route_code": "R-02",
+        "capacity": 314,
+        "start_date": "2022-09-07"
+      }
+    ],
+    "Warehouse": [
+      {
+        "warehouse_code": "W-01",
+        "route_code": "R-07",
+        "code_name": "Lincoln Depot",
+        "price": 10.3,
+        "capacity": 243
+      },
+      {
+        "warehouse_code": "W-02",
+        "route_code": "R-06",
+        "code_name": "Delta Depot",
+        "price": 375.03,
+        "capacity": 288
+      },
+      {
+        "warehouse_code": "W-03",
+        "route_code": "R-01",
+        "code_name": "Delta Tower",
+        "price": 872.75,
+        "capacity": 437
+      },
+      {
+        "warehouse_code": "W-04",
+        "route_code": "R-05",
+        "code_name": "Delta Depot",
+        "price": 216.99,
+        "capacity": 324
+      },
+      {
+        "warehouse_code": "W-05",
+        "route_code": "R-03",
+        "code_name": "Maple Studio",
+        "price": 855.98,
+        "capacity": 119
+      },
+      {
+        "warehouse_code": "W-06",
+        "route_code": "R-08",
+        "code_name": "Prairie Depot",
+        "price": 878.57,
+        "capacity": 167
+      },
+      {
+        "warehouse_code": "W-07",
+        "route_code": "R-02",
+        "code_name": "North Plaza",
+        "price": 541.93,
+        "capacity": 446
+      },
+      {
+        "warehouse_code": "W-08",
+        "route_code": "R-04",
+        "code_name": "Willow House",
+        "price": 722.86,
+        "capacity": 492
+      }
+    ],
+    "Clerk": [
+      {
+        "clerk_code": "C-01",
+        "policy_code": "P-03",
+        "price": 955.92,
+        "category": "Union",
+        "start_date": "2026-04-08"
+      },
+      {
+        "clerk_code": "C-02",
+        "policy_code": "P-02",
+        "price": 246.09,
+        "category": "Maple",
+        "start_date": "2024-01-24"
+      },
+      {
+        "clerk_code": "C-03",
+        "policy_code": "P-06",
+        "price": 554.24,
+        "category": "Granite",
+        "start_date": "2016-11-26"
+      },
+      {
+        "clerk_code": "C-04",
+        "policy_code": "P-01",
+        "price": 553.93,
+        "category": "Cedar",
+        "start_date": "2021-11-23"
+      },
+      {
+        "clerk_code": "C-05",
+        "policy_code": "P-03",
+        "price": 224.46,
+        "category": "Central",
+        "start_date": "2020-05-02"
+      },
+      {
+        "clerk_code": "C-06",
+        "policy_code": "P-06",
+        "price": 557.08,
+        "category": "Prairie",
+        "start_date": "2025-10-10"
+      },
+      {
+        "clerk_code": "C-07",
+        "policy_code": "P-03",
+        "price": 508.56,
+        "category": "Valley",
+        "start_date": "2020-04-24"
+      },
+      {
+        "clerk_code": "C-08",
+        "policy_code": "P-01",
+        "price": 23.97,
+        "category": "River",
+        "start_date": "2025-09-24"
+      }
+    ],
+    "FarmItem": [
+      {
+        "farm_id": 1,
+        "item_no": "A",
+        "note": "Willow",
+        "amount": 644.74
+      },
+      {
+        "farm_id": 1,
+        "item_no": "B",
+        "note": "Valley",
+        "amount": 712.26
+      },
+      {
+        "farm_id": 2,
+        "item_no": "A",
+        "note": "Maple",
+        "amount": 308.19
+      },
+      {
+        "farm_id": 3,
+        "item_no": "A",
+        "note": "Valley",
+        "amount": 826.25
+      },
+      {
+        "farm_id": 3,
+        "item_no": "B",
+        "note": "Willow",
+        "amount": 789.72
+      },
+      {
+        "farm_id": 4,
+        "item_no": "A",
+        "note": "North",
+        "amount": 148.51
+      },
+      {
+        "farm_id": 4,
+        "item_no": "B",
+        "note": "Liberty",
+        "amount": 247.93
+      },
+      {
+        "farm_id": 4,
+        "item_no": "C",
+        "note": "Summit",
+        "amount": 514.8
+      },
+      {
+        "farm_id": 5,
+        "item_no": "A",
+        "note": "Lincoln",
+        "amount": 541.48
+      },
+      {
+        "farm_id": 5,
+        "item_no": "B",
+        "note": "Maple",
+        "amount": 880.07
+      },
+      {
+        "farm_id": 5,
+        "item_no": "C",
+        "note": "Harbor",
+        "amount": 166.28
+      },
+      {
+        "farm_id": 6,
+        "item_no": "A",
+        "note": "Pioneer",
+        "amount": 843.3
+      },
+      {
+        "farm_id": 6,
+        "item_no": "B",
+        "note": "Valley",
+        "amount": 172.33
+      },
+      {
+        "farm_id": 6,
+        "item_no": "C",
+        "note": "Liberty",
+        "amount": 462.04
+      },
+      {
+        "farm_id": 7,
+        "item_no": "A",
+        "note": "Willow",
+        "amount": 451.14
+      },
+      {
+        "farm_id": 7,
+        "item_no": "B",
+        "note": "Delta",
+        "amount": 628.27
+      },
+      {
+        "farm_id": 7,
+        "item_no": "C",
+        "note": "North",
+        "amount": 616.06
+      },
+      {
+        "farm_id": 8,
+        "item_no": "A",
+        "note": "Summit",
+        "amount": 939.57
+      },
+      {
+        "farm_id": 8,
+        "item_no": "B",
+        "note": "Harbor",
+        "amount": 491.81
+      }
+    ],
+    "ClerkWarehouseLink": [
+      {
+        "clerk_code": "C-01",
+        "warehouse_code": "W-01",
+        "since": "2023-03-14"
+      },
+      {
+        "clerk_code": "C-01",
+        "warehouse_code": "W-03",
+        "since": "2020-10-19"
+      },
+      {
+        "clerk_code": "C-01",
+        "warehouse_code": "W-04",
+        "since": "2023-11-19"
+      },
+      {
+        "clerk_code": "C-03",
+        "warehouse_code": "W-02",
+        "since": "2021-03-20"
+      },
+      {
+        "clerk_code": "C-03",
+        "warehouse_code": "W-04",
+        "since": "2016-09-09"
+      },
+      {
+        "clerk_code": "C-03",
+        "warehouse_code": "W-05",
+        "since": "2016-12-21"
+      },
+      {
+        "clerk_code": "C-04",
+        "warehouse_code": "W-08",
+        "since": "2016-03-12"
+      },
+      {
+        "clerk_code": "C-05",
+        "warehouse_code": "W-06",
+        "since": "2020-01-02"
+      },
+      {
+        "clerk_code": "C-06",
+        "warehouse_code": "W-03",
+        "since": "2023-03-03"
+      },
+      {
+        "clerk_code": "C-06",
+        "warehouse_code": "W-06",
+        "since": "2018-06-03"
+      },
+      {
+        "clerk_code": "C-07",
+        "warehouse_code": "W-06",
+        "since": "2025-07-12"
+      },
+      {
+        "clerk_code": "C-08",
+        "warehouse_code": "W-08",
+        "since": "2021-02-02"
+      }
+    ]
+  }
+}

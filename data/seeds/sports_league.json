@@ -1,0 +1,549 @@
+{
+  "name": "sports_league",
+  "entities": {
+    "League": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "league_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        },
+        "league_name": {
+          "type": "str",
+          "nullable": true,
+          "unique": true
+        }
+      },
+      "primary_key": [
+        "league_code"
+      ]
+    },
+    "Team": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "team_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "team_name": {
+          "type": "str",
+          "nullable": true,
+          "unique": true
+        },
+        "city": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "league_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        },
+        "coach_id": {
+          "type": "int",
+          "nullable": true,
+          "unique": true
+        },
+        "stadium_id": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "team_id"
+      ]
+    },
+    "Player": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "player_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "name": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "position": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "team_id": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "player_id"
+      ]
+    },
+    "Coach": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "coach_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "name": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "coach_id"
+      ]
+    },
+    "Game": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "game_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "played_on": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "score": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "team_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "stadium_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "game_id"
+      ]
+    },
+    "Stadium": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "stadium_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "stadium_name": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "capacity": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "stadium_id"
+      ]
+    }
+  },
+  "relationships": [
+    {
+      "name": "has_team",
+      "parent": "League",
+      "child": "Team",
+      "cardinality": "1:N",
+      "parent_participation": "total",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Team",
+        "columns": [
+          "league_code"
+        ],
+        "ref_table": "League",
+        "ref_columns": [
+          "league_code"
+        ]
+      }
+    },
+    {
+      "name": "rosters",
+      "parent": "Team",
+      "child": "Player",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "partial",
+      "identifying": false,
+      "fk": {
+        "table": "Player",
+        "columns": [
+          "team_id"
+        ],
+        "ref_table": "Team",
+        "ref_columns": [
+          "team_id"
+        ]
+      }
+    },
+    {
+      "name": "coached_by",
+      "parent": "Coach",
+      "child": "Team",
+      "cardinality": "1:1",
+      "parent_participation": "partial",
+      "child_participation": "partial",
+      "identifying": false,
+      "fk": {
+        "table": "Team",
+        "columns": [
+          "coach_id"
+        ],
+        "ref_table": "Coach",
+        "ref_columns": [
+          "coach_id"
+        ]
+      }
+    },
+    {
+      "name": "hosts",
+      "parent": "Team",
+      "child": "Game",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Game",
+        "columns": [
+          "team_id"
+        ],
+        "ref_table": "Team",
+        "ref_columns": [
+          "team_id"
+        ]
+      }
+    },
+    {
+      "name": "played_at",
+      "parent": "Stadium",
+      "child": "Game",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Game",
+        "columns": [
+          "stadium_id"
+        ],
+        "ref_table": "Stadium",
+        "ref_columns": [
+          "stadium_id"
+        ]
+      }
+    },
+    {
+      "name": "home_of",
+      "parent": "Stadium",
+      "child": "Team",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "partial",
+      "identifying": false,
+      "fk": {
+        "table": "Team",
+        "columns": [
+          "stadium_id"
+        ],
+        "ref_table": "Stadium",
+        "ref_columns": [
+          "stadium_id"
+        ]
+      }
+    }
+  ],
+  "data": {
+    "League": [
+      {
+        "league_code": "L-01",
+        "league_name": "Oak Plaza-1"
+      },
+      {
+        "league_code": "L-02",
+        "league_name": "Lincoln House-2"
+      },
+      {
+        "league_code": "L-03",
+        "league_name": "Aurora Center-3"
+      },
+      {
+        "league_code": "L-04",
+        "league_name": "North Depot-4"
+      },
+      {
+        "league_code": "L-05",
+        "league_name": "Maple Center-5"
+      },
+      {
+        "league_code": "L-06",
+        "league_name": "Granite Tower-6"
+      },
+      {
+        "league_code": "L-07",
+        "league_name": "Central Hall-7"
+      },
+      {
+        "league_code": "L-08",
+        "league_name": "Union Center-8"
+      }
+    ],
+    "Coach": [
+      {
+        "coach_id": 1,
+        "name": "Jamal Ali"
+      },
+      {
+        "coach_id": 2,
+        "name": "Noah Brown"
+      },
+      {
+        "coach_id": 3,
+        "name": "Dev Nguyen"
+      },
+      {
+        "coach_id": 4,
+        "name": "Uma Nguyen"
+      },
+      {
+        "coach_id": 5,
+        "name": "Grace Smith"
+      },
+      {
+        "coach_id": 6,
+        "name": "Grace Kim"
+      },
+      {
+        "coach_id": 7,
+        "name": "Zoe Garcia"
+      }
+    ],
+    "Stadium": [
+      {
+        "stadium_id": 1,
+        "stadium_name": "Liberty Point",
+        "capacity": 27
+      },
+      {
+        "stadium_id": 2,
+        "stadium_name": "North Hall",
+        "capacity": 263
+      },
+      {
+        "stadium_id": 3,
+        "stadium_name": "Lincoln Lab",
+        "capacity": 432
+      },
+      {
+        "stadium_id": 4,
+        "stadium_name": "Union Point",
+        "capacity": 443
+      },
+      {
+        "stadium_id": 5,
+        "stadium_name": "Willow Point",
+        "capacity": 294
+      },
+      {
+        "stadium_id": 6,
+        "stadium_name": "Prairie House",
+        "capacity": 15
+      },
+      {
+        "stadium_id": 7,
+        "stadium_name": "Harbor Studio",
+        "capacity": 53
+      }
+    ],
+    "Team": [
+      {
+        "team_id": 1,
+        "league_code": "L-07",
+        "coach_id": 1,
+        "stadium_id": null,
+        "team_name": "Pioneer Tower-1",
+        "city": "Central"
+      },
+      {
+        "team_id": 2,
+        "league_code": "L-05",
+        "coach_id": 7,
+        "stadium_id": 2,
+        "team_name": "Liberty Center-2",
+        "city": "Pioneer"
+      },
+      {
+        "team_id": 3,
+        "league_code": "L-08",
+        "coach_id": 4,
+        "stadium_id": 5,
+        "team_name": "Granite Studio-3",
+        "city": "Union"
+      },
+      {
+        "team_id": 4,
+        "league_code": "L-03",
+        "coach_id": 5,
+        "stadium_id": 6,
+        "team_name": "Central Hall-4",
+        "city": "Willow"
+      },
+      {
+        "team_id": 5,
+        "league_code": "L-06",
+        "coach_id": 2,
+        "stadium_id": 6,
+        "team_name": "Valley Point-5",
+        "city": "Summit"
+      },
+      {
+        "team_id": 6,
+        "league_code": "L-01",
+        "coach_id": null,
+        "stadium_id": null,
+        "team_name": "Oak Hall-6",
+        "city": "Willow"
+      },
+      {
+        "team_id": 7,
+        "league_code": "L-04",
+        "coach_id": 3,
+        "stadium_id": null,
+        "team_name": "Lincoln Plaza-7",
+        "city": "Delta"
+      },
+      {
+        "team_id": 8,
+        "league_code": "L-02",
+        "coach_id": 6,
+        "stadium_id": null,
+        "team_name": "Liberty Center-8",
+        "city": "Summit"
+      }
+    ],
+    "Player": [
+      {
+        "player_id": 1,
+        "team_id": 5,
+        "name": "Omar Ali",
+        "position": "Union"
+      },
+      {
+        "player_id": 2,
+        "team_id": 5,
+        "name": "Maya Ali",
+        "position": "Liberty"
+      },
+      {
+        "player_id": 3,
+        "team_id": 4,
+        "name": "Sam Olsen",
+        "position": "Pioneer"
+      },
+      {
+        "player_id": 4,
+        "team_id": 2,
+        "name": "Tara Kim",
+        "position": "Delta"
+      },
+      {
+        "player_id": 5,
+        "team_id": 8,
+        "name": "Elena Lopez",
+        "position": "Granite"
+      },
+      {
+        "player_id": 6,
+        "team_id": 1,
+        "name": "Elena Brown",
+        "position": "River"
+      },
+      {
+        "player_id": 7,
+        "team_id": 4,
+        "name": "Jamal Kim",
+        "position": "Cedar"
+      }
+    ],
+    "Game": [
+      {
+        "game_id": 1,
+        "team_id": 7,
+        "stadium_id": 2,
+        "played_on": "2026-06-20",
+        "score": "Delta"
+      },
+      {
+        "game_id": 2,
+        "team_id": 1,
+        "stadium_id": 5,
+        "played_on": "2020-03-28",
+        "score": "Aurora"
+      },
+      {
+        "game_id": 3,
+        "team_id": 8,
+        "stadium_id": 7,
+        "played_on": "2015-01-12",
+        "score": "Summit"
+      },
+      {
+        "game_id": 4,
+        "team_id": 2,
+        "stadium_id": 7,
+        "played_on": "2025-01-15",
+        "score": "Pioneer"
+      },
+      {
+        "game_id": 5,
+        "team_id": 2,
+        "stadium_id": 2,
+        "played_on": "2017-08-13",
+        "score": "Lincoln"
+      },
+      {
+        "game_id": 6,
+        "team_id": 7,
+        "stadium_id": 7,
+        "played_on": "2018-04-25",
+        "score": "Liberty"
+      },
+      {
+        "game_id": 7,
+        "team_id": 2,
+        "stadium_id": 6,
+        "played_on": "2017-10-16",
+        "score": "River"
+      }
+    ]
+  }
+}

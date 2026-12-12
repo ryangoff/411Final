@@ -1,0 +1,431 @@
+{
+  "name": "synthetic_045",
+  "entities": {
+    "Mentor": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "mentor_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "quantity": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "phone": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "mentor_id"
+      ]
+    },
+    "Client": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "client_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "capacity": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "price": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "mentor_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "client_id"
+      ]
+    },
+    "Asset": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "asset_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        },
+        "level": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "phone": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "client_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "asset_code"
+      ]
+    },
+    "Route": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "route_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "cost": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "category": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "created_on": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "mentor_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "route_id"
+      ]
+    },
+    "MentorClientLink": {
+      "weak": false,
+      "associative": true,
+      "attributes": {
+        "since": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "mentor_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "client_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "mentor_id",
+        "client_id"
+      ]
+    }
+  },
+  "relationships": [
+    {
+      "name": "mentor_client_link_mentor",
+      "parent": "Mentor",
+      "child": "MentorClientLink",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "MentorClientLink",
+        "columns": [
+          "mentor_id"
+        ],
+        "ref_table": "Mentor",
+        "ref_columns": [
+          "mentor_id"
+        ]
+      }
+    },
+    {
+      "name": "mentor_client_link_client",
+      "parent": "Client",
+      "child": "MentorClientLink",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "MentorClientLink",
+        "columns": [
+          "client_id"
+        ],
+        "ref_table": "Client",
+        "ref_columns": [
+          "client_id"
+        ]
+      }
+    },
+    {
+      "name": "mentor_client",
+      "parent": "Mentor",
+      "child": "Client",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Client",
+        "columns": [
+          "mentor_id"
+        ],
+        "ref_table": "Mentor",
+        "ref_columns": [
+          "mentor_id"
+        ]
+      }
+    },
+    {
+      "name": "client_asset",
+      "parent": "Client",
+      "child": "Asset",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Asset",
+        "columns": [
+          "client_id"
+        ],
+        "ref_table": "Client",
+        "ref_columns": [
+          "client_id"
+        ]
+      }
+    },
+    {
+      "name": "mentor_route",
+      "parent": "Mentor",
+      "child": "Route",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Route",
+        "columns": [
+          "mentor_id"
+        ],
+        "ref_table": "Mentor",
+        "ref_columns": [
+          "mentor_id"
+        ]
+      }
+    }
+  ],
+  "data": {
+    "Mentor": [
+      {
+        "mentor_id": 1,
+        "quantity": 336,
+        "phone": "402-555-5865"
+      },
+      {
+        "mentor_id": 2,
+        "quantity": 370,
+        "phone": "402-555-8584"
+      },
+      {
+        "mentor_id": 3,
+        "quantity": 401,
+        "phone": "402-555-6310"
+      },
+      {
+        "mentor_id": 4,
+        "quantity": 182,
+        "phone": "402-555-5012"
+      }
+    ],
+    "Client": [
+      {
+        "client_id": 1,
+        "mentor_id": 1,
+        "capacity": 323,
+        "price": 420.32
+      },
+      {
+        "client_id": 2,
+        "mentor_id": 4,
+        "capacity": 92,
+        "price": 493.02
+      },
+      {
+        "client_id": 3,
+        "mentor_id": 3,
+        "capacity": 438,
+        "price": 141.44
+      },
+      {
+        "client_id": 4,
+        "mentor_id": 4,
+        "capacity": 412,
+        "price": 851.52
+      },
+      {
+        "client_id": 5,
+        "mentor_id": 3,
+        "capacity": 232,
+        "price": 297.25
+      },
+      {
+        "client_id": 6,
+        "mentor_id": 4,
+        "capacity": 164,
+        "price": 363.4
+      },
+      {
+        "client_id": 7,
+        "mentor_id": 1,
+        "capacity": 50,
+        "price": 16.7
+      },
+      {
+        "client_id": 8,
+        "mentor_id": 4,
+        "capacity": 45,
+        "price": 843.72
+      }
+    ],
+    "Asset": [
+      {
+        "asset_code": "A-01",
+        "client_id": 6,
+        "level": 366,
+        "phone": "402-555-6923"
+      },
+      {
+        "asset_code": "A-02",
+        "client_id": 3,
+        "level": 278,
+        "phone": "402-555-3908"
+      },
+      {
+        "asset_code": "A-03",
+        "client_id": 4,
+        "level": 446,
+        "phone": "402-555-6032"
+      },
+      {
+        "asset_code": "A-04",
+        "client_id": 6,
+        "level": 177,
+        "phone": "402-555-9819"
+      },
+      {
+        "asset_code": "A-05",
+        "client_id": 4,
+        "level": 387,
+        "phone": "402-555-2252"
+      }
+    ],
+    "Route": [
+      {
+        "route_id": 1,
+        "mentor_id": 1,
+        "cost": 33.95,
+        "category": "Granite",
+        "created_on": "2017-08-16"
+      },
+      {
+        "route_id": 2,
+        "mentor_id": 3,
+        "cost": 935.55,
+        "category": "Maple",
+        "created_on": "2015-02-13"
+      },
+      {
+        "route_id": 3,
+        "mentor_id": 3,
+        "cost": 343.79,
+        "category": "Liberty",
+        "created_on": "2016-11-04"
+      },
+      {
+        "route_id": 4,
+        "mentor_id": 1,
+        "cost": 549.03,
+        "category": "Prairie",
+        "created_on": "2026-09-05"
+      }
+    ],
+    "MentorClientLink": [
+      {
+        "mentor_id": 1,
+        "client_id": 4,
+        "since": "2017-05-14"
+      },
+      {
+        "mentor_id": 1,
+        "client_id": 5,
+        "since": "2022-11-13"
+      },
+      {
+        "mentor_id": 2,
+        "client_id": 2,
+        "since": "2017-02-08"
+      },
+      {
+        "mentor_id": 3,
+        "client_id": 2,
+        "since": "2019-09-12"
+      },
+      {
+        "mentor_id": 3,
+        "client_id": 4,
+        "since": "2024-11-28"
+      },
+      {
+        "mentor_id": 3,
+        "client_id": 5,
+        "since": "2023-10-08"
+      },
+      {
+        "mentor_id": 3,
+        "client_id": 7,
+        "since": "2015-07-01"
+      },
+      {
+        "mentor_id": 4,
+        "client_id": 1,
+        "since": "2015-03-17"
+      },
+      {
+        "mentor_id": 4,
+        "client_id": 2,
+        "since": "2025-02-02"
+      },
+      {
+        "mentor_id": 4,
+        "client_id": 5,
+        "since": "2015-01-25"
+      }
+    ]
+  }
+}

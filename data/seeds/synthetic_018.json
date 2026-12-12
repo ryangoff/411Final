@@ -1,0 +1,353 @@
+{
+  "name": "synthetic_018",
+  "entities": {
+    "Ticket": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "ticket_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "priority": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "price": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "created_on": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "ticket_id"
+      ]
+    },
+    "Sample": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "sample_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "status": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "level": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "score": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "ticket_id": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "sample_id"
+      ]
+    },
+    "Contract": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "contract_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        },
+        "created_on": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "code_name": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "sample_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "contract_code"
+      ]
+    },
+    "Crop": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "crop_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "capacity": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "score": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "contract_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "crop_id"
+      ]
+    }
+  },
+  "relationships": [
+    {
+      "name": "ticket_sample",
+      "parent": "Ticket",
+      "child": "Sample",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "partial",
+      "identifying": false,
+      "fk": {
+        "table": "Sample",
+        "columns": [
+          "ticket_id"
+        ],
+        "ref_table": "Ticket",
+        "ref_columns": [
+          "ticket_id"
+        ]
+      }
+    },
+    {
+      "name": "sample_contract",
+      "parent": "Sample",
+      "child": "Contract",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Contract",
+        "columns": [
+          "sample_id"
+        ],
+        "ref_table": "Sample",
+        "ref_columns": [
+          "sample_id"
+        ]
+      }
+    },
+    {
+      "name": "contract_crop",
+      "parent": "Contract",
+      "child": "Crop",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Crop",
+        "columns": [
+          "contract_code"
+        ],
+        "ref_table": "Contract",
+        "ref_columns": [
+          "contract_code"
+        ]
+      }
+    }
+  ],
+  "data": {
+    "Ticket": [
+      {
+        "ticket_id": 1,
+        "priority": 148,
+        "price": 14.22,
+        "created_on": "2022-05-28"
+      },
+      {
+        "ticket_id": 2,
+        "priority": 155,
+        "price": 742.9,
+        "created_on": "2025-08-18"
+      },
+      {
+        "ticket_id": 3,
+        "priority": 160,
+        "price": 495.71,
+        "created_on": "2021-10-07"
+      },
+      {
+        "ticket_id": 4,
+        "priority": 320,
+        "price": 493.93,
+        "created_on": "2026-11-28"
+      },
+      {
+        "ticket_id": 5,
+        "priority": 4,
+        "price": 125.67,
+        "created_on": "2016-12-24"
+      },
+      {
+        "ticket_id": 6,
+        "priority": 292,
+        "price": 19.63,
+        "created_on": "2026-11-11"
+      }
+    ],
+    "Sample": [
+      {
+        "sample_id": 1,
+        "ticket_id": null,
+        "status": "Cedar",
+        "level": 31,
+        "score": 989.69
+      },
+      {
+        "sample_id": 2,
+        "ticket_id": 6,
+        "status": "Summit",
+        "level": 270,
+        "score": 446.72
+      },
+      {
+        "sample_id": 3,
+        "ticket_id": 1,
+        "status": "Oak",
+        "level": 117,
+        "score": 239.7
+      },
+      {
+        "sample_id": 4,
+        "ticket_id": 6,
+        "status": "Pioneer",
+        "level": 299,
+        "score": 733.9
+      },
+      {
+        "sample_id": 5,
+        "ticket_id": 4,
+        "status": "River",
+        "level": 116,
+        "score": 399.85
+      },
+      {
+        "sample_id": 6,
+        "ticket_id": 3,
+        "status": "Lincoln",
+        "level": 353,
+        "score": 296.24
+      },
+      {
+        "sample_id": 7,
+        "ticket_id": 2,
+        "status": "North",
+        "level": 321,
+        "score": 91.22
+      },
+      {
+        "sample_id": 8,
+        "ticket_id": 1,
+        "status": "River",
+        "level": 289,
+        "score": 757.79
+      }
+    ],
+    "Contract": [
+      {
+        "contract_code": "C-01",
+        "sample_id": 7,
+        "created_on": "2021-10-26",
+        "code_name": "Maple Point"
+      },
+      {
+        "contract_code": "C-02",
+        "sample_id": 1,
+        "created_on": "2024-02-02",
+        "code_name": "North Tower"
+      },
+      {
+        "contract_code": "C-03",
+        "sample_id": 6,
+        "created_on": "2017-03-27",
+        "code_name": "Cedar Plaza"
+      },
+      {
+        "contract_code": "C-04",
+        "sample_id": 6,
+        "created_on": "2026-07-08",
+        "code_name": "Union Annex"
+      }
+    ],
+    "Crop": [
+      {
+        "crop_id": 1,
+        "contract_code": "C-04",
+        "capacity": 174,
+        "score": 826.76
+      },
+      {
+        "crop_id": 2,
+        "contract_code": "C-03",
+        "capacity": 131,
+        "score": 211.46
+      },
+      {
+        "crop_id": 3,
+        "contract_code": "C-04",
+        "capacity": 478,
+        "score": 951.67
+      },
+      {
+        "crop_id": 4,
+        "contract_code": "C-02",
+        "capacity": 182,
+        "score": 54.05
+      },
+      {
+        "crop_id": 5,
+        "contract_code": "C-02",
+        "capacity": 25,
+        "score": 776.95
+      },
+      {
+        "crop_id": 6,
+        "contract_code": "C-04",
+        "capacity": 288,
+        "score": 212.76
+      },
+      {
+        "crop_id": 7,
+        "contract_code": "C-02",
+        "capacity": 46,
+        "score": 20.24
+      }
+    ]
+  }
+}

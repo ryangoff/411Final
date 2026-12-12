@@ -1,0 +1,798 @@
+{
+  "name": "synthetic_054",
+  "entities": {
+    "Warehouse": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "warehouse_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "duration": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "created_on": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "score": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "warehouse_id"
+      ]
+    },
+    "Farm": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "farm_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "rating": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "title": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "cost": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "warehouse_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "farm_id"
+      ]
+    },
+    "Team": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "team_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "city": {
+          "type": "str",
+          "nullable": true,
+          "unique": true
+        },
+        "quantity": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "start_date": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "warehouse_id": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "team_id"
+      ]
+    },
+    "Driver": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "driver_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        },
+        "weight": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "phone": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "warehouse_id": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "driver_code"
+      ]
+    },
+    "Policy": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "policy_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "due_date": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "price": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "driver_code": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "policy_id"
+      ]
+    },
+    "Invoice": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "invoice_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        },
+        "rating": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "due_date": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "weight": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "warehouse_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "invoice_code"
+      ]
+    },
+    "Plot": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "plot_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "due_date": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "score": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "policy_id": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "plot_id"
+      ]
+    },
+    "FarmWarehouseLink": {
+      "weak": false,
+      "associative": true,
+      "attributes": {
+        "since": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "farm_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "warehouse_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "farm_id",
+        "warehouse_id"
+      ]
+    }
+  },
+  "relationships": [
+    {
+      "name": "farm_warehouse_link_farm",
+      "parent": "Farm",
+      "child": "FarmWarehouseLink",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "FarmWarehouseLink",
+        "columns": [
+          "farm_id"
+        ],
+        "ref_table": "Farm",
+        "ref_columns": [
+          "farm_id"
+        ]
+      }
+    },
+    {
+      "name": "farm_warehouse_link_warehouse",
+      "parent": "Warehouse",
+      "child": "FarmWarehouseLink",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "FarmWarehouseLink",
+        "columns": [
+          "warehouse_id"
+        ],
+        "ref_table": "Warehouse",
+        "ref_columns": [
+          "warehouse_id"
+        ]
+      }
+    },
+    {
+      "name": "warehouse_farm",
+      "parent": "Warehouse",
+      "child": "Farm",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Farm",
+        "columns": [
+          "warehouse_id"
+        ],
+        "ref_table": "Warehouse",
+        "ref_columns": [
+          "warehouse_id"
+        ]
+      }
+    },
+    {
+      "name": "warehouse_team",
+      "parent": "Warehouse",
+      "child": "Team",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "partial",
+      "identifying": false,
+      "fk": {
+        "table": "Team",
+        "columns": [
+          "warehouse_id"
+        ],
+        "ref_table": "Warehouse",
+        "ref_columns": [
+          "warehouse_id"
+        ]
+      }
+    },
+    {
+      "name": "warehouse_driver",
+      "parent": "Warehouse",
+      "child": "Driver",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "partial",
+      "identifying": false,
+      "fk": {
+        "table": "Driver",
+        "columns": [
+          "warehouse_id"
+        ],
+        "ref_table": "Warehouse",
+        "ref_columns": [
+          "warehouse_id"
+        ]
+      }
+    },
+    {
+      "name": "driver_policy",
+      "parent": "Driver",
+      "child": "Policy",
+      "cardinality": "1:N",
+      "parent_participation": "total",
+      "child_participation": "partial",
+      "identifying": false,
+      "fk": {
+        "table": "Policy",
+        "columns": [
+          "driver_code"
+        ],
+        "ref_table": "Driver",
+        "ref_columns": [
+          "driver_code"
+        ]
+      }
+    },
+    {
+      "name": "warehouse_invoice",
+      "parent": "Warehouse",
+      "child": "Invoice",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Invoice",
+        "columns": [
+          "warehouse_id"
+        ],
+        "ref_table": "Warehouse",
+        "ref_columns": [
+          "warehouse_id"
+        ]
+      }
+    },
+    {
+      "name": "policy_plot",
+      "parent": "Policy",
+      "child": "Plot",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "partial",
+      "identifying": false,
+      "fk": {
+        "table": "Plot",
+        "columns": [
+          "policy_id"
+        ],
+        "ref_table": "Policy",
+        "ref_columns": [
+          "policy_id"
+        ]
+      }
+    }
+  ],
+  "data": {
+    "Warehouse": [
+      {
+        "warehouse_id": 1,
+        "duration": 291,
+        "created_on": "2025-05-17",
+        "score": 664.9
+      },
+      {
+        "warehouse_id": 2,
+        "duration": 234,
+        "created_on": "2018-12-27",
+        "score": 950.87
+      },
+      {
+        "warehouse_id": 3,
+        "duration": 159,
+        "created_on": "2016-04-27",
+        "score": 819.45
+      },
+      {
+        "warehouse_id": 4,
+        "duration": 121,
+        "created_on": "2016-03-09",
+        "score": 534.98
+      },
+      {
+        "warehouse_id": 5,
+        "duration": 182,
+        "created_on": "2015-06-02",
+        "score": 270.74
+      },
+      {
+        "warehouse_id": 6,
+        "duration": 69,
+        "created_on": "2015-06-28",
+        "score": 756.17
+      },
+      {
+        "warehouse_id": 7,
+        "duration": 475,
+        "created_on": "2019-12-06",
+        "score": 425.0
+      }
+    ],
+    "Farm": [
+      {
+        "farm_id": 1,
+        "warehouse_id": 7,
+        "rating": 354,
+        "title": "Harbor Annex",
+        "cost": 933.77
+      },
+      {
+        "farm_id": 2,
+        "warehouse_id": 5,
+        "rating": 408,
+        "title": "Cedar Hall",
+        "cost": 359.72
+      },
+      {
+        "farm_id": 3,
+        "warehouse_id": 6,
+        "rating": 388,
+        "title": "Delta Point",
+        "cost": 686.26
+      },
+      {
+        "farm_id": 4,
+        "warehouse_id": 1,
+        "rating": 256,
+        "title": "Liberty Center",
+        "cost": 611.72
+      },
+      {
+        "farm_id": 5,
+        "warehouse_id": 7,
+        "rating": 139,
+        "title": "River Studio",
+        "cost": 694.8
+      },
+      {
+        "farm_id": 6,
+        "warehouse_id": 2,
+        "rating": 469,
+        "title": "Union Tower",
+        "cost": 728.14
+      },
+      {
+        "farm_id": 7,
+        "warehouse_id": 2,
+        "rating": 212,
+        "title": "Central Plaza",
+        "cost": 693.88
+      },
+      {
+        "farm_id": 8,
+        "warehouse_id": 5,
+        "rating": 207,
+        "title": "Pioneer Annex",
+        "cost": 159.79
+      }
+    ],
+    "Team": [
+      {
+        "team_id": 1,
+        "warehouse_id": null,
+        "city": "Prairie-1",
+        "quantity": 446,
+        "start_date": "2015-02-04"
+      },
+      {
+        "team_id": 2,
+        "warehouse_id": 1,
+        "city": "River-2",
+        "quantity": 472,
+        "start_date": "2020-04-08"
+      },
+      {
+        "team_id": 3,
+        "warehouse_id": 5,
+        "city": "Harbor-3",
+        "quantity": 398,
+        "start_date": "2018-10-06"
+      },
+      {
+        "team_id": 4,
+        "warehouse_id": 7,
+        "city": "Willow-4",
+        "quantity": 262,
+        "start_date": "2020-11-19"
+      },
+      {
+        "team_id": 5,
+        "warehouse_id": 3,
+        "city": "Delta-5",
+        "quantity": 29,
+        "start_date": "2020-09-03"
+      },
+      {
+        "team_id": 6,
+        "warehouse_id": 4,
+        "city": "Summit-6",
+        "quantity": 419,
+        "start_date": "2017-07-28"
+      },
+      {
+        "team_id": 7,
+        "warehouse_id": null,
+        "city": "Liberty-7",
+        "quantity": 31,
+        "start_date": "2019-10-23"
+      },
+      {
+        "team_id": 8,
+        "warehouse_id": 5,
+        "city": "Prairie-8",
+        "quantity": 113,
+        "start_date": "2016-02-08"
+      }
+    ],
+    "Driver": [
+      {
+        "driver_code": "D-01",
+        "warehouse_id": 6,
+        "weight": 890.05,
+        "phone": "402-555-9109"
+      },
+      {
+        "driver_code": "D-02",
+        "warehouse_id": null,
+        "weight": 945.57,
+        "phone": "402-555-1084"
+      },
+      {
+        "driver_code": "D-03",
+        "warehouse_id": 3,
+        "weight": 414.53,
+        "phone": "402-555-6335"
+      },
+      {
+        "driver_code": "D-04",
+        "warehouse_id": 1,
+        "weight": 298.37,
+        "phone": "402-555-4258"
+      },
+      {
+        "driver_code": "D-05",
+        "warehouse_id": 6,
+        "weight": 63.65,
+        "phone": "402-555-5945"
+      },
+      {
+        "driver_code": "D-06",
+        "warehouse_id": 6,
+        "weight": 297.88,
+        "phone": "402-555-8856"
+      }
+    ],
+    "Policy": [
+      {
+        "policy_id": 1,
+        "driver_code": "D-03",
+        "due_date": "2021-09-27",
+        "price": 86.84
+      },
+      {
+        "policy_id": 2,
+        "driver_code": "D-05",
+        "due_date": "2026-10-27",
+        "price": 388.49
+      },
+      {
+        "policy_id": 3,
+        "driver_code": "D-02",
+        "due_date": "2024-11-14",
+        "price": 969.09
+      },
+      {
+        "policy_id": 4,
+        "driver_code": "D-04",
+        "due_date": "2024-12-16",
+        "price": 844.26
+      },
+      {
+        "policy_id": 5,
+        "driver_code": "D-01",
+        "due_date": "2025-05-17",
+        "price": 478.62
+      },
+      {
+        "policy_id": 6,
+        "driver_code": "D-06",
+        "due_date": "2021-07-02",
+        "price": 190.42
+      }
+    ],
+    "Invoice": [
+      {
+        "invoice_code": "I-01",
+        "warehouse_id": 3,
+        "rating": 483,
+        "due_date": "2021-11-24",
+        "weight": 256.81
+      },
+      {
+        "invoice_code": "I-02",
+        "warehouse_id": 1,
+        "rating": 353,
+        "due_date": "2025-10-22",
+        "weight": 786.65
+      },
+      {
+        "invoice_code": "I-03",
+        "warehouse_id": 1,
+        "rating": 133,
+        "due_date": "2021-09-23",
+        "weight": 516.56
+      },
+      {
+        "invoice_code": "I-04",
+        "warehouse_id": 7,
+        "rating": 255,
+        "due_date": "2021-07-20",
+        "weight": 699.3
+      },
+      {
+        "invoice_code": "I-05",
+        "warehouse_id": 2,
+        "rating": 290,
+        "due_date": "2015-09-06",
+        "weight": 544.86
+      },
+      {
+        "invoice_code": "I-06",
+        "warehouse_id": 7,
+        "rating": 391,
+        "due_date": "2021-01-26",
+        "weight": 21.3
+      },
+      {
+        "invoice_code": "I-07",
+        "warehouse_id": 5,
+        "rating": 366,
+        "due_date": "2019-01-26",
+        "weight": 557.13
+      }
+    ],
+    "Plot": [
+      {
+        "plot_id": 1,
+        "policy_id": 6,
+        "due_date": "2015-12-03",
+        "score": 716.54
+      },
+      {
+        "plot_id": 2,
+        "policy_id": 1,
+        "due_date": "2015-12-22",
+        "score": 663.41
+      },
+      {
+        "plot_id": 3,
+        "policy_id": null,
+        "due_date": "2018-01-24",
+        "score": 977.17
+      },
+      {
+        "plot_id": 4,
+        "policy_id": 6,
+        "due_date": "2016-11-21",
+        "score": 385.39
+      },
+      {
+        "plot_id": 5,
+        "policy_id": 5,
+        "due_date": "2026-01-03",
+        "score": 581.66
+      },
+      {
+        "plot_id": 6,
+        "policy_id": 4,
+        "due_date": "2019-11-18",
+        "score": 617.37
+      },
+      {
+        "plot_id": 7,
+        "policy_id": null,
+        "due_date": "2026-03-12",
+        "score": 625.02
+      },
+      {
+        "plot_id": 8,
+        "policy_id": 2,
+        "due_date": "2022-07-22",
+        "score": 767.0
+      }
+    ],
+    "FarmWarehouseLink": [
+      {
+        "farm_id": 1,
+        "warehouse_id": 2,
+        "since": "2023-12-21"
+      },
+      {
+        "farm_id": 1,
+        "warehouse_id": 5,
+        "since": "2016-02-02"
+      },
+      {
+        "farm_id": 3,
+        "warehouse_id": 1,
+        "since": "2016-04-20"
+      },
+      {
+        "farm_id": 4,
+        "warehouse_id": 4,
+        "since": "2015-03-18"
+      },
+      {
+        "farm_id": 4,
+        "warehouse_id": 6,
+        "since": "2018-03-24"
+      },
+      {
+        "farm_id": 5,
+        "warehouse_id": 1,
+        "since": "2019-04-04"
+      },
+      {
+        "farm_id": 5,
+        "warehouse_id": 6,
+        "since": "2026-01-01"
+      },
+      {
+        "farm_id": 5,
+        "warehouse_id": 7,
+        "since": "2026-10-10"
+      },
+      {
+        "farm_id": 6,
+        "warehouse_id": 2,
+        "since": "2019-02-18"
+      },
+      {
+        "farm_id": 6,
+        "warehouse_id": 5,
+        "since": "2026-08-10"
+      },
+      {
+        "farm_id": 6,
+        "warehouse_id": 7,
+        "since": "2016-04-12"
+      }
+    ]
+  }
+}

@@ -1,0 +1,758 @@
+{
+  "name": "university",
+  "entities": {
+    "Department": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "dept_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        },
+        "dept_name": {
+          "type": "str",
+          "nullable": true,
+          "unique": true
+        },
+        "building": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "budget": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "prof_id": {
+          "type": "int",
+          "nullable": true,
+          "unique": true
+        }
+      },
+      "primary_key": [
+        "dept_code"
+      ]
+    },
+    "Professor": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "prof_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "name": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "email": {
+          "type": "str",
+          "nullable": true,
+          "unique": true
+        },
+        "hired_on": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "dept_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "prof_id"
+      ]
+    },
+    "Student": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "student_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "name": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "email": {
+          "type": "str",
+          "nullable": true,
+          "unique": true
+        },
+        "entry_year": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "prof_id": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "student_id"
+      ]
+    },
+    "Course": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "course_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        },
+        "title": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "credits": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "dept_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "course_code"
+      ]
+    },
+    "Section": {
+      "weak": true,
+      "associative": false,
+      "attributes": {
+        "section_no": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        },
+        "room": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "term": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "course_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "course_code",
+        "section_no"
+      ]
+    },
+    "Enrollment": {
+      "weak": false,
+      "associative": true,
+      "attributes": {
+        "grade": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "student_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "course_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        },
+        "section_no": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "student_id",
+        "course_code",
+        "section_no"
+      ]
+    }
+  },
+  "relationships": [
+    {
+      "name": "offered_as",
+      "parent": "Course",
+      "child": "Section",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": true,
+      "fk": {
+        "table": "Section",
+        "columns": [
+          "course_code"
+        ],
+        "ref_table": "Course",
+        "ref_columns": [
+          "course_code"
+        ]
+      }
+    },
+    {
+      "name": "enrollment_student",
+      "parent": "Student",
+      "child": "Enrollment",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Enrollment",
+        "columns": [
+          "student_id"
+        ],
+        "ref_table": "Student",
+        "ref_columns": [
+          "student_id"
+        ]
+      }
+    },
+    {
+      "name": "enrollment_section",
+      "parent": "Section",
+      "child": "Enrollment",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Enrollment",
+        "columns": [
+          "course_code",
+          "section_no"
+        ],
+        "ref_table": "Section",
+        "ref_columns": [
+          "course_code",
+          "section_no"
+        ]
+      }
+    },
+    {
+      "name": "employs",
+      "parent": "Department",
+      "child": "Professor",
+      "cardinality": "1:N",
+      "parent_participation": "total",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Professor",
+        "columns": [
+          "dept_code"
+        ],
+        "ref_table": "Department",
+        "ref_columns": [
+          "dept_code"
+        ]
+      }
+    },
+    {
+      "name": "offers",
+      "parent": "Department",
+      "child": "Course",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Course",
+        "columns": [
+          "dept_code"
+        ],
+        "ref_table": "Department",
+        "ref_columns": [
+          "dept_code"
+        ]
+      }
+    },
+    {
+      "name": "advises",
+      "parent": "Professor",
+      "child": "Student",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "partial",
+      "identifying": false,
+      "fk": {
+        "table": "Student",
+        "columns": [
+          "prof_id"
+        ],
+        "ref_table": "Professor",
+        "ref_columns": [
+          "prof_id"
+        ]
+      }
+    },
+    {
+      "name": "chairs",
+      "parent": "Professor",
+      "child": "Department",
+      "cardinality": "1:1",
+      "parent_participation": "partial",
+      "child_participation": "partial",
+      "identifying": false,
+      "fk": {
+        "table": "Department",
+        "columns": [
+          "prof_id"
+        ],
+        "ref_table": "Professor",
+        "ref_columns": [
+          "prof_id"
+        ]
+      }
+    }
+  ],
+  "data": {
+    "Department": [
+      {
+        "dept_code": "D-01",
+        "prof_id": 2,
+        "dept_name": "North House-1",
+        "building": "Harbor",
+        "budget": 604.28
+      },
+      {
+        "dept_code": "D-02",
+        "prof_id": 6,
+        "dept_name": "Pioneer Studio-2",
+        "building": "Valley",
+        "budget": 991.84
+      },
+      {
+        "dept_code": "D-03",
+        "prof_id": 4,
+        "dept_name": "North Depot-3",
+        "building": "Aurora",
+        "budget": 766.68
+      },
+      {
+        "dept_code": "D-04",
+        "prof_id": 5,
+        "dept_name": "Harbor Center-4",
+        "building": "Cedar",
+        "budget": 606.92
+      },
+      {
+        "dept_code": "D-05",
+        "prof_id": 3,
+        "dept_name": "Lincoln House-5",
+        "building": "Central",
+        "budget": 48.7
+      }
+    ],
+    "Professor": [
+      {
+        "prof_id": 1,
+        "dept_code": "D-01",
+        "name": "Hiro Kim",
+        "email": "liam.kim0@example.edu-1",
+        "hired_on": "2017-10-16"
+      },
+      {
+        "prof_id": 2,
+        "dept_code": "D-02",
+        "name": "Noah Nguyen",
+        "email": "wen.garcia1@example.edu-2",
+        "hired_on": "2025-06-05"
+      },
+      {
+        "prof_id": 3,
+        "dept_code": "D-05",
+        "name": "Hiro Garcia",
+        "email": "quinn.smith2@example.edu-3",
+        "hired_on": "2018-12-18"
+      },
+      {
+        "prof_id": 4,
+        "dept_code": "D-03",
+        "name": "Rosa Patel",
+        "email": "maya.garcia3@example.edu-4",
+        "hired_on": "2022-11-25"
+      },
+      {
+        "prof_id": 5,
+        "dept_code": "D-01",
+        "name": "Jamal Patel",
+        "email": "ben.olsen4@example.edu-5",
+        "hired_on": "2021-01-05"
+      },
+      {
+        "prof_id": 6,
+        "dept_code": "D-01",
+        "name": "Dev Garcia",
+        "email": "ava.patel5@example.edu-6",
+        "hired_on": "2016-10-19"
+      },
+      {
+        "prof_id": 7,
+        "dept_code": "D-04",
+        "name": "Sam Chen",
+        "email": "rosa.lopez6@example.edu-7",
+        "hired_on": "2017-08-27"
+      },
+      {
+        "prof_id": 8,
+        "dept_code": "D-05",
+        "name": "Farid Brown",
+        "email": "tara.patel7@example.edu-8",
+        "hired_on": "2023-05-12"
+      }
+    ],
+    "Student": [
+      {
+        "student_id": 1,
+        "prof_id": 8,
+        "name": "Zoe Kim",
+        "email": "maya.ali0@example.edu-1",
+        "entry_year": 213
+      },
+      {
+        "student_id": 2,
+        "prof_id": 1,
+        "name": "Kira Patel",
+        "email": "yusuf.patel1@example.edu-2",
+        "entry_year": 166
+      },
+      {
+        "student_id": 3,
+        "prof_id": 8,
+        "name": "Zoe Brown",
+        "email": "quinn.smith2@example.edu-3",
+        "entry_year": 219
+      },
+      {
+        "student_id": 4,
+        "prof_id": 2,
+        "name": "Grace Chen",
+        "email": "maya.lopez3@example.edu-4",
+        "entry_year": 16
+      },
+      {
+        "student_id": 5,
+        "prof_id": null,
+        "name": "Quinn Nguyen",
+        "email": "quinn.nguyen4@example.edu-5",
+        "entry_year": 346
+      },
+      {
+        "student_id": 6,
+        "prof_id": 3,
+        "name": "Dev Patel",
+        "email": "kira.patel5@example.edu-6",
+        "entry_year": 463
+      },
+      {
+        "student_id": 7,
+        "prof_id": null,
+        "name": "Quinn Olsen",
+        "email": "tara.chen6@example.edu-7",
+        "entry_year": 475
+      }
+    ],
+    "Course": [
+      {
+        "course_code": "C-01",
+        "dept_code": "D-02",
+        "title": "Granite Point",
+        "credits": 349
+      },
+      {
+        "course_code": "C-02",
+        "dept_code": "D-04",
+        "title": "Lincoln Depot",
+        "credits": 260
+      },
+      {
+        "course_code": "C-03",
+        "dept_code": "D-02",
+        "title": "Willow Hall",
+        "credits": 391
+      },
+      {
+        "course_code": "C-04",
+        "dept_code": "D-02",
+        "title": "Liberty Hall",
+        "credits": 18
+      },
+      {
+        "course_code": "C-05",
+        "dept_code": "D-01",
+        "title": "Union Plaza",
+        "credits": 327
+      },
+      {
+        "course_code": "C-06",
+        "dept_code": "D-04",
+        "title": "Valley Hall",
+        "credits": 376
+      },
+      {
+        "course_code": "C-07",
+        "dept_code": "D-04",
+        "title": "Liberty Depot",
+        "credits": 497
+      }
+    ],
+    "Section": [
+      {
+        "course_code": "C-01",
+        "section_no": "A",
+        "room": "Delta",
+        "term": "Lincoln"
+      },
+      {
+        "course_code": "C-01",
+        "section_no": "B",
+        "room": "Lincoln",
+        "term": "River"
+      },
+      {
+        "course_code": "C-02",
+        "section_no": "A",
+        "room": "River",
+        "term": "Lincoln"
+      },
+      {
+        "course_code": "C-02",
+        "section_no": "B",
+        "room": "Pioneer",
+        "term": "Cedar"
+      },
+      {
+        "course_code": "C-02",
+        "section_no": "C",
+        "room": "Maple",
+        "term": "North"
+      },
+      {
+        "course_code": "C-03",
+        "section_no": "A",
+        "room": "Maple",
+        "term": "Lincoln"
+      },
+      {
+        "course_code": "C-03",
+        "section_no": "B",
+        "room": "Delta",
+        "term": "Lincoln"
+      },
+      {
+        "course_code": "C-03",
+        "section_no": "C",
+        "room": "Central",
+        "term": "Lincoln"
+      },
+      {
+        "course_code": "C-04",
+        "section_no": "A",
+        "room": "Prairie",
+        "term": "Summit"
+      },
+      {
+        "course_code": "C-04",
+        "section_no": "B",
+        "room": "Union",
+        "term": "Aurora"
+      },
+      {
+        "course_code": "C-04",
+        "section_no": "C",
+        "room": "North",
+        "term": "Lincoln"
+      },
+      {
+        "course_code": "C-05",
+        "section_no": "A",
+        "room": "Delta",
+        "term": "Oak"
+      },
+      {
+        "course_code": "C-05",
+        "section_no": "B",
+        "room": "Liberty",
+        "term": "Delta"
+      },
+      {
+        "course_code": "C-05",
+        "section_no": "C",
+        "room": "Aurora",
+        "term": "Willow"
+      },
+      {
+        "course_code": "C-06",
+        "section_no": "A",
+        "room": "Granite",
+        "term": "Aurora"
+      },
+      {
+        "course_code": "C-06",
+        "section_no": "B",
+        "room": "Liberty",
+        "term": "Central"
+      },
+      {
+        "course_code": "C-06",
+        "section_no": "C",
+        "room": "Prairie",
+        "term": "Cedar"
+      },
+      {
+        "course_code": "C-07",
+        "section_no": "A",
+        "room": "Aurora",
+        "term": "Valley"
+      }
+    ],
+    "Enrollment": [
+      {
+        "student_id": 1,
+        "course_code": "C-03",
+        "section_no": "A",
+        "grade": "Valley"
+      },
+      {
+        "student_id": 1,
+        "course_code": "C-05",
+        "section_no": "B",
+        "grade": "Lincoln"
+      },
+      {
+        "student_id": 1,
+        "course_code": "C-06",
+        "section_no": "A",
+        "grade": "Valley"
+      },
+      {
+        "student_id": 1,
+        "course_code": "C-07",
+        "section_no": "A",
+        "grade": "Delta"
+      },
+      {
+        "student_id": 2,
+        "course_code": "C-02",
+        "section_no": "A",
+        "grade": "Pioneer"
+      },
+      {
+        "student_id": 2,
+        "course_code": "C-03",
+        "section_no": "A",
+        "grade": "Pioneer"
+      },
+      {
+        "student_id": 3,
+        "course_code": "C-04",
+        "section_no": "A",
+        "grade": "Union"
+      },
+      {
+        "student_id": 3,
+        "course_code": "C-05",
+        "section_no": "A",
+        "grade": "Oak"
+      },
+      {
+        "student_id": 3,
+        "course_code": "C-06",
+        "section_no": "A",
+        "grade": "North"
+      },
+      {
+        "student_id": 4,
+        "course_code": "C-05",
+        "section_no": "B",
+        "grade": "Maple"
+      },
+      {
+        "student_id": 4,
+        "course_code": "C-05",
+        "section_no": "C",
+        "grade": "Delta"
+      },
+      {
+        "student_id": 4,
+        "course_code": "C-06",
+        "section_no": "B",
+        "grade": "River"
+      },
+      {
+        "student_id": 5,
+        "course_code": "C-05",
+        "section_no": "A",
+        "grade": "Delta"
+      },
+      {
+        "student_id": 5,
+        "course_code": "C-05",
+        "section_no": "B",
+        "grade": "Aurora"
+      },
+      {
+        "student_id": 5,
+        "course_code": "C-07",
+        "section_no": "A",
+        "grade": "Cedar"
+      },
+      {
+        "student_id": 6,
+        "course_code": "C-04",
+        "section_no": "B",
+        "grade": "Maple"
+      },
+      {
+        "student_id": 6,
+        "course_code": "C-06",
+        "section_no": "C",
+        "grade": "North"
+      },
+      {
+        "student_id": 7,
+        "course_code": "C-02",
+        "section_no": "A",
+        "grade": "Harbor"
+      },
+      {
+        "student_id": 7,
+        "course_code": "C-04",
+        "section_no": "B",
+        "grade": "Cedar"
+      },
+      {
+        "student_id": 7,
+        "course_code": "C-04",
+        "section_no": "C",
+        "grade": "Aurora"
+      }
+    ]
+  }
+}

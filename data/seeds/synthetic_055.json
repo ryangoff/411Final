@@ -1,0 +1,864 @@
+{
+  "name": "synthetic_055",
+  "entities": {
+    "Plot": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "plot_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "score": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "level": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "plot_id"
+      ]
+    },
+    "Vehicle": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "vehicle_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        },
+        "created_on": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "duration": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "score": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "plot_id": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "vehicle_code"
+      ]
+    },
+    "Site": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "site_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "due_date": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "code_name": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "cost": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "plot_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "site_id"
+      ]
+    },
+    "Track": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "track_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        },
+        "due_date": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "title": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "site_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "track_code"
+      ]
+    },
+    "Product": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "product_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        },
+        "start_date": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "rating": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "category": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "track_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "product_code"
+      ]
+    },
+    "Venue": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "venue_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        },
+        "created_on": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "code_name": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "vehicle_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "venue_code"
+      ]
+    },
+    "Vendor": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "vendor_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "weight": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "city": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "venue_code": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "vendor_id"
+      ]
+    },
+    "ProductItem": {
+      "weak": true,
+      "associative": false,
+      "attributes": {
+        "item_no": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "note": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "amount": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "product_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "product_code",
+        "item_no"
+      ]
+    },
+    "TrackVenueLink": {
+      "weak": false,
+      "associative": true,
+      "attributes": {
+        "since": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "track_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        },
+        "venue_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "track_code",
+        "venue_code"
+      ]
+    }
+  },
+  "relationships": [
+    {
+      "name": "has_product_item",
+      "parent": "Product",
+      "child": "ProductItem",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": true,
+      "fk": {
+        "table": "ProductItem",
+        "columns": [
+          "product_code"
+        ],
+        "ref_table": "Product",
+        "ref_columns": [
+          "product_code"
+        ]
+      }
+    },
+    {
+      "name": "track_venue_link_track",
+      "parent": "Track",
+      "child": "TrackVenueLink",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "TrackVenueLink",
+        "columns": [
+          "track_code"
+        ],
+        "ref_table": "Track",
+        "ref_columns": [
+          "track_code"
+        ]
+      }
+    },
+    {
+      "name": "track_venue_link_venue",
+      "parent": "Venue",
+      "child": "TrackVenueLink",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "TrackVenueLink",
+        "columns": [
+          "venue_code"
+        ],
+        "ref_table": "Venue",
+        "ref_columns": [
+          "venue_code"
+        ]
+      }
+    },
+    {
+      "name": "plot_vehicle",
+      "parent": "Plot",
+      "child": "Vehicle",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "partial",
+      "identifying": false,
+      "fk": {
+        "table": "Vehicle",
+        "columns": [
+          "plot_id"
+        ],
+        "ref_table": "Plot",
+        "ref_columns": [
+          "plot_id"
+        ]
+      }
+    },
+    {
+      "name": "plot_site",
+      "parent": "Plot",
+      "child": "Site",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Site",
+        "columns": [
+          "plot_id"
+        ],
+        "ref_table": "Plot",
+        "ref_columns": [
+          "plot_id"
+        ]
+      }
+    },
+    {
+      "name": "site_track",
+      "parent": "Site",
+      "child": "Track",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Track",
+        "columns": [
+          "site_id"
+        ],
+        "ref_table": "Site",
+        "ref_columns": [
+          "site_id"
+        ]
+      }
+    },
+    {
+      "name": "track_product",
+      "parent": "Track",
+      "child": "Product",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Product",
+        "columns": [
+          "track_code"
+        ],
+        "ref_table": "Track",
+        "ref_columns": [
+          "track_code"
+        ]
+      }
+    },
+    {
+      "name": "vehicle_venue",
+      "parent": "Vehicle",
+      "child": "Venue",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Venue",
+        "columns": [
+          "vehicle_code"
+        ],
+        "ref_table": "Vehicle",
+        "ref_columns": [
+          "vehicle_code"
+        ]
+      }
+    },
+    {
+      "name": "venue_vendor",
+      "parent": "Venue",
+      "child": "Vendor",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "partial",
+      "identifying": false,
+      "fk": {
+        "table": "Vendor",
+        "columns": [
+          "venue_code"
+        ],
+        "ref_table": "Venue",
+        "ref_columns": [
+          "venue_code"
+        ]
+      }
+    }
+  ],
+  "data": {
+    "Plot": [
+      {
+        "plot_id": 1,
+        "score": 894.02,
+        "level": 338
+      },
+      {
+        "plot_id": 2,
+        "score": 139.94,
+        "level": 329
+      },
+      {
+        "plot_id": 3,
+        "score": 308.81,
+        "level": 320
+      },
+      {
+        "plot_id": 4,
+        "score": 193.97,
+        "level": 63
+      },
+      {
+        "plot_id": 5,
+        "score": 342.34,
+        "level": 20
+      },
+      {
+        "plot_id": 6,
+        "score": 794.99,
+        "level": 47
+      },
+      {
+        "plot_id": 7,
+        "score": 341.55,
+        "level": 5
+      }
+    ],
+    "Vehicle": [
+      {
+        "vehicle_code": "V-01",
+        "plot_id": 2,
+        "created_on": "2015-08-24",
+        "duration": 95,
+        "score": 223.81
+      },
+      {
+        "vehicle_code": "V-02",
+        "plot_id": 4,
+        "created_on": "2021-03-15",
+        "duration": 255,
+        "score": 413.68
+      },
+      {
+        "vehicle_code": "V-03",
+        "plot_id": 2,
+        "created_on": "2015-11-11",
+        "duration": 192,
+        "score": 941.29
+      },
+      {
+        "vehicle_code": "V-04",
+        "plot_id": 3,
+        "created_on": "2024-05-25",
+        "duration": 478,
+        "score": 899.48
+      },
+      {
+        "vehicle_code": "V-05",
+        "plot_id": null,
+        "created_on": "2017-07-08",
+        "duration": 118,
+        "score": 903.83
+      },
+      {
+        "vehicle_code": "V-06",
+        "plot_id": 1,
+        "created_on": "2021-08-05",
+        "duration": 200,
+        "score": 623.63
+      }
+    ],
+    "Site": [
+      {
+        "site_id": 1,
+        "plot_id": 5,
+        "due_date": "2015-08-13",
+        "code_name": "Union Tower",
+        "cost": 406.38
+      },
+      {
+        "site_id": 2,
+        "plot_id": 7,
+        "due_date": "2017-01-09",
+        "code_name": "Lincoln Studio",
+        "cost": 47.13
+      },
+      {
+        "site_id": 3,
+        "plot_id": 7,
+        "due_date": "2024-05-04",
+        "code_name": "Valley Tower",
+        "cost": 145.8
+      },
+      {
+        "site_id": 4,
+        "plot_id": 2,
+        "due_date": "2020-07-12",
+        "code_name": "Liberty House",
+        "cost": 456.23
+      },
+      {
+        "site_id": 5,
+        "plot_id": 4,
+        "due_date": "2025-02-24",
+        "code_name": "Union Annex",
+        "cost": 168.18
+      },
+      {
+        "site_id": 6,
+        "plot_id": 6,
+        "due_date": "2017-08-08",
+        "code_name": "Delta Tower",
+        "cost": 146.69
+      },
+      {
+        "site_id": 7,
+        "plot_id": 6,
+        "due_date": "2026-08-16",
+        "code_name": "Pioneer Annex",
+        "cost": 94.8
+      }
+    ],
+    "Track": [
+      {
+        "track_code": "T-01",
+        "site_id": 1,
+        "due_date": "2019-02-11",
+        "title": "Aurora Plaza"
+      },
+      {
+        "track_code": "T-02",
+        "site_id": 4,
+        "due_date": "2021-09-04",
+        "title": "Union Center"
+      },
+      {
+        "track_code": "T-03",
+        "site_id": 5,
+        "due_date": "2026-08-01",
+        "title": "Prairie Lab"
+      },
+      {
+        "track_code": "T-04",
+        "site_id": 6,
+        "due_date": "2018-08-13",
+        "title": "Willow Hall"
+      },
+      {
+        "track_code": "T-05",
+        "site_id": 1,
+        "due_date": "2022-10-04",
+        "title": "Prairie Hall"
+      },
+      {
+        "track_code": "T-06",
+        "site_id": 5,
+        "due_date": "2020-12-03",
+        "title": "Valley Annex"
+      },
+      {
+        "track_code": "T-07",
+        "site_id": 2,
+        "due_date": "2015-06-15",
+        "title": "Maple Plaza"
+      }
+    ],
+    "Product": [
+      {
+        "product_code": "P-01",
+        "track_code": "T-06",
+        "start_date": "2022-06-21",
+        "rating": 325,
+        "category": "Lincoln"
+      },
+      {
+        "product_code": "P-02",
+        "track_code": "T-01",
+        "start_date": "2026-12-03",
+        "rating": 447,
+        "category": "Liberty"
+      },
+      {
+        "product_code": "P-03",
+        "track_code": "T-07",
+        "start_date": "2021-08-10",
+        "rating": 317,
+        "category": "Cedar"
+      },
+      {
+        "product_code": "P-04",
+        "track_code": "T-01",
+        "start_date": "2026-07-10",
+        "rating": 477,
+        "category": "Maple"
+      }
+    ],
+    "Venue": [
+      {
+        "venue_code": "V-01",
+        "vehicle_code": "V-02",
+        "created_on": "2025-10-23",
+        "code_name": "Willow Point"
+      },
+      {
+        "venue_code": "V-02",
+        "vehicle_code": "V-01",
+        "created_on": "2025-03-13",
+        "code_name": "Aurora Depot"
+      },
+      {
+        "venue_code": "V-03",
+        "vehicle_code": "V-02",
+        "created_on": "2019-03-22",
+        "code_name": "Delta House"
+      },
+      {
+        "venue_code": "V-04",
+        "vehicle_code": "V-04",
+        "created_on": "2021-08-02",
+        "code_name": "Oak Tower"
+      },
+      {
+        "venue_code": "V-05",
+        "vehicle_code": "V-01",
+        "created_on": "2026-02-22",
+        "code_name": "Cedar Point"
+      },
+      {
+        "venue_code": "V-06",
+        "vehicle_code": "V-01",
+        "created_on": "2018-01-13",
+        "code_name": "Willow Point"
+      },
+      {
+        "venue_code": "V-07",
+        "vehicle_code": "V-05",
+        "created_on": "2018-03-17",
+        "code_name": "Union Center"
+      },
+      {
+        "venue_code": "V-08",
+        "vehicle_code": "V-06",
+        "created_on": "2017-08-11",
+        "code_name": "Valley Lab"
+      }
+    ],
+    "Vendor": [
+      {
+        "vendor_id": 1,
+        "venue_code": "V-08",
+        "weight": 811.03,
+        "city": "Oak"
+      },
+      {
+        "vendor_id": 2,
+        "venue_code": "V-02",
+        "weight": 632.69,
+        "city": "Granite"
+      },
+      {
+        "vendor_id": 3,
+        "venue_code": null,
+        "weight": 497.22,
+        "city": "Maple"
+      },
+      {
+        "vendor_id": 4,
+        "venue_code": "V-03",
+        "weight": 929.0,
+        "city": "Central"
+      },
+      {
+        "vendor_id": 5,
+        "venue_code": "V-01",
+        "weight": 309.92,
+        "city": "Valley"
+      }
+    ],
+    "ProductItem": [
+      {
+        "product_code": "P-01",
+        "item_no": 1,
+        "note": "Summit",
+        "amount": 995.6
+      },
+      {
+        "product_code": "P-01",
+        "item_no": 2,
+        "note": "Harbor",
+        "amount": 520.82
+      },
+      {
+        "product_code": "P-01",
+        "item_no": 3,
+        "note": "Pioneer",
+        "amount": 1.78
+      },
+      {
+        "product_code": "P-02",
+        "item_no": 1,
+        "note": "Aurora",
+        "amount": 629.63
+      },
+      {
+        "product_code": "P-02",
+        "item_no": 2,
+        "note": "Central",
+        "amount": 7.57
+      },
+      {
+        "product_code": "P-02",
+        "item_no": 3,
+        "note": "River",
+        "amount": 386.26
+      },
+      {
+        "product_code": "P-03",
+        "item_no": 1,
+        "note": "Aurora",
+        "amount": 484.87
+      },
+      {
+        "product_code": "P-04",
+        "item_no": 1,
+        "note": "Pioneer",
+        "amount": 577.61
+      },
+      {
+        "product_code": "P-04",
+        "item_no": 2,
+        "note": "Valley",
+        "amount": 165.21
+      }
+    ],
+    "TrackVenueLink": [
+      {
+        "track_code": "T-02",
+        "venue_code": "V-03",
+        "since": "2016-04-17"
+      },
+      {
+        "track_code": "T-02",
+        "venue_code": "V-04",
+        "since": "2020-10-07"
+      },
+      {
+        "track_code": "T-02",
+        "venue_code": "V-05",
+        "since": "2019-08-06"
+      },
+      {
+        "track_code": "T-02",
+        "venue_code": "V-07",
+        "since": "2025-04-17"
+      },
+      {
+        "track_code": "T-03",
+        "venue_code": "V-01",
+        "since": "2025-09-19"
+      },
+      {
+        "track_code": "T-03",
+        "venue_code": "V-03",
+        "since": "2023-04-01"
+      },
+      {
+        "track_code": "T-03",
+        "venue_code": "V-04",
+        "since": "2017-07-20"
+      },
+      {
+        "track_code": "T-03",
+        "venue_code": "V-05",
+        "since": "2026-11-08"
+      },
+      {
+        "track_code": "T-04",
+        "venue_code": "V-04",
+        "since": "2016-02-11"
+      },
+      {
+        "track_code": "T-04",
+        "venue_code": "V-05",
+        "since": "2026-05-08"
+      },
+      {
+        "track_code": "T-05",
+        "venue_code": "V-06",
+        "since": "2023-08-09"
+      },
+      {
+        "track_code": "T-06",
+        "venue_code": "V-02",
+        "since": "2021-01-15"
+      },
+      {
+        "track_code": "T-06",
+        "venue_code": "V-08",
+        "since": "2016-03-22"
+      },
+      {
+        "track_code": "T-07",
+        "venue_code": "V-07",
+        "since": "2024-05-28"
+      }
+    ]
+  }
+}

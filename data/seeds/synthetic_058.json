@@ -1,0 +1,659 @@
+{
+  "name": "synthetic_058",
+  "entities": {
+    "Sample": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "sample_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "duration": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "price": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "code_name": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "sample_id"
+      ]
+    },
+    "Supplier": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "supplier_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "city": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "start_date": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "quantity": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "sample_id": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "supplier_id"
+      ]
+    },
+    "Reading": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "reading_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "capacity": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "score": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "city": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "supplier_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "reading_id"
+      ]
+    },
+    "Farm": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "farm_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "duration": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "weight": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "sample_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "farm_id"
+      ]
+    },
+    "Lab": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "lab_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "weight": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "due_date": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "phone": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "farm_id": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "lab_id"
+      ]
+    },
+    "LabItem": {
+      "weak": true,
+      "associative": false,
+      "attributes": {
+        "item_no": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        },
+        "note": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "amount": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "lab_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "lab_id",
+        "item_no"
+      ]
+    }
+  },
+  "relationships": [
+    {
+      "name": "has_lab_item",
+      "parent": "Lab",
+      "child": "LabItem",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": true,
+      "fk": {
+        "table": "LabItem",
+        "columns": [
+          "lab_id"
+        ],
+        "ref_table": "Lab",
+        "ref_columns": [
+          "lab_id"
+        ]
+      }
+    },
+    {
+      "name": "sample_supplier",
+      "parent": "Sample",
+      "child": "Supplier",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "partial",
+      "identifying": false,
+      "fk": {
+        "table": "Supplier",
+        "columns": [
+          "sample_id"
+        ],
+        "ref_table": "Sample",
+        "ref_columns": [
+          "sample_id"
+        ]
+      }
+    },
+    {
+      "name": "supplier_reading",
+      "parent": "Supplier",
+      "child": "Reading",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Reading",
+        "columns": [
+          "supplier_id"
+        ],
+        "ref_table": "Supplier",
+        "ref_columns": [
+          "supplier_id"
+        ]
+      }
+    },
+    {
+      "name": "sample_farm",
+      "parent": "Sample",
+      "child": "Farm",
+      "cardinality": "1:N",
+      "parent_participation": "total",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Farm",
+        "columns": [
+          "sample_id"
+        ],
+        "ref_table": "Sample",
+        "ref_columns": [
+          "sample_id"
+        ]
+      }
+    },
+    {
+      "name": "farm_lab",
+      "parent": "Farm",
+      "child": "Lab",
+      "cardinality": "1:N",
+      "parent_participation": "total",
+      "child_participation": "partial",
+      "identifying": false,
+      "fk": {
+        "table": "Lab",
+        "columns": [
+          "farm_id"
+        ],
+        "ref_table": "Farm",
+        "ref_columns": [
+          "farm_id"
+        ]
+      }
+    }
+  ],
+  "data": {
+    "Sample": [
+      {
+        "sample_id": 1,
+        "duration": 81,
+        "price": 443.78,
+        "code_name": "Central Center"
+      },
+      {
+        "sample_id": 2,
+        "duration": 235,
+        "price": 245.84,
+        "code_name": "Summit Tower"
+      },
+      {
+        "sample_id": 3,
+        "duration": 316,
+        "price": 92.83,
+        "code_name": "Harbor Lab"
+      },
+      {
+        "sample_id": 4,
+        "duration": 220,
+        "price": 779.85,
+        "code_name": "Union Lab"
+      },
+      {
+        "sample_id": 5,
+        "duration": 190,
+        "price": 606.96,
+        "code_name": "Delta Plaza"
+      },
+      {
+        "sample_id": 6,
+        "duration": 171,
+        "price": 341.19,
+        "code_name": "Oak Depot"
+      },
+      {
+        "sample_id": 7,
+        "duration": 381,
+        "price": 939.29,
+        "code_name": "Valley Lab"
+      },
+      {
+        "sample_id": 8,
+        "duration": 406,
+        "price": 194.54,
+        "code_name": "Central House"
+      }
+    ],
+    "Supplier": [
+      {
+        "supplier_id": 1,
+        "sample_id": 6,
+        "city": "Lincoln",
+        "start_date": "2018-02-18",
+        "quantity": 50
+      },
+      {
+        "supplier_id": 2,
+        "sample_id": 8,
+        "city": "Delta",
+        "start_date": "2021-04-03",
+        "quantity": 290
+      },
+      {
+        "supplier_id": 3,
+        "sample_id": 8,
+        "city": "Summit",
+        "start_date": "2018-01-05",
+        "quantity": 161
+      },
+      {
+        "supplier_id": 4,
+        "sample_id": null,
+        "city": "Summit",
+        "start_date": "2018-02-27",
+        "quantity": 189
+      },
+      {
+        "supplier_id": 5,
+        "sample_id": null,
+        "city": "Summit",
+        "start_date": "2020-05-17",
+        "quantity": 8
+      },
+      {
+        "supplier_id": 6,
+        "sample_id": 1,
+        "city": "Valley",
+        "start_date": "2025-06-22",
+        "quantity": 191
+      },
+      {
+        "supplier_id": 7,
+        "sample_id": 4,
+        "city": "North",
+        "start_date": "2023-05-01",
+        "quantity": 423
+      },
+      {
+        "supplier_id": 8,
+        "sample_id": 6,
+        "city": "Prairie",
+        "start_date": "2020-09-01",
+        "quantity": 443
+      }
+    ],
+    "Reading": [
+      {
+        "reading_id": 1,
+        "supplier_id": 8,
+        "capacity": 263,
+        "score": 696.05,
+        "city": "River"
+      },
+      {
+        "reading_id": 2,
+        "supplier_id": 3,
+        "capacity": 434,
+        "score": 344.63,
+        "city": "Harbor"
+      },
+      {
+        "reading_id": 3,
+        "supplier_id": 4,
+        "capacity": 433,
+        "score": 152.19,
+        "city": "Delta"
+      },
+      {
+        "reading_id": 4,
+        "supplier_id": 1,
+        "capacity": 303,
+        "score": 752.25,
+        "city": "Cedar"
+      },
+      {
+        "reading_id": 5,
+        "supplier_id": 1,
+        "capacity": 461,
+        "score": 175.56,
+        "city": "North"
+      },
+      {
+        "reading_id": 6,
+        "supplier_id": 5,
+        "capacity": 399,
+        "score": 115.08,
+        "city": "Maple"
+      },
+      {
+        "reading_id": 7,
+        "supplier_id": 7,
+        "capacity": 427,
+        "score": 462.88,
+        "city": "Oak"
+      }
+    ],
+    "Farm": [
+      {
+        "farm_id": 1,
+        "sample_id": 2,
+        "duration": 376,
+        "weight": 10.12
+      },
+      {
+        "farm_id": 2,
+        "sample_id": 3,
+        "duration": 404,
+        "weight": 874.79
+      },
+      {
+        "farm_id": 3,
+        "sample_id": 7,
+        "duration": 120,
+        "weight": 630.96
+      },
+      {
+        "farm_id": 4,
+        "sample_id": 4,
+        "duration": 339,
+        "weight": 371.56
+      },
+      {
+        "farm_id": 5,
+        "sample_id": 5,
+        "duration": 324,
+        "weight": 479.51
+      },
+      {
+        "farm_id": 6,
+        "sample_id": 8,
+        "duration": 11,
+        "weight": 325.0
+      },
+      {
+        "farm_id": 7,
+        "sample_id": 1,
+        "duration": 256,
+        "weight": 663.37
+      },
+      {
+        "farm_id": 8,
+        "sample_id": 6,
+        "duration": 467,
+        "weight": 912.03
+      }
+    ],
+    "Lab": [
+      {
+        "lab_id": 1,
+        "farm_id": 1,
+        "weight": 747.33,
+        "due_date": "2023-11-04",
+        "phone": "402-555-7793"
+      },
+      {
+        "lab_id": 2,
+        "farm_id": 5,
+        "weight": 26.13,
+        "due_date": "2025-09-06",
+        "phone": "402-555-7202"
+      },
+      {
+        "lab_id": 3,
+        "farm_id": 3,
+        "weight": 855.1,
+        "due_date": "2024-09-18",
+        "phone": "402-555-6571"
+      },
+      {
+        "lab_id": 4,
+        "farm_id": 7,
+        "weight": 667.92,
+        "due_date": "2019-07-14",
+        "phone": "402-555-7629"
+      },
+      {
+        "lab_id": 5,
+        "farm_id": 8,
+        "weight": 891.89,
+        "due_date": "2022-09-27",
+        "phone": "402-555-1706"
+      },
+      {
+        "lab_id": 6,
+        "farm_id": 4,
+        "weight": 989.07,
+        "due_date": "2025-08-07",
+        "phone": "402-555-3631"
+      },
+      {
+        "lab_id": 7,
+        "farm_id": 2,
+        "weight": 299.15,
+        "due_date": "2022-12-05",
+        "phone": "402-555-3950"
+      },
+      {
+        "lab_id": 8,
+        "farm_id": 6,
+        "weight": 296.64,
+        "due_date": "2020-02-01",
+        "phone": "402-555-4670"
+      }
+    ],
+    "LabItem": [
+      {
+        "lab_id": 1,
+        "item_no": "A",
+        "note": "Harbor",
+        "amount": 197.2
+      },
+      {
+        "lab_id": 1,
+        "item_no": "B",
+        "note": "Maple",
+        "amount": 670.5
+      },
+      {
+        "lab_id": 2,
+        "item_no": "A",
+        "note": "Granite",
+        "amount": 929.34
+      },
+      {
+        "lab_id": 2,
+        "item_no": "B",
+        "note": "Liberty",
+        "amount": 833.64
+      },
+      {
+        "lab_id": 3,
+        "item_no": "A",
+        "note": "Pioneer",
+        "amount": 507.3
+      },
+      {
+        "lab_id": 3,
+        "item_no": "B",
+        "note": "Cedar",
+        "amount": 274.65
+      },
+      {
+        "lab_id": 3,
+        "item_no": "C",
+        "note": "Central",
+        "amount": 636.13
+      },
+      {
+        "lab_id": 4,
+        "item_no": "A",
+        "note": "Delta",
+        "amount": 756.89
+      },
+      {
+        "lab_id": 5,
+        "item_no": "A",
+        "note": "Summit",
+        "amount": 799.45
+      },
+      {
+        "lab_id": 5,
+        "item_no": "B",
+        "note": "Liberty",
+        "amount": 968.4
+      },
+      {
+        "lab_id": 5,
+        "item_no": "C",
+        "note": "Lincoln",
+        "amount": 108.72
+      },
+      {
+        "lab_id": 6,
+        "item_no": "A",
+        "note": "Valley",
+        "amount": 302.6
+      },
+      {
+        "lab_id": 6,
+        "item_no": "B",
+        "note": "Pioneer",
+        "amount": 465.64
+      },
+      {
+        "lab_id": 7,
+        "item_no": "A",
+        "note": "Cedar",
+        "amount": 677.82
+      },
+      {
+        "lab_id": 8,
+        "item_no": "A",
+        "note": "Pioneer",
+        "amount": 733.92
+      },
+      {
+        "lab_id": 8,
+        "item_no": "B",
+        "note": "North",
+        "amount": 156.16
+      }
+    ]
+  }
+}

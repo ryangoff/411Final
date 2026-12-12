@@ -1,0 +1,489 @@
+{
+  "name": "synthetic_016",
+  "entities": {
+    "Supplier": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "supplier_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "city": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "quantity": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "supplier_id"
+      ]
+    },
+    "Vehicle": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "vehicle_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "rating": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "score": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "start_date": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "supplier_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "vehicle_id"
+      ]
+    },
+    "Task": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "task_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "start_date": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "capacity": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "vehicle_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "task_id"
+      ]
+    },
+    "Sample": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "sample_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "capacity": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "weight": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "category": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "task_id": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "sample_id"
+      ]
+    },
+    "SupplierItem": {
+      "weak": true,
+      "associative": false,
+      "attributes": {
+        "item_no": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        },
+        "note": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "amount": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "supplier_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "supplier_id",
+        "item_no"
+      ]
+    }
+  },
+  "relationships": [
+    {
+      "name": "has_supplier_item",
+      "parent": "Supplier",
+      "child": "SupplierItem",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": true,
+      "fk": {
+        "table": "SupplierItem",
+        "columns": [
+          "supplier_id"
+        ],
+        "ref_table": "Supplier",
+        "ref_columns": [
+          "supplier_id"
+        ]
+      }
+    },
+    {
+      "name": "supplier_vehicle",
+      "parent": "Supplier",
+      "child": "Vehicle",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Vehicle",
+        "columns": [
+          "supplier_id"
+        ],
+        "ref_table": "Supplier",
+        "ref_columns": [
+          "supplier_id"
+        ]
+      }
+    },
+    {
+      "name": "vehicle_task",
+      "parent": "Vehicle",
+      "child": "Task",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Task",
+        "columns": [
+          "vehicle_id"
+        ],
+        "ref_table": "Vehicle",
+        "ref_columns": [
+          "vehicle_id"
+        ]
+      }
+    },
+    {
+      "name": "task_sample",
+      "parent": "Task",
+      "child": "Sample",
+      "cardinality": "1:N",
+      "parent_participation": "total",
+      "child_participation": "partial",
+      "identifying": false,
+      "fk": {
+        "table": "Sample",
+        "columns": [
+          "task_id"
+        ],
+        "ref_table": "Task",
+        "ref_columns": [
+          "task_id"
+        ]
+      }
+    }
+  ],
+  "data": {
+    "Supplier": [
+      {
+        "supplier_id": 1,
+        "city": "Granite",
+        "quantity": 313
+      },
+      {
+        "supplier_id": 2,
+        "city": "Granite",
+        "quantity": 444
+      },
+      {
+        "supplier_id": 3,
+        "city": "Liberty",
+        "quantity": 212
+      },
+      {
+        "supplier_id": 4,
+        "city": "Willow",
+        "quantity": 197
+      },
+      {
+        "supplier_id": 5,
+        "city": "Oak",
+        "quantity": 415
+      },
+      {
+        "supplier_id": 6,
+        "city": "Pioneer",
+        "quantity": 168
+      }
+    ],
+    "Vehicle": [
+      {
+        "vehicle_id": 1,
+        "supplier_id": 2,
+        "rating": 67,
+        "score": 289.33,
+        "start_date": "2021-12-19"
+      },
+      {
+        "vehicle_id": 2,
+        "supplier_id": 2,
+        "rating": 203,
+        "score": 976.13,
+        "start_date": "2024-07-25"
+      },
+      {
+        "vehicle_id": 3,
+        "supplier_id": 1,
+        "rating": 497,
+        "score": 799.24,
+        "start_date": "2022-04-01"
+      },
+      {
+        "vehicle_id": 4,
+        "supplier_id": 6,
+        "rating": 90,
+        "score": 519.35,
+        "start_date": "2022-08-08"
+      },
+      {
+        "vehicle_id": 5,
+        "supplier_id": 4,
+        "rating": 86,
+        "score": 717.48,
+        "start_date": "2022-08-27"
+      },
+      {
+        "vehicle_id": 6,
+        "supplier_id": 3,
+        "rating": 442,
+        "score": 225.49,
+        "start_date": "2024-03-15"
+      },
+      {
+        "vehicle_id": 7,
+        "supplier_id": 2,
+        "rating": 103,
+        "score": 157.75,
+        "start_date": "2019-05-28"
+      }
+    ],
+    "Task": [
+      {
+        "task_id": 1,
+        "vehicle_id": 7,
+        "start_date": "2024-03-22",
+        "capacity": 250
+      },
+      {
+        "task_id": 2,
+        "vehicle_id": 1,
+        "start_date": "2021-01-09",
+        "capacity": 324
+      },
+      {
+        "task_id": 3,
+        "vehicle_id": 7,
+        "start_date": "2018-11-28",
+        "capacity": 141
+      },
+      {
+        "task_id": 4,
+        "vehicle_id": 6,
+        "start_date": "2017-10-19",
+        "capacity": 323
+      },
+      {
+        "task_id": 5,
+        "vehicle_id": 4,
+        "start_date": "2016-12-05",
+        "capacity": 112
+      },
+      {
+        "task_id": 6,
+        "vehicle_id": 4,
+        "start_date": "2023-04-10",
+        "capacity": 54
+      },
+      {
+        "task_id": 7,
+        "vehicle_id": 6,
+        "start_date": "2024-12-14",
+        "capacity": 176
+      }
+    ],
+    "Sample": [
+      {
+        "sample_id": 1,
+        "task_id": 7,
+        "capacity": 103,
+        "weight": 841.32,
+        "category": "North"
+      },
+      {
+        "sample_id": 2,
+        "task_id": 7,
+        "capacity": 119,
+        "weight": 353.84,
+        "category": "Aurora"
+      },
+      {
+        "sample_id": 3,
+        "task_id": 1,
+        "capacity": 226,
+        "weight": 420.66,
+        "category": "Oak"
+      },
+      {
+        "sample_id": 4,
+        "task_id": 3,
+        "capacity": 465,
+        "weight": 625.49,
+        "category": "Oak"
+      },
+      {
+        "sample_id": 5,
+        "task_id": 5,
+        "capacity": 284,
+        "weight": 175.23,
+        "category": "Maple"
+      },
+      {
+        "sample_id": 6,
+        "task_id": 6,
+        "capacity": 308,
+        "weight": 702.75,
+        "category": "Willow"
+      },
+      {
+        "sample_id": 7,
+        "task_id": 4,
+        "capacity": 186,
+        "weight": 337.65,
+        "category": "Summit"
+      },
+      {
+        "sample_id": 8,
+        "task_id": 2,
+        "capacity": 457,
+        "weight": 658.66,
+        "category": "Lincoln"
+      }
+    ],
+    "SupplierItem": [
+      {
+        "supplier_id": 1,
+        "item_no": "A",
+        "note": "North",
+        "amount": 198.33
+      },
+      {
+        "supplier_id": 2,
+        "item_no": "A",
+        "note": "Prairie",
+        "amount": 760.17
+      },
+      {
+        "supplier_id": 3,
+        "item_no": "A",
+        "note": "Valley",
+        "amount": 594.2
+      },
+      {
+        "supplier_id": 3,
+        "item_no": "B",
+        "note": "Harbor",
+        "amount": 242.36
+      },
+      {
+        "supplier_id": 4,
+        "item_no": "A",
+        "note": "Prairie",
+        "amount": 975.57
+      },
+      {
+        "supplier_id": 4,
+        "item_no": "B",
+        "note": "Granite",
+        "amount": 741.92
+      },
+      {
+        "supplier_id": 5,
+        "item_no": "A",
+        "note": "Prairie",
+        "amount": 770.19
+      },
+      {
+        "supplier_id": 5,
+        "item_no": "B",
+        "note": "Union",
+        "amount": 738.63
+      },
+      {
+        "supplier_id": 6,
+        "item_no": "A",
+        "note": "Pioneer",
+        "amount": 373.81
+      },
+      {
+        "supplier_id": 6,
+        "item_no": "B",
+        "note": "Summit",
+        "amount": 996.48
+      },
+      {
+        "supplier_id": 6,
+        "item_no": "C",
+        "note": "Aurora",
+        "amount": 740.0
+      }
+    ]
+  }
+}

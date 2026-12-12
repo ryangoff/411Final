@@ -1,0 +1,969 @@
+{
+  "name": "public_chinook",
+  "entities": {
+    "Artist": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "artist_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "name": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "artist_id"
+      ]
+    },
+    "Album": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "album_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "title": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "artist_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "album_id"
+      ]
+    },
+    "MediaType": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "media_type_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "name": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "media_type_id"
+      ]
+    },
+    "Genre": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "genre_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "name": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "genre_id"
+      ]
+    },
+    "Track": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "track_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "name": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "composer": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "milliseconds": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "unit_price": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "album_id": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "media_type_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "genre_id": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "track_id"
+      ]
+    },
+    "Playlist": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "playlist_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "name": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "playlist_id"
+      ]
+    },
+    "PlaylistTrack": {
+      "weak": false,
+      "associative": true,
+      "attributes": {
+        "playlist_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "track_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "playlist_id",
+        "track_id"
+      ]
+    },
+    "Employee": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "employee_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "last_name": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "first_name": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "title": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "hire_date": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "reports_to_employee_id": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "employee_id"
+      ]
+    },
+    "Customer": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "customer_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "first_name": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "last_name": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "email": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "country": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "employee_id": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "customer_id"
+      ]
+    },
+    "Invoice": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "invoice_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "invoice_date": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "total": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "customer_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "invoice_id"
+      ]
+    },
+    "InvoiceLine": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "invoice_line_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "unit_price": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "quantity": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "invoice_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "track_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "invoice_line_id"
+      ]
+    }
+  },
+  "relationships": [
+    {
+      "name": "playlist_track_playlist",
+      "parent": "Playlist",
+      "child": "PlaylistTrack",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "PlaylistTrack",
+        "columns": [
+          "playlist_id"
+        ],
+        "ref_table": "Playlist",
+        "ref_columns": [
+          "playlist_id"
+        ]
+      }
+    },
+    {
+      "name": "playlist_track_track",
+      "parent": "Track",
+      "child": "PlaylistTrack",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "PlaylistTrack",
+        "columns": [
+          "track_id"
+        ],
+        "ref_table": "Track",
+        "ref_columns": [
+          "track_id"
+        ]
+      }
+    },
+    {
+      "name": "artist_album",
+      "parent": "Artist",
+      "child": "Album",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Album",
+        "columns": [
+          "artist_id"
+        ],
+        "ref_table": "Artist",
+        "ref_columns": [
+          "artist_id"
+        ]
+      }
+    },
+    {
+      "name": "album_track",
+      "parent": "Album",
+      "child": "Track",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "partial",
+      "identifying": false,
+      "fk": {
+        "table": "Track",
+        "columns": [
+          "album_id"
+        ],
+        "ref_table": "Album",
+        "ref_columns": [
+          "album_id"
+        ]
+      }
+    },
+    {
+      "name": "track_media",
+      "parent": "MediaType",
+      "child": "Track",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Track",
+        "columns": [
+          "media_type_id"
+        ],
+        "ref_table": "MediaType",
+        "ref_columns": [
+          "media_type_id"
+        ]
+      }
+    },
+    {
+      "name": "track_genre",
+      "parent": "Genre",
+      "child": "Track",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "partial",
+      "identifying": false,
+      "fk": {
+        "table": "Track",
+        "columns": [
+          "genre_id"
+        ],
+        "ref_table": "Genre",
+        "ref_columns": [
+          "genre_id"
+        ]
+      }
+    },
+    {
+      "name": "reports_to",
+      "parent": "Employee",
+      "child": "Employee",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "partial",
+      "identifying": false,
+      "fk": {
+        "table": "Employee",
+        "columns": [
+          "reports_to_employee_id"
+        ],
+        "ref_table": "Employee",
+        "ref_columns": [
+          "employee_id"
+        ]
+      }
+    },
+    {
+      "name": "support_rep",
+      "parent": "Employee",
+      "child": "Customer",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "partial",
+      "identifying": false,
+      "fk": {
+        "table": "Customer",
+        "columns": [
+          "employee_id"
+        ],
+        "ref_table": "Employee",
+        "ref_columns": [
+          "employee_id"
+        ]
+      }
+    },
+    {
+      "name": "billed",
+      "parent": "Customer",
+      "child": "Invoice",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Invoice",
+        "columns": [
+          "customer_id"
+        ],
+        "ref_table": "Customer",
+        "ref_columns": [
+          "customer_id"
+        ]
+      }
+    },
+    {
+      "name": "invoice_line",
+      "parent": "Invoice",
+      "child": "InvoiceLine",
+      "cardinality": "1:N",
+      "parent_participation": "total",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "InvoiceLine",
+        "columns": [
+          "invoice_id"
+        ],
+        "ref_table": "Invoice",
+        "ref_columns": [
+          "invoice_id"
+        ]
+      }
+    },
+    {
+      "name": "line_track",
+      "parent": "Track",
+      "child": "InvoiceLine",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "InvoiceLine",
+        "columns": [
+          "track_id"
+        ],
+        "ref_table": "Track",
+        "ref_columns": [
+          "track_id"
+        ]
+      }
+    }
+  ],
+  "data": {
+    "Artist": [
+      {
+        "artist_id": 1,
+        "name": "Farid Lopez"
+      },
+      {
+        "artist_id": 2,
+        "name": "Uma Ali"
+      },
+      {
+        "artist_id": 3,
+        "name": "Quinn Olsen"
+      },
+      {
+        "artist_id": 4,
+        "name": "Grace Nguyen"
+      },
+      {
+        "artist_id": 5,
+        "name": "Rosa Patel"
+      },
+      {
+        "artist_id": 6,
+        "name": "Tara Brown"
+      }
+    ],
+    "Album": [
+      {
+        "album_id": 1,
+        "artist_id": 5,
+        "title": "Union Center"
+      },
+      {
+        "album_id": 2,
+        "artist_id": 5,
+        "title": "Liberty Center"
+      },
+      {
+        "album_id": 3,
+        "artist_id": 5,
+        "title": "Aurora Studio"
+      },
+      {
+        "album_id": 4,
+        "artist_id": 6,
+        "title": "Summit Center"
+      },
+      {
+        "album_id": 5,
+        "artist_id": 1,
+        "title": "Summit Depot"
+      },
+      {
+        "album_id": 6,
+        "artist_id": 6,
+        "title": "River Point"
+      }
+    ],
+    "MediaType": [
+      {
+        "media_type_id": 1,
+        "name": "Farid Patel"
+      },
+      {
+        "media_type_id": 2,
+        "name": "Tara Olsen"
+      },
+      {
+        "media_type_id": 3,
+        "name": "Maya Kim"
+      },
+      {
+        "media_type_id": 4,
+        "name": "Farid Chen"
+      },
+      {
+        "media_type_id": 5,
+        "name": "Chloe Nguyen"
+      },
+      {
+        "media_type_id": 6,
+        "name": "Dev Brown"
+      },
+      {
+        "media_type_id": 7,
+        "name": "Elena Nguyen"
+      }
+    ],
+    "Genre": [
+      {
+        "genre_id": 1,
+        "name": "Uma Ali"
+      },
+      {
+        "genre_id": 2,
+        "name": "Tara Chen"
+      },
+      {
+        "genre_id": 3,
+        "name": "Quinn Garcia"
+      },
+      {
+        "genre_id": 4,
+        "name": "Grace Chen"
+      },
+      {
+        "genre_id": 5,
+        "name": "Jamal Smith"
+      },
+      {
+        "genre_id": 6,
+        "name": "Maya Patel"
+      },
+      {
+        "genre_id": 7,
+        "name": "Dev Smith"
+      },
+      {
+        "genre_id": 8,
+        "name": "Tara Brown"
+      }
+    ],
+    "Track": [
+      {
+        "track_id": 1,
+        "album_id": 4,
+        "media_type_id": 3,
+        "genre_id": 2,
+        "name": "Yusuf Kim",
+        "composer": "Pioneer",
+        "milliseconds": 496,
+        "unit_price": 906.84
+      },
+      {
+        "track_id": 2,
+        "album_id": 1,
+        "media_type_id": 1,
+        "genre_id": null,
+        "name": "Liam Patel",
+        "composer": "Pioneer",
+        "milliseconds": 165,
+        "unit_price": 666.57
+      },
+      {
+        "track_id": 3,
+        "album_id": null,
+        "media_type_id": 5,
+        "genre_id": 3,
+        "name": "Uma Patel",
+        "composer": "Granite",
+        "milliseconds": 471,
+        "unit_price": 401.44
+      },
+      {
+        "track_id": 4,
+        "album_id": 2,
+        "media_type_id": 3,
+        "genre_id": 8,
+        "name": "Uma Smith",
+        "composer": "Liberty",
+        "milliseconds": 380,
+        "unit_price": 322.51
+      },
+      {
+        "track_id": 5,
+        "album_id": 1,
+        "media_type_id": 3,
+        "genre_id": null,
+        "name": "Ines Olsen",
+        "composer": "Union",
+        "milliseconds": 278,
+        "unit_price": 917.64
+      },
+      {
+        "track_id": 6,
+        "album_id": null,
+        "media_type_id": 3,
+        "genre_id": null,
+        "name": "Sam Garcia",
+        "composer": "Granite",
+        "milliseconds": 74,
+        "unit_price": 997.41
+      },
+      {
+        "track_id": 7,
+        "album_id": 2,
+        "media_type_id": 2,
+        "genre_id": 5,
+        "name": "Hiro Smith",
+        "composer": "Granite",
+        "milliseconds": 91,
+        "unit_price": 784.51
+      },
+      {
+        "track_id": 8,
+        "album_id": 5,
+        "media_type_id": 2,
+        "genre_id": null,
+        "name": "Elena Brown",
+        "composer": "Delta",
+        "milliseconds": 222,
+        "unit_price": 879.79
+      }
+    ],
+    "Playlist": [
+      {
+        "playlist_id": 1,
+        "name": "Elena Nguyen"
+      },
+      {
+        "playlist_id": 2,
+        "name": "Liam Garcia"
+      },
+      {
+        "playlist_id": 3,
+        "name": "Yusuf Lopez"
+      },
+      {
+        "playlist_id": 4,
+        "name": "Ava Patel"
+      },
+      {
+        "playlist_id": 5,
+        "name": "Grace Brown"
+      },
+      {
+        "playlist_id": 6,
+        "name": "Sam Garcia"
+      }
+    ],
+    "PlaylistTrack": [
+      {
+        "playlist_id": 1,
+        "track_id": 2
+      },
+      {
+        "playlist_id": 1,
+        "track_id": 3
+      },
+      {
+        "playlist_id": 2,
+        "track_id": 1
+      },
+      {
+        "playlist_id": 2,
+        "track_id": 4
+      },
+      {
+        "playlist_id": 2,
+        "track_id": 6
+      },
+      {
+        "playlist_id": 3,
+        "track_id": 2
+      },
+      {
+        "playlist_id": 3,
+        "track_id": 5
+      },
+      {
+        "playlist_id": 3,
+        "track_id": 6
+      },
+      {
+        "playlist_id": 3,
+        "track_id": 7
+      },
+      {
+        "playlist_id": 5,
+        "track_id": 3
+      },
+      {
+        "playlist_id": 5,
+        "track_id": 5
+      },
+      {
+        "playlist_id": 5,
+        "track_id": 6
+      },
+      {
+        "playlist_id": 5,
+        "track_id": 8
+      },
+      {
+        "playlist_id": 6,
+        "track_id": 6
+      }
+    ],
+    "Employee": [
+      {
+        "employee_id": 1,
+        "reports_to_employee_id": 2,
+        "last_name": "Yusuf Patel",
+        "first_name": "Ava Ali",
+        "title": "Granite Point",
+        "hire_date": "2015-07-22"
+      },
+      {
+        "employee_id": 2,
+        "reports_to_employee_id": null,
+        "last_name": "Tara Brown",
+        "first_name": "Ben Garcia",
+        "title": "Aurora Center",
+        "hire_date": "2017-10-18"
+      },
+      {
+        "employee_id": 3,
+        "reports_to_employee_id": 5,
+        "last_name": "Grace Garcia",
+        "first_name": "Ava Chen",
+        "title": "Summit Point",
+        "hire_date": "2015-02-17"
+      },
+      {
+        "employee_id": 4,
+        "reports_to_employee_id": 2,
+        "last_name": "Sam Chen",
+        "first_name": "Grace Olsen",
+        "title": "Granite Tower",
+        "hire_date": "2021-09-24"
+      },
+      {
+        "employee_id": 5,
+        "reports_to_employee_id": 2,
+        "last_name": "Liam Garcia",
+        "first_name": "Ben Ali",
+        "title": "Cedar Center",
+        "hire_date": "2021-06-26"
+      }
+    ],
+    "Customer": [
+      {
+        "customer_id": 1,
+        "employee_id": 1,
+        "first_name": "Liam Brown",
+        "last_name": "Grace Lopez",
+        "email": "ben.olsen0@example.edu",
+        "country": "Prairie"
+      },
+      {
+        "customer_id": 2,
+        "employee_id": 3,
+        "first_name": "Quinn Kim",
+        "last_name": "Dev Smith",
+        "email": "tara.brown1@example.edu",
+        "country": "Granite"
+      },
+      {
+        "customer_id": 3,
+        "employee_id": 4,
+        "first_name": "Grace Chen",
+        "last_name": "Sam Patel",
+        "email": "wen.chen2@example.edu",
+        "country": "Liberty"
+      },
+      {
+        "customer_id": 4,
+        "employee_id": 3,
+        "first_name": "Chloe Patel",
+        "last_name": "Uma Smith",
+        "email": "ines.smith3@example.edu",
+        "country": "North"
+      },
+      {
+        "customer_id": 5,
+        "employee_id": null,
+        "first_name": "Ben Patel",
+        "last_name": "Rosa Smith",
+        "email": "chloe.brown4@example.edu",
+        "country": "Valley"
+      }
+    ],
+    "Invoice": [
+      {
+        "invoice_id": 1,
+        "customer_id": 4,
+        "invoice_date": "2016-11-22",
+        "total": 206.99
+      },
+      {
+        "invoice_id": 2,
+        "customer_id": 4,
+        "invoice_date": "2016-05-06",
+        "total": 281.57
+      },
+      {
+        "invoice_id": 3,
+        "customer_id": 2,
+        "invoice_date": "2022-10-09",
+        "total": 376.11
+      },
+      {
+        "invoice_id": 4,
+        "customer_id": 4,
+        "invoice_date": "2017-05-11",
+        "total": 670.01
+      },
+      {
+        "invoice_id": 5,
+        "customer_id": 4,
+        "invoice_date": "2018-12-14",
+        "total": 129.45
+      }
+    ],
+    "InvoiceLine": [
+      {
+        "invoice_line_id": 1,
+        "invoice_id": 3,
+        "track_id": 6,
+        "unit_price": 480.39,
+        "quantity": 120
+      },
+      {
+        "invoice_line_id": 2,
+        "invoice_id": 1,
+        "track_id": 7,
+        "unit_price": 187.18,
+        "quantity": 308
+      },
+      {
+        "invoice_line_id": 3,
+        "invoice_id": 4,
+        "track_id": 5,
+        "unit_price": 630.32,
+        "quantity": 447
+      },
+      {
+        "invoice_line_id": 4,
+        "invoice_id": 2,
+        "track_id": 3,
+        "unit_price": 599.17,
+        "quantity": 445
+      },
+      {
+        "invoice_line_id": 5,
+        "invoice_id": 5,
+        "track_id": 5,
+        "unit_price": 189.28,
+        "quantity": 202
+      }
+    ]
+  }
+}

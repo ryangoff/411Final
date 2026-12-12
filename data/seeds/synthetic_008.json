@@ -1,0 +1,693 @@
+{
+  "name": "synthetic_008",
+  "entities": {
+    "Venue": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "venue_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "rating": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "weight": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "category": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "venue_id"
+      ]
+    },
+    "Doctor": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "doctor_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "title": {
+          "type": "str",
+          "nullable": true,
+          "unique": true
+        },
+        "start_date": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "duration": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "venue_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "doctor_id"
+      ]
+    },
+    "Policy": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "policy_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "rating": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "start_date": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "doctor_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "policy_id"
+      ]
+    },
+    "Shipment": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "shipment_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "weight": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "rating": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "created_on": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "policy_id": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "shipment_id"
+      ]
+    },
+    "Artist": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "artist_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        },
+        "weight": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "created_on": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "shipment_id": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "artist_code"
+      ]
+    },
+    "Asset": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "asset_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "price": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "created_on": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "doctor_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "asset_id"
+      ]
+    },
+    "Plot": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "plot_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "title": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "due_date": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "score": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "asset_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "plot_id"
+      ]
+    },
+    "PolicyItem": {
+      "weak": true,
+      "associative": false,
+      "attributes": {
+        "item_no": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "note": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "amount": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "policy_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "policy_id",
+        "item_no"
+      ]
+    }
+  },
+  "relationships": [
+    {
+      "name": "has_policy_item",
+      "parent": "Policy",
+      "child": "PolicyItem",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": true,
+      "fk": {
+        "table": "PolicyItem",
+        "columns": [
+          "policy_id"
+        ],
+        "ref_table": "Policy",
+        "ref_columns": [
+          "policy_id"
+        ]
+      }
+    },
+    {
+      "name": "venue_doctor",
+      "parent": "Venue",
+      "child": "Doctor",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Doctor",
+        "columns": [
+          "venue_id"
+        ],
+        "ref_table": "Venue",
+        "ref_columns": [
+          "venue_id"
+        ]
+      }
+    },
+    {
+      "name": "doctor_policy",
+      "parent": "Doctor",
+      "child": "Policy",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Policy",
+        "columns": [
+          "doctor_id"
+        ],
+        "ref_table": "Doctor",
+        "ref_columns": [
+          "doctor_id"
+        ]
+      }
+    },
+    {
+      "name": "policy_shipment",
+      "parent": "Policy",
+      "child": "Shipment",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "partial",
+      "identifying": false,
+      "fk": {
+        "table": "Shipment",
+        "columns": [
+          "policy_id"
+        ],
+        "ref_table": "Policy",
+        "ref_columns": [
+          "policy_id"
+        ]
+      }
+    },
+    {
+      "name": "shipment_artist",
+      "parent": "Shipment",
+      "child": "Artist",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "partial",
+      "identifying": false,
+      "fk": {
+        "table": "Artist",
+        "columns": [
+          "shipment_id"
+        ],
+        "ref_table": "Shipment",
+        "ref_columns": [
+          "shipment_id"
+        ]
+      }
+    },
+    {
+      "name": "doctor_asset",
+      "parent": "Doctor",
+      "child": "Asset",
+      "cardinality": "1:N",
+      "parent_participation": "total",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Asset",
+        "columns": [
+          "doctor_id"
+        ],
+        "ref_table": "Doctor",
+        "ref_columns": [
+          "doctor_id"
+        ]
+      }
+    },
+    {
+      "name": "asset_plot",
+      "parent": "Asset",
+      "child": "Plot",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Plot",
+        "columns": [
+          "asset_id"
+        ],
+        "ref_table": "Asset",
+        "ref_columns": [
+          "asset_id"
+        ]
+      }
+    }
+  ],
+  "data": {
+    "Venue": [
+      {
+        "venue_id": 1,
+        "rating": 36,
+        "weight": 520.86,
+        "category": "Valley"
+      },
+      {
+        "venue_id": 2,
+        "rating": 260,
+        "weight": 814.91,
+        "category": "North"
+      },
+      {
+        "venue_id": 3,
+        "rating": 82,
+        "weight": 459.01,
+        "category": "Liberty"
+      },
+      {
+        "venue_id": 4,
+        "rating": 176,
+        "weight": 153.45,
+        "category": "Delta"
+      },
+      {
+        "venue_id": 5,
+        "rating": 18,
+        "weight": 788.48,
+        "category": "Central"
+      },
+      {
+        "venue_id": 6,
+        "rating": 173,
+        "weight": 77.28,
+        "category": "Maple"
+      }
+    ],
+    "Doctor": [
+      {
+        "doctor_id": 1,
+        "venue_id": 6,
+        "title": "Lincoln Hall-1",
+        "start_date": "2019-11-20",
+        "duration": 43
+      },
+      {
+        "doctor_id": 2,
+        "venue_id": 5,
+        "title": "Granite Tower-2",
+        "start_date": "2026-04-17",
+        "duration": 377
+      },
+      {
+        "doctor_id": 3,
+        "venue_id": 4,
+        "title": "Central Tower-3",
+        "start_date": "2025-07-24",
+        "duration": 147
+      },
+      {
+        "doctor_id": 4,
+        "venue_id": 2,
+        "title": "Willow Studio-4",
+        "start_date": "2017-08-14",
+        "duration": 375
+      }
+    ],
+    "Policy": [
+      {
+        "policy_id": 1,
+        "doctor_id": 3,
+        "rating": 344,
+        "start_date": "2026-11-24"
+      },
+      {
+        "policy_id": 2,
+        "doctor_id": 4,
+        "rating": 411,
+        "start_date": "2024-07-13"
+      },
+      {
+        "policy_id": 3,
+        "doctor_id": 4,
+        "rating": 497,
+        "start_date": "2026-07-28"
+      },
+      {
+        "policy_id": 4,
+        "doctor_id": 1,
+        "rating": 303,
+        "start_date": "2020-04-11"
+      }
+    ],
+    "Shipment": [
+      {
+        "shipment_id": 1,
+        "policy_id": 4,
+        "weight": 195.53,
+        "rating": 258,
+        "created_on": "2017-01-07"
+      },
+      {
+        "shipment_id": 2,
+        "policy_id": null,
+        "weight": 240.82,
+        "rating": 24,
+        "created_on": "2018-11-01"
+      },
+      {
+        "shipment_id": 3,
+        "policy_id": 1,
+        "weight": 868.49,
+        "rating": 28,
+        "created_on": "2015-07-24"
+      },
+      {
+        "shipment_id": 4,
+        "policy_id": 2,
+        "weight": 133.81,
+        "rating": 328,
+        "created_on": "2024-01-06"
+      },
+      {
+        "shipment_id": 5,
+        "policy_id": 1,
+        "weight": 804.52,
+        "rating": 384,
+        "created_on": "2024-01-04"
+      }
+    ],
+    "Artist": [
+      {
+        "artist_code": "A-01",
+        "shipment_id": 3,
+        "weight": 643.94,
+        "created_on": "2018-04-19"
+      },
+      {
+        "artist_code": "A-02",
+        "shipment_id": 2,
+        "weight": 989.6,
+        "created_on": "2016-04-13"
+      },
+      {
+        "artist_code": "A-03",
+        "shipment_id": 4,
+        "weight": 238.97,
+        "created_on": "2015-12-26"
+      },
+      {
+        "artist_code": "A-04",
+        "shipment_id": 1,
+        "weight": 203.93,
+        "created_on": "2026-06-19"
+      },
+      {
+        "artist_code": "A-05",
+        "shipment_id": null,
+        "weight": 467.93,
+        "created_on": "2017-06-04"
+      }
+    ],
+    "Asset": [
+      {
+        "asset_id": 1,
+        "doctor_id": 4,
+        "price": 564.02,
+        "created_on": "2015-03-06"
+      },
+      {
+        "asset_id": 2,
+        "doctor_id": 4,
+        "price": 589.14,
+        "created_on": "2022-10-27"
+      },
+      {
+        "asset_id": 3,
+        "doctor_id": 3,
+        "price": 972.17,
+        "created_on": "2016-05-28"
+      },
+      {
+        "asset_id": 4,
+        "doctor_id": 2,
+        "price": 345.05,
+        "created_on": "2017-10-04"
+      },
+      {
+        "asset_id": 5,
+        "doctor_id": 1,
+        "price": 702.65,
+        "created_on": "2020-12-25"
+      }
+    ],
+    "Plot": [
+      {
+        "plot_id": 1,
+        "asset_id": 2,
+        "title": "Union House",
+        "due_date": "2026-12-08",
+        "score": 180.35
+      },
+      {
+        "plot_id": 2,
+        "asset_id": 3,
+        "title": "Lincoln Studio",
+        "due_date": "2016-07-13",
+        "score": 557.53
+      },
+      {
+        "plot_id": 3,
+        "asset_id": 5,
+        "title": "Cedar Center",
+        "due_date": "2018-01-17",
+        "score": 645.28
+      },
+      {
+        "plot_id": 4,
+        "asset_id": 4,
+        "title": "Lincoln Lab",
+        "due_date": "2023-04-03",
+        "score": 907.66
+      },
+      {
+        "plot_id": 5,
+        "asset_id": 5,
+        "title": "Liberty Center",
+        "due_date": "2019-07-07",
+        "score": 676.71
+      },
+      {
+        "plot_id": 6,
+        "asset_id": 4,
+        "title": "Granite Center",
+        "due_date": "2022-04-11",
+        "score": 378.43
+      },
+      {
+        "plot_id": 7,
+        "asset_id": 1,
+        "title": "Granite Tower",
+        "due_date": "2023-01-02",
+        "score": 64.69
+      },
+      {
+        "plot_id": 8,
+        "asset_id": 1,
+        "title": "Granite Annex",
+        "due_date": "2020-11-25",
+        "score": 129.27
+      }
+    ],
+    "PolicyItem": [
+      {
+        "policy_id": 1,
+        "item_no": 1,
+        "note": "Harbor",
+        "amount": 69.96
+      },
+      {
+        "policy_id": 1,
+        "item_no": 2,
+        "note": "Central",
+        "amount": 372.1
+      },
+      {
+        "policy_id": 2,
+        "item_no": 1,
+        "note": "Aurora",
+        "amount": 602.3
+      },
+      {
+        "policy_id": 3,
+        "item_no": 1,
+        "note": "Willow",
+        "amount": 56.92
+      },
+      {
+        "policy_id": 3,
+        "item_no": 2,
+        "note": "Maple",
+        "amount": 81.03
+      },
+      {
+        "policy_id": 4,
+        "item_no": 1,
+        "note": "Willow",
+        "amount": 978.04
+      },
+      {
+        "policy_id": 4,
+        "item_no": 2,
+        "note": "Oak",
+        "amount": 631.98
+      },
+      {
+        "policy_id": 4,
+        "item_no": 3,
+        "note": "Liberty",
+        "amount": 222.95
+      }
+    ]
+  }
+}

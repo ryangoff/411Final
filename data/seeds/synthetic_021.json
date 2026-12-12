@@ -1,0 +1,505 @@
+{
+  "name": "synthetic_021",
+  "entities": {
+    "Driver": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "driver_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "phone": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "quantity": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "driver_id"
+      ]
+    },
+    "Vendor": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "vendor_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "due_date": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "rating": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "cost": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "driver_id": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "vendor_id"
+      ]
+    },
+    "Sponsor": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "sponsor_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "cost": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "priority": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "due_date": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "driver_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "sponsor_id"
+      ]
+    },
+    "Event": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "event_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        },
+        "priority": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "score": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "driver_id": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "event_code"
+      ]
+    },
+    "Team": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "team_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "due_date": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "score": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "rating": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "driver_id": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "team_id"
+      ]
+    },
+    "SponsorItem": {
+      "weak": true,
+      "associative": false,
+      "attributes": {
+        "item_no": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "note": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "amount": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "sponsor_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "sponsor_id",
+        "item_no"
+      ]
+    }
+  },
+  "relationships": [
+    {
+      "name": "has_sponsor_item",
+      "parent": "Sponsor",
+      "child": "SponsorItem",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": true,
+      "fk": {
+        "table": "SponsorItem",
+        "columns": [
+          "sponsor_id"
+        ],
+        "ref_table": "Sponsor",
+        "ref_columns": [
+          "sponsor_id"
+        ]
+      }
+    },
+    {
+      "name": "driver_vendor",
+      "parent": "Driver",
+      "child": "Vendor",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "partial",
+      "identifying": false,
+      "fk": {
+        "table": "Vendor",
+        "columns": [
+          "driver_id"
+        ],
+        "ref_table": "Driver",
+        "ref_columns": [
+          "driver_id"
+        ]
+      }
+    },
+    {
+      "name": "driver_sponsor",
+      "parent": "Driver",
+      "child": "Sponsor",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Sponsor",
+        "columns": [
+          "driver_id"
+        ],
+        "ref_table": "Driver",
+        "ref_columns": [
+          "driver_id"
+        ]
+      }
+    },
+    {
+      "name": "driver_event",
+      "parent": "Driver",
+      "child": "Event",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "partial",
+      "identifying": false,
+      "fk": {
+        "table": "Event",
+        "columns": [
+          "driver_id"
+        ],
+        "ref_table": "Driver",
+        "ref_columns": [
+          "driver_id"
+        ]
+      }
+    },
+    {
+      "name": "driver_team",
+      "parent": "Driver",
+      "child": "Team",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "partial",
+      "identifying": false,
+      "fk": {
+        "table": "Team",
+        "columns": [
+          "driver_id"
+        ],
+        "ref_table": "Driver",
+        "ref_columns": [
+          "driver_id"
+        ]
+      }
+    }
+  ],
+  "data": {
+    "Driver": [
+      {
+        "driver_id": 1,
+        "phone": "402-555-9606",
+        "quantity": 8
+      },
+      {
+        "driver_id": 2,
+        "phone": "402-555-7169",
+        "quantity": 211
+      },
+      {
+        "driver_id": 3,
+        "phone": "402-555-3065",
+        "quantity": 203
+      },
+      {
+        "driver_id": 4,
+        "phone": "402-555-7190",
+        "quantity": 63
+      },
+      {
+        "driver_id": 5,
+        "phone": "402-555-5764",
+        "quantity": 42
+      },
+      {
+        "driver_id": 6,
+        "phone": "402-555-9179",
+        "quantity": 232
+      },
+      {
+        "driver_id": 7,
+        "phone": "402-555-4077",
+        "quantity": 370
+      }
+    ],
+    "Vendor": [
+      {
+        "vendor_id": 1,
+        "driver_id": null,
+        "due_date": "2024-03-14",
+        "rating": 281,
+        "cost": 790.92
+      },
+      {
+        "vendor_id": 2,
+        "driver_id": 5,
+        "due_date": "2026-04-21",
+        "rating": 224,
+        "cost": 414.62
+      },
+      {
+        "vendor_id": 3,
+        "driver_id": null,
+        "due_date": "2021-08-08",
+        "rating": 212,
+        "cost": 146.14
+      },
+      {
+        "vendor_id": 4,
+        "driver_id": 2,
+        "due_date": "2021-04-01",
+        "rating": 380,
+        "cost": 445.31
+      }
+    ],
+    "Sponsor": [
+      {
+        "sponsor_id": 1,
+        "driver_id": 1,
+        "cost": 433.59,
+        "priority": 149,
+        "due_date": "2021-05-18"
+      },
+      {
+        "sponsor_id": 2,
+        "driver_id": 6,
+        "cost": 108.52,
+        "priority": 151,
+        "due_date": "2019-03-13"
+      },
+      {
+        "sponsor_id": 3,
+        "driver_id": 1,
+        "cost": 480.11,
+        "priority": 103,
+        "due_date": "2026-10-20"
+      },
+      {
+        "sponsor_id": 4,
+        "driver_id": 6,
+        "cost": 462.67,
+        "priority": 60,
+        "due_date": "2021-10-27"
+      }
+    ],
+    "Event": [
+      {
+        "event_code": "E-01",
+        "driver_id": 5,
+        "priority": 311,
+        "score": 875.13
+      },
+      {
+        "event_code": "E-02",
+        "driver_id": 1,
+        "priority": 264,
+        "score": 882.0
+      },
+      {
+        "event_code": "E-03",
+        "driver_id": 4,
+        "priority": 228,
+        "score": 924.02
+      },
+      {
+        "event_code": "E-04",
+        "driver_id": 3,
+        "priority": 79,
+        "score": 690.89
+      }
+    ],
+    "Team": [
+      {
+        "team_id": 1,
+        "driver_id": 6,
+        "due_date": "2017-06-13",
+        "score": 676.42,
+        "rating": 216
+      },
+      {
+        "team_id": 2,
+        "driver_id": 6,
+        "due_date": "2021-10-20",
+        "score": 365.79,
+        "rating": 359
+      },
+      {
+        "team_id": 3,
+        "driver_id": null,
+        "due_date": "2019-12-21",
+        "score": 840.2,
+        "rating": 130
+      },
+      {
+        "team_id": 4,
+        "driver_id": 7,
+        "due_date": "2017-02-18",
+        "score": 758.3,
+        "rating": 410
+      },
+      {
+        "team_id": 5,
+        "driver_id": null,
+        "due_date": "2025-10-23",
+        "score": 318.48,
+        "rating": 469
+      }
+    ],
+    "SponsorItem": [
+      {
+        "sponsor_id": 1,
+        "item_no": 1,
+        "note": "Summit",
+        "amount": 383.89
+      },
+      {
+        "sponsor_id": 2,
+        "item_no": 1,
+        "note": "River",
+        "amount": 907.14
+      },
+      {
+        "sponsor_id": 2,
+        "item_no": 2,
+        "note": "Liberty",
+        "amount": 865.95
+      },
+      {
+        "sponsor_id": 2,
+        "item_no": 3,
+        "note": "Cedar",
+        "amount": 360.1
+      },
+      {
+        "sponsor_id": 3,
+        "item_no": 1,
+        "note": "Prairie",
+        "amount": 647.77
+      },
+      {
+        "sponsor_id": 3,
+        "item_no": 2,
+        "note": "Delta",
+        "amount": 24.84
+      },
+      {
+        "sponsor_id": 3,
+        "item_no": 3,
+        "note": "Cedar",
+        "amount": 465.68
+      },
+      {
+        "sponsor_id": 4,
+        "item_no": 1,
+        "note": "Maple",
+        "amount": 217.11
+      },
+      {
+        "sponsor_id": 4,
+        "item_no": 2,
+        "note": "Pioneer",
+        "amount": 805.12
+      }
+    ]
+  }
+}

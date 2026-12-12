@@ -1,0 +1,448 @@
+{
+  "name": "synthetic_029",
+  "entities": {
+    "Agent": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "agent_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "capacity": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "created_on": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "agent_id"
+      ]
+    },
+    "Warehouse": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "warehouse_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "capacity": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "created_on": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "agent_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "warehouse_id"
+      ]
+    },
+    "Region": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "region_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "cost": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "status": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "warehouse_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "region_id"
+      ]
+    },
+    "Clinic": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "clinic_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        },
+        "weight": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "code_name": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "region_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "clinic_code"
+      ]
+    },
+    "Site": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "site_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "rating": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "name": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "due_date": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "agent_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "site_id"
+      ]
+    }
+  },
+  "relationships": [
+    {
+      "name": "agent_warehouse",
+      "parent": "Agent",
+      "child": "Warehouse",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Warehouse",
+        "columns": [
+          "agent_id"
+        ],
+        "ref_table": "Agent",
+        "ref_columns": [
+          "agent_id"
+        ]
+      }
+    },
+    {
+      "name": "warehouse_region",
+      "parent": "Warehouse",
+      "child": "Region",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Region",
+        "columns": [
+          "warehouse_id"
+        ],
+        "ref_table": "Warehouse",
+        "ref_columns": [
+          "warehouse_id"
+        ]
+      }
+    },
+    {
+      "name": "region_clinic",
+      "parent": "Region",
+      "child": "Clinic",
+      "cardinality": "1:N",
+      "parent_participation": "total",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Clinic",
+        "columns": [
+          "region_id"
+        ],
+        "ref_table": "Region",
+        "ref_columns": [
+          "region_id"
+        ]
+      }
+    },
+    {
+      "name": "agent_site",
+      "parent": "Agent",
+      "child": "Site",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Site",
+        "columns": [
+          "agent_id"
+        ],
+        "ref_table": "Agent",
+        "ref_columns": [
+          "agent_id"
+        ]
+      }
+    }
+  ],
+  "data": {
+    "Agent": [
+      {
+        "agent_id": 1,
+        "capacity": 196,
+        "created_on": "2024-11-21"
+      },
+      {
+        "agent_id": 2,
+        "capacity": 119,
+        "created_on": "2026-03-08"
+      },
+      {
+        "agent_id": 3,
+        "capacity": 69,
+        "created_on": "2022-03-04"
+      },
+      {
+        "agent_id": 4,
+        "capacity": 321,
+        "created_on": "2021-12-06"
+      }
+    ],
+    "Warehouse": [
+      {
+        "warehouse_id": 1,
+        "agent_id": 3,
+        "capacity": 273,
+        "created_on": "2016-02-15"
+      },
+      {
+        "warehouse_id": 2,
+        "agent_id": 4,
+        "capacity": 355,
+        "created_on": "2017-03-19"
+      },
+      {
+        "warehouse_id": 3,
+        "agent_id": 3,
+        "capacity": 400,
+        "created_on": "2016-08-04"
+      },
+      {
+        "warehouse_id": 4,
+        "agent_id": 1,
+        "capacity": 12,
+        "created_on": "2019-07-01"
+      },
+      {
+        "warehouse_id": 5,
+        "agent_id": 4,
+        "capacity": 187,
+        "created_on": "2020-11-27"
+      },
+      {
+        "warehouse_id": 6,
+        "agent_id": 1,
+        "capacity": 241,
+        "created_on": "2024-06-25"
+      }
+    ],
+    "Region": [
+      {
+        "region_id": 1,
+        "warehouse_id": 2,
+        "cost": 589.26,
+        "status": "Summit"
+      },
+      {
+        "region_id": 2,
+        "warehouse_id": 2,
+        "cost": 572.26,
+        "status": "Union"
+      },
+      {
+        "region_id": 3,
+        "warehouse_id": 4,
+        "cost": 666.56,
+        "status": "Union"
+      },
+      {
+        "region_id": 4,
+        "warehouse_id": 5,
+        "cost": 753.89,
+        "status": "Cedar"
+      },
+      {
+        "region_id": 5,
+        "warehouse_id": 1,
+        "cost": 462.36,
+        "status": "Cedar"
+      },
+      {
+        "region_id": 6,
+        "warehouse_id": 1,
+        "cost": 72.2,
+        "status": "Maple"
+      },
+      {
+        "region_id": 7,
+        "warehouse_id": 3,
+        "cost": 959.11,
+        "status": "Valley"
+      },
+      {
+        "region_id": 8,
+        "warehouse_id": 1,
+        "cost": 305.46,
+        "status": "Union"
+      }
+    ],
+    "Clinic": [
+      {
+        "clinic_code": "C-01",
+        "region_id": 4,
+        "weight": 698.61,
+        "code_name": "Delta Center"
+      },
+      {
+        "clinic_code": "C-02",
+        "region_id": 2,
+        "weight": 274.14,
+        "code_name": "Prairie Annex"
+      },
+      {
+        "clinic_code": "C-03",
+        "region_id": 1,
+        "weight": 239.82,
+        "code_name": "Oak Tower"
+      },
+      {
+        "clinic_code": "C-04",
+        "region_id": 7,
+        "weight": 737.5,
+        "code_name": "Liberty Hall"
+      },
+      {
+        "clinic_code": "C-05",
+        "region_id": 5,
+        "weight": 731.18,
+        "code_name": "Central Tower"
+      },
+      {
+        "clinic_code": "C-06",
+        "region_id": 3,
+        "weight": 719.06,
+        "code_name": "Central Hall"
+      },
+      {
+        "clinic_code": "C-07",
+        "region_id": 8,
+        "weight": 29.66,
+        "code_name": "Prairie Point"
+      },
+      {
+        "clinic_code": "C-08",
+        "region_id": 6,
+        "weight": 493.46,
+        "code_name": "Harbor Plaza"
+      }
+    ],
+    "Site": [
+      {
+        "site_id": 1,
+        "agent_id": 4,
+        "rating": 302,
+        "name": "Maya Lopez",
+        "due_date": "2023-01-04"
+      },
+      {
+        "site_id": 2,
+        "agent_id": 3,
+        "rating": 423,
+        "name": "Tara Lopez",
+        "due_date": "2023-02-22"
+      },
+      {
+        "site_id": 3,
+        "agent_id": 3,
+        "rating": 35,
+        "name": "Tara Smith",
+        "due_date": "2022-04-25"
+      },
+      {
+        "site_id": 4,
+        "agent_id": 1,
+        "rating": 113,
+        "name": "Omar Chen",
+        "due_date": "2017-12-23"
+      },
+      {
+        "site_id": 5,
+        "agent_id": 1,
+        "rating": 244,
+        "name": "Dev Ali",
+        "due_date": "2016-10-04"
+      },
+      {
+        "site_id": 6,
+        "agent_id": 3,
+        "rating": 183,
+        "name": "Victor Chen",
+        "due_date": "2018-05-23"
+      },
+      {
+        "site_id": 7,
+        "agent_id": 4,
+        "rating": 500,
+        "name": "Liam Patel",
+        "due_date": "2021-09-06"
+      },
+      {
+        "site_id": 8,
+        "agent_id": 2,
+        "rating": 251,
+        "name": "Zoe Chen",
+        "due_date": "2017-06-15"
+      }
+    ]
+  }
+}

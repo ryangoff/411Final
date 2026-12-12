@@ -1,0 +1,804 @@
+{
+  "name": "synthetic_053",
+  "entities": {
+    "Site": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "site_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "score": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "code_name": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "level": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "site_id"
+      ]
+    },
+    "Region": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "region_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        },
+        "start_date": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "phone": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "cost": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "site_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "region_code"
+      ]
+    },
+    "Farm": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "farm_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "capacity": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "score": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "created_on": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "region_code": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "farm_id"
+      ]
+    },
+    "Artist": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "artist_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        },
+        "score": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "due_date": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "site_id": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "artist_code"
+      ]
+    },
+    "Policy": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "policy_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "weight": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "title": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "created_on": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "region_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "policy_id"
+      ]
+    },
+    "Doctor": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "doctor_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        },
+        "cost": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "priority": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "created_on": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "artist_code": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "doctor_code"
+      ]
+    },
+    "PolicyItem": {
+      "weak": true,
+      "associative": false,
+      "attributes": {
+        "item_no": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        },
+        "note": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "amount": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "policy_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "policy_id",
+        "item_no"
+      ]
+    },
+    "SiteDoctorLink": {
+      "weak": false,
+      "associative": true,
+      "attributes": {
+        "since": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "site_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "doctor_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "site_id",
+        "doctor_code"
+      ]
+    }
+  },
+  "relationships": [
+    {
+      "name": "has_policy_item",
+      "parent": "Policy",
+      "child": "PolicyItem",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": true,
+      "fk": {
+        "table": "PolicyItem",
+        "columns": [
+          "policy_id"
+        ],
+        "ref_table": "Policy",
+        "ref_columns": [
+          "policy_id"
+        ]
+      }
+    },
+    {
+      "name": "site_doctor_link_site",
+      "parent": "Site",
+      "child": "SiteDoctorLink",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "SiteDoctorLink",
+        "columns": [
+          "site_id"
+        ],
+        "ref_table": "Site",
+        "ref_columns": [
+          "site_id"
+        ]
+      }
+    },
+    {
+      "name": "site_doctor_link_doctor",
+      "parent": "Doctor",
+      "child": "SiteDoctorLink",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "SiteDoctorLink",
+        "columns": [
+          "doctor_code"
+        ],
+        "ref_table": "Doctor",
+        "ref_columns": [
+          "doctor_code"
+        ]
+      }
+    },
+    {
+      "name": "site_region",
+      "parent": "Site",
+      "child": "Region",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Region",
+        "columns": [
+          "site_id"
+        ],
+        "ref_table": "Site",
+        "ref_columns": [
+          "site_id"
+        ]
+      }
+    },
+    {
+      "name": "region_farm",
+      "parent": "Region",
+      "child": "Farm",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "partial",
+      "identifying": false,
+      "fk": {
+        "table": "Farm",
+        "columns": [
+          "region_code"
+        ],
+        "ref_table": "Region",
+        "ref_columns": [
+          "region_code"
+        ]
+      }
+    },
+    {
+      "name": "site_artist",
+      "parent": "Site",
+      "child": "Artist",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "partial",
+      "identifying": false,
+      "fk": {
+        "table": "Artist",
+        "columns": [
+          "site_id"
+        ],
+        "ref_table": "Site",
+        "ref_columns": [
+          "site_id"
+        ]
+      }
+    },
+    {
+      "name": "region_policy",
+      "parent": "Region",
+      "child": "Policy",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Policy",
+        "columns": [
+          "region_code"
+        ],
+        "ref_table": "Region",
+        "ref_columns": [
+          "region_code"
+        ]
+      }
+    },
+    {
+      "name": "artist_doctor",
+      "parent": "Artist",
+      "child": "Doctor",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "partial",
+      "identifying": false,
+      "fk": {
+        "table": "Doctor",
+        "columns": [
+          "artist_code"
+        ],
+        "ref_table": "Artist",
+        "ref_columns": [
+          "artist_code"
+        ]
+      }
+    }
+  ],
+  "data": {
+    "Site": [
+      {
+        "site_id": 1,
+        "score": 545.15,
+        "code_name": "Aurora Depot",
+        "level": 331
+      },
+      {
+        "site_id": 2,
+        "score": 875.12,
+        "code_name": "Delta Plaza",
+        "level": 398
+      },
+      {
+        "site_id": 3,
+        "score": 890.79,
+        "code_name": "Maple Plaza",
+        "level": 42
+      },
+      {
+        "site_id": 4,
+        "score": 773.24,
+        "code_name": "Oak Plaza",
+        "level": 5
+      },
+      {
+        "site_id": 5,
+        "score": 654.16,
+        "code_name": "Maple Plaza",
+        "level": 158
+      },
+      {
+        "site_id": 6,
+        "score": 7.11,
+        "code_name": "Maple Tower",
+        "level": 244
+      },
+      {
+        "site_id": 7,
+        "score": 334.44,
+        "code_name": "Delta Tower",
+        "level": 382
+      }
+    ],
+    "Region": [
+      {
+        "region_code": "R-01",
+        "site_id": 7,
+        "start_date": "2016-02-05",
+        "phone": "402-555-4233",
+        "cost": 3.72
+      },
+      {
+        "region_code": "R-02",
+        "site_id": 5,
+        "start_date": "2022-10-17",
+        "phone": "402-555-5165",
+        "cost": 36.63
+      },
+      {
+        "region_code": "R-03",
+        "site_id": 1,
+        "start_date": "2015-09-04",
+        "phone": "402-555-4105",
+        "cost": 677.0
+      },
+      {
+        "region_code": "R-04",
+        "site_id": 7,
+        "start_date": "2019-04-04",
+        "phone": "402-555-2850",
+        "cost": 813.4
+      },
+      {
+        "region_code": "R-05",
+        "site_id": 5,
+        "start_date": "2020-09-16",
+        "phone": "402-555-9784",
+        "cost": 692.31
+      },
+      {
+        "region_code": "R-06",
+        "site_id": 3,
+        "start_date": "2019-08-27",
+        "phone": "402-555-1767",
+        "cost": 741.81
+      },
+      {
+        "region_code": "R-07",
+        "site_id": 7,
+        "start_date": "2022-12-08",
+        "phone": "402-555-3988",
+        "cost": 293.12
+      }
+    ],
+    "Farm": [
+      {
+        "farm_id": 1,
+        "region_code": "R-04",
+        "capacity": 391,
+        "score": 535.45,
+        "created_on": "2021-06-14"
+      },
+      {
+        "farm_id": 2,
+        "region_code": "R-05",
+        "capacity": 438,
+        "score": 315.42,
+        "created_on": "2024-06-05"
+      },
+      {
+        "farm_id": 3,
+        "region_code": "R-01",
+        "capacity": 363,
+        "score": 168.2,
+        "created_on": "2015-02-07"
+      },
+      {
+        "farm_id": 4,
+        "region_code": "R-01",
+        "capacity": 246,
+        "score": 240.25,
+        "created_on": "2019-11-17"
+      },
+      {
+        "farm_id": 5,
+        "region_code": "R-05",
+        "capacity": 277,
+        "score": 989.75,
+        "created_on": "2024-08-25"
+      },
+      {
+        "farm_id": 6,
+        "region_code": "R-04",
+        "capacity": 82,
+        "score": 257.34,
+        "created_on": "2022-11-08"
+      },
+      {
+        "farm_id": 7,
+        "region_code": "R-07",
+        "capacity": 396,
+        "score": 839.61,
+        "created_on": "2021-10-10"
+      }
+    ],
+    "Artist": [
+      {
+        "artist_code": "A-01",
+        "site_id": 5,
+        "score": 872.92,
+        "due_date": "2020-12-05"
+      },
+      {
+        "artist_code": "A-02",
+        "site_id": 5,
+        "score": 935.75,
+        "due_date": "2026-11-11"
+      },
+      {
+        "artist_code": "A-03",
+        "site_id": 7,
+        "score": 546.24,
+        "due_date": "2015-04-25"
+      },
+      {
+        "artist_code": "A-04",
+        "site_id": null,
+        "score": 200.08,
+        "due_date": "2016-03-02"
+      },
+      {
+        "artist_code": "A-05",
+        "site_id": null,
+        "score": 998.64,
+        "due_date": "2022-01-08"
+      }
+    ],
+    "Policy": [
+      {
+        "policy_id": 1,
+        "region_code": "R-06",
+        "weight": 805.58,
+        "title": "Oak Plaza",
+        "created_on": "2019-07-03"
+      },
+      {
+        "policy_id": 2,
+        "region_code": "R-01",
+        "weight": 618.92,
+        "title": "Union Hall",
+        "created_on": "2020-02-23"
+      },
+      {
+        "policy_id": 3,
+        "region_code": "R-07",
+        "weight": 528.27,
+        "title": "Granite Point",
+        "created_on": "2019-03-21"
+      },
+      {
+        "policy_id": 4,
+        "region_code": "R-02",
+        "weight": 267.38,
+        "title": "Harbor Lab",
+        "created_on": "2019-02-07"
+      },
+      {
+        "policy_id": 5,
+        "region_code": "R-04",
+        "weight": 24.56,
+        "title": "Lincoln Lab",
+        "created_on": "2022-06-20"
+      }
+    ],
+    "Doctor": [
+      {
+        "doctor_code": "D-01",
+        "artist_code": null,
+        "cost": 380.55,
+        "priority": 280,
+        "created_on": "2019-08-26"
+      },
+      {
+        "doctor_code": "D-02",
+        "artist_code": "A-04",
+        "cost": 26.87,
+        "priority": 333,
+        "created_on": "2018-08-25"
+      },
+      {
+        "doctor_code": "D-03",
+        "artist_code": null,
+        "cost": 190.36,
+        "priority": 387,
+        "created_on": "2019-12-13"
+      },
+      {
+        "doctor_code": "D-04",
+        "artist_code": "A-03",
+        "cost": 276.64,
+        "priority": 165,
+        "created_on": "2024-10-28"
+      },
+      {
+        "doctor_code": "D-05",
+        "artist_code": "A-02",
+        "cost": 343.11,
+        "priority": 294,
+        "created_on": "2015-02-17"
+      }
+    ],
+    "PolicyItem": [
+      {
+        "policy_id": 1,
+        "item_no": "A",
+        "note": "North",
+        "amount": 112.82
+      },
+      {
+        "policy_id": 2,
+        "item_no": "A",
+        "note": "North",
+        "amount": 15.12
+      },
+      {
+        "policy_id": 2,
+        "item_no": "B",
+        "note": "Pioneer",
+        "amount": 393.9
+      },
+      {
+        "policy_id": 2,
+        "item_no": "C",
+        "note": "Summit",
+        "amount": 702.61
+      },
+      {
+        "policy_id": 3,
+        "item_no": "A",
+        "note": "Harbor",
+        "amount": 850.98
+      },
+      {
+        "policy_id": 3,
+        "item_no": "B",
+        "note": "Aurora",
+        "amount": 114.94
+      },
+      {
+        "policy_id": 3,
+        "item_no": "C",
+        "note": "Valley",
+        "amount": 757.79
+      },
+      {
+        "policy_id": 4,
+        "item_no": "A",
+        "note": "Liberty",
+        "amount": 780.72
+      },
+      {
+        "policy_id": 4,
+        "item_no": "B",
+        "note": "River",
+        "amount": 825.58
+      },
+      {
+        "policy_id": 4,
+        "item_no": "C",
+        "note": "Summit",
+        "amount": 731.25
+      },
+      {
+        "policy_id": 5,
+        "item_no": "A",
+        "note": "Willow",
+        "amount": 411.05
+      },
+      {
+        "policy_id": 5,
+        "item_no": "B",
+        "note": "Central",
+        "amount": 726.52
+      },
+      {
+        "policy_id": 5,
+        "item_no": "C",
+        "note": "North",
+        "amount": 364.95
+      }
+    ],
+    "SiteDoctorLink": [
+      {
+        "site_id": 1,
+        "doctor_code": "D-04",
+        "since": "2023-06-04"
+      },
+      {
+        "site_id": 2,
+        "doctor_code": "D-05",
+        "since": "2015-03-24"
+      },
+      {
+        "site_id": 3,
+        "doctor_code": "D-02",
+        "since": "2025-11-03"
+      },
+      {
+        "site_id": 4,
+        "doctor_code": "D-01",
+        "since": "2024-07-09"
+      },
+      {
+        "site_id": 4,
+        "doctor_code": "D-03",
+        "since": "2016-07-18"
+      },
+      {
+        "site_id": 4,
+        "doctor_code": "D-04",
+        "since": "2023-04-24"
+      },
+      {
+        "site_id": 5,
+        "doctor_code": "D-03",
+        "since": "2026-07-23"
+      },
+      {
+        "site_id": 5,
+        "doctor_code": "D-04",
+        "since": "2019-07-07"
+      },
+      {
+        "site_id": 5,
+        "doctor_code": "D-05",
+        "since": "2025-06-01"
+      },
+      {
+        "site_id": 6,
+        "doctor_code": "D-02",
+        "since": "2021-05-07"
+      },
+      {
+        "site_id": 6,
+        "doctor_code": "D-03",
+        "since": "2026-07-12"
+      },
+      {
+        "site_id": 7,
+        "doctor_code": "D-03",
+        "since": "2024-08-27"
+      }
+    ]
+  }
+}

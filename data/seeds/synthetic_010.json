@@ -1,0 +1,657 @@
+{
+  "name": "synthetic_010",
+  "entities": {
+    "Client": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "client_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "category": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "cost": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "client_id"
+      ]
+    },
+    "Team": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "team_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "city": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "start_date": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "level": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "client_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "team_id"
+      ]
+    },
+    "Asset": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "asset_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "level": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "cost": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "phone": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "client_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "asset_id"
+      ]
+    },
+    "Doctor": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "doctor_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "weight": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "capacity": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "start_date": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "team_id": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "doctor_id"
+      ]
+    },
+    "Album": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "album_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "priority": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "category": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "team_id": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "doctor_id": {
+          "type": "int",
+          "nullable": true,
+          "unique": true
+        }
+      },
+      "primary_key": [
+        "album_id"
+      ]
+    },
+    "Product": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "product_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        },
+        "created_on": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "duration": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "category": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "client_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "product_code"
+      ]
+    },
+    "Venue": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "venue_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "duration": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "label": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "score": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "product_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "venue_id"
+      ]
+    }
+  },
+  "relationships": [
+    {
+      "name": "client_team",
+      "parent": "Client",
+      "child": "Team",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Team",
+        "columns": [
+          "client_id"
+        ],
+        "ref_table": "Client",
+        "ref_columns": [
+          "client_id"
+        ]
+      }
+    },
+    {
+      "name": "client_asset",
+      "parent": "Client",
+      "child": "Asset",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Asset",
+        "columns": [
+          "client_id"
+        ],
+        "ref_table": "Client",
+        "ref_columns": [
+          "client_id"
+        ]
+      }
+    },
+    {
+      "name": "team_doctor",
+      "parent": "Team",
+      "child": "Doctor",
+      "cardinality": "1:N",
+      "parent_participation": "total",
+      "child_participation": "partial",
+      "identifying": false,
+      "fk": {
+        "table": "Doctor",
+        "columns": [
+          "team_id"
+        ],
+        "ref_table": "Team",
+        "ref_columns": [
+          "team_id"
+        ]
+      }
+    },
+    {
+      "name": "team_album",
+      "parent": "Team",
+      "child": "Album",
+      "cardinality": "1:N",
+      "parent_participation": "total",
+      "child_participation": "partial",
+      "identifying": false,
+      "fk": {
+        "table": "Album",
+        "columns": [
+          "team_id"
+        ],
+        "ref_table": "Team",
+        "ref_columns": [
+          "team_id"
+        ]
+      }
+    },
+    {
+      "name": "client_product",
+      "parent": "Client",
+      "child": "Product",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Product",
+        "columns": [
+          "client_id"
+        ],
+        "ref_table": "Client",
+        "ref_columns": [
+          "client_id"
+        ]
+      }
+    },
+    {
+      "name": "product_venue",
+      "parent": "Product",
+      "child": "Venue",
+      "cardinality": "1:N",
+      "parent_participation": "total",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Venue",
+        "columns": [
+          "product_code"
+        ],
+        "ref_table": "Product",
+        "ref_columns": [
+          "product_code"
+        ]
+      }
+    },
+    {
+      "name": "doctor_one_album",
+      "parent": "Doctor",
+      "child": "Album",
+      "cardinality": "1:1",
+      "parent_participation": "partial",
+      "child_participation": "partial",
+      "identifying": false,
+      "fk": {
+        "table": "Album",
+        "columns": [
+          "doctor_id"
+        ],
+        "ref_table": "Doctor",
+        "ref_columns": [
+          "doctor_id"
+        ]
+      }
+    }
+  ],
+  "data": {
+    "Client": [
+      {
+        "client_id": 1,
+        "category": "Willow",
+        "cost": 778.9
+      },
+      {
+        "client_id": 2,
+        "category": "Pioneer",
+        "cost": 180.2
+      },
+      {
+        "client_id": 3,
+        "category": "Cedar",
+        "cost": 242.39
+      },
+      {
+        "client_id": 4,
+        "category": "Summit",
+        "cost": 357.2
+      },
+      {
+        "client_id": 5,
+        "category": "Summit",
+        "cost": 773.14
+      },
+      {
+        "client_id": 6,
+        "category": "Granite",
+        "cost": 602.89
+      },
+      {
+        "client_id": 7,
+        "category": "Central",
+        "cost": 524.33
+      }
+    ],
+    "Team": [
+      {
+        "team_id": 1,
+        "client_id": 5,
+        "city": "Lincoln",
+        "start_date": "2021-08-20",
+        "level": 186
+      },
+      {
+        "team_id": 2,
+        "client_id": 7,
+        "city": "Valley",
+        "start_date": "2016-03-09",
+        "level": 47
+      },
+      {
+        "team_id": 3,
+        "client_id": 4,
+        "city": "Liberty",
+        "start_date": "2026-11-06",
+        "level": 312
+      },
+      {
+        "team_id": 4,
+        "client_id": 4,
+        "city": "Delta",
+        "start_date": "2026-10-23",
+        "level": 47
+      }
+    ],
+    "Asset": [
+      {
+        "asset_id": 1,
+        "client_id": 3,
+        "level": 53,
+        "cost": 494.77,
+        "phone": "402-555-8797"
+      },
+      {
+        "asset_id": 2,
+        "client_id": 2,
+        "level": 314,
+        "cost": 87.87,
+        "phone": "402-555-2637"
+      },
+      {
+        "asset_id": 3,
+        "client_id": 3,
+        "level": 63,
+        "cost": 146.17,
+        "phone": "402-555-5466"
+      },
+      {
+        "asset_id": 4,
+        "client_id": 4,
+        "level": 128,
+        "cost": 504.02,
+        "phone": "402-555-5127"
+      },
+      {
+        "asset_id": 5,
+        "client_id": 6,
+        "level": 442,
+        "cost": 888.94,
+        "phone": "402-555-8173"
+      },
+      {
+        "asset_id": 6,
+        "client_id": 3,
+        "level": 243,
+        "cost": 321.36,
+        "phone": "402-555-1915"
+      },
+      {
+        "asset_id": 7,
+        "client_id": 3,
+        "level": 244,
+        "cost": 976.61,
+        "phone": "402-555-7133"
+      }
+    ],
+    "Doctor": [
+      {
+        "doctor_id": 1,
+        "team_id": 3,
+        "weight": 226.14,
+        "capacity": 200,
+        "start_date": "2022-10-17"
+      },
+      {
+        "doctor_id": 2,
+        "team_id": 4,
+        "weight": 248.93,
+        "capacity": 273,
+        "start_date": "2025-11-25"
+      },
+      {
+        "doctor_id": 3,
+        "team_id": 1,
+        "weight": 248.7,
+        "capacity": 71,
+        "start_date": "2022-08-24"
+      },
+      {
+        "doctor_id": 4,
+        "team_id": 2,
+        "weight": 275.43,
+        "capacity": 374,
+        "start_date": "2023-12-20"
+      }
+    ],
+    "Album": [
+      {
+        "album_id": 1,
+        "team_id": 4,
+        "doctor_id": 3,
+        "priority": 350,
+        "category": "Maple"
+      },
+      {
+        "album_id": 2,
+        "team_id": 3,
+        "doctor_id": null,
+        "priority": 416,
+        "category": "Maple"
+      },
+      {
+        "album_id": 3,
+        "team_id": 1,
+        "doctor_id": 1,
+        "priority": 296,
+        "category": "Delta"
+      },
+      {
+        "album_id": 4,
+        "team_id": 2,
+        "doctor_id": 2,
+        "priority": 455,
+        "category": "Maple"
+      },
+      {
+        "album_id": 5,
+        "team_id": 2,
+        "doctor_id": 4,
+        "priority": 267,
+        "category": "North"
+      },
+      {
+        "album_id": 6,
+        "team_id": 3,
+        "doctor_id": null,
+        "priority": 348,
+        "category": "Prairie"
+      }
+    ],
+    "Product": [
+      {
+        "product_code": "P-01",
+        "client_id": 4,
+        "created_on": "2017-07-26",
+        "duration": 311,
+        "category": "River"
+      },
+      {
+        "product_code": "P-02",
+        "client_id": 2,
+        "created_on": "2021-12-13",
+        "duration": 378,
+        "category": "Central"
+      },
+      {
+        "product_code": "P-03",
+        "client_id": 3,
+        "created_on": "2020-02-08",
+        "duration": 480,
+        "category": "Aurora"
+      },
+      {
+        "product_code": "P-04",
+        "client_id": 5,
+        "created_on": "2023-07-06",
+        "duration": 26,
+        "category": "River"
+      },
+      {
+        "product_code": "P-05",
+        "client_id": 7,
+        "created_on": "2022-06-28",
+        "duration": 459,
+        "category": "Harbor"
+      },
+      {
+        "product_code": "P-06",
+        "client_id": 6,
+        "created_on": "2018-01-24",
+        "duration": 476,
+        "category": "Cedar"
+      }
+    ],
+    "Venue": [
+      {
+        "venue_id": 1,
+        "product_code": "P-01",
+        "duration": 178,
+        "label": "Willow",
+        "score": 317.61
+      },
+      {
+        "venue_id": 2,
+        "product_code": "P-03",
+        "duration": 3,
+        "label": "North",
+        "score": 952.46
+      },
+      {
+        "venue_id": 3,
+        "product_code": "P-02",
+        "duration": 87,
+        "label": "Liberty",
+        "score": 448.11
+      },
+      {
+        "venue_id": 4,
+        "product_code": "P-06",
+        "duration": 52,
+        "label": "Harbor",
+        "score": 910.12
+      },
+      {
+        "venue_id": 5,
+        "product_code": "P-03",
+        "duration": 241,
+        "label": "Harbor",
+        "score": 683.06
+      },
+      {
+        "venue_id": 6,
+        "product_code": "P-05",
+        "duration": 120,
+        "label": "Valley",
+        "score": 475.18
+      },
+      {
+        "venue_id": 7,
+        "product_code": "P-04",
+        "duration": 211,
+        "label": "Cedar",
+        "score": 547.49
+      }
+    ]
+  }
+}

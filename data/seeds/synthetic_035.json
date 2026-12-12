@@ -1,0 +1,581 @@
+{
+  "name": "synthetic_035",
+  "entities": {
+    "Task": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "task_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "created_on": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "city": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "cost": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "task_id"
+      ]
+    },
+    "Policy": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "policy_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        },
+        "start_date": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "rating": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "task_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "policy_code"
+      ]
+    },
+    "Venue": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "venue_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "price": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "name": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "policy_code": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "venue_id"
+      ]
+    },
+    "Client": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "client_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "price": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "phone": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "capacity": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "task_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "client_id"
+      ]
+    },
+    "Farm": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "farm_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        },
+        "name": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "due_date": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "price": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "task_id": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "farm_code"
+      ]
+    },
+    "VenueItem": {
+      "weak": true,
+      "associative": false,
+      "attributes": {
+        "item_no": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "note": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "amount": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "venue_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "venue_id",
+        "item_no"
+      ]
+    }
+  },
+  "relationships": [
+    {
+      "name": "has_venue_item",
+      "parent": "Venue",
+      "child": "VenueItem",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": true,
+      "fk": {
+        "table": "VenueItem",
+        "columns": [
+          "venue_id"
+        ],
+        "ref_table": "Venue",
+        "ref_columns": [
+          "venue_id"
+        ]
+      }
+    },
+    {
+      "name": "task_policy",
+      "parent": "Task",
+      "child": "Policy",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Policy",
+        "columns": [
+          "task_id"
+        ],
+        "ref_table": "Task",
+        "ref_columns": [
+          "task_id"
+        ]
+      }
+    },
+    {
+      "name": "policy_venue",
+      "parent": "Policy",
+      "child": "Venue",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "partial",
+      "identifying": false,
+      "fk": {
+        "table": "Venue",
+        "columns": [
+          "policy_code"
+        ],
+        "ref_table": "Policy",
+        "ref_columns": [
+          "policy_code"
+        ]
+      }
+    },
+    {
+      "name": "task_client",
+      "parent": "Task",
+      "child": "Client",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Client",
+        "columns": [
+          "task_id"
+        ],
+        "ref_table": "Task",
+        "ref_columns": [
+          "task_id"
+        ]
+      }
+    },
+    {
+      "name": "task_farm",
+      "parent": "Task",
+      "child": "Farm",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "partial",
+      "identifying": false,
+      "fk": {
+        "table": "Farm",
+        "columns": [
+          "task_id"
+        ],
+        "ref_table": "Task",
+        "ref_columns": [
+          "task_id"
+        ]
+      }
+    }
+  ],
+  "data": {
+    "Task": [
+      {
+        "task_id": 1,
+        "created_on": "2016-10-20",
+        "city": "Delta",
+        "cost": 587.24
+      },
+      {
+        "task_id": 2,
+        "created_on": "2021-11-20",
+        "city": "Maple",
+        "cost": 89.37
+      },
+      {
+        "task_id": 3,
+        "created_on": "2021-05-16",
+        "city": "Pioneer",
+        "cost": 193.02
+      },
+      {
+        "task_id": 4,
+        "created_on": "2022-06-26",
+        "city": "Oak",
+        "cost": 103.25
+      },
+      {
+        "task_id": 5,
+        "created_on": "2020-01-02",
+        "city": "Liberty",
+        "cost": 187.78
+      },
+      {
+        "task_id": 6,
+        "created_on": "2016-05-09",
+        "city": "North",
+        "cost": 957.22
+      }
+    ],
+    "Policy": [
+      {
+        "policy_code": "P-01",
+        "task_id": 6,
+        "start_date": "2017-11-15",
+        "rating": 105
+      },
+      {
+        "policy_code": "P-02",
+        "task_id": 2,
+        "start_date": "2015-08-06",
+        "rating": 284
+      },
+      {
+        "policy_code": "P-03",
+        "task_id": 1,
+        "start_date": "2016-03-03",
+        "rating": 257
+      },
+      {
+        "policy_code": "P-04",
+        "task_id": 3,
+        "start_date": "2026-01-25",
+        "rating": 218
+      },
+      {
+        "policy_code": "P-05",
+        "task_id": 4,
+        "start_date": "2022-09-12",
+        "rating": 275
+      },
+      {
+        "policy_code": "P-06",
+        "task_id": 6,
+        "start_date": "2019-12-27",
+        "rating": 199
+      }
+    ],
+    "Venue": [
+      {
+        "venue_id": 1,
+        "policy_code": "P-06",
+        "price": 117.1,
+        "name": "Tara Nguyen"
+      },
+      {
+        "venue_id": 2,
+        "policy_code": "P-04",
+        "price": 415.02,
+        "name": "Victor Smith"
+      },
+      {
+        "venue_id": 3,
+        "policy_code": "P-02",
+        "price": 295.41,
+        "name": "Sam Olsen"
+      },
+      {
+        "venue_id": 4,
+        "policy_code": "P-04",
+        "price": 754.43,
+        "name": "Tara Kim"
+      },
+      {
+        "venue_id": 5,
+        "policy_code": "P-06",
+        "price": 552.7,
+        "name": "Omar Chen"
+      }
+    ],
+    "Client": [
+      {
+        "client_id": 1,
+        "task_id": 6,
+        "price": 387.49,
+        "phone": "402-555-6372",
+        "capacity": 406
+      },
+      {
+        "client_id": 2,
+        "task_id": 4,
+        "price": 93.53,
+        "phone": "402-555-5515",
+        "capacity": 417
+      },
+      {
+        "client_id": 3,
+        "task_id": 6,
+        "price": 736.28,
+        "phone": "402-555-9567",
+        "capacity": 136
+      },
+      {
+        "client_id": 4,
+        "task_id": 1,
+        "price": 572.61,
+        "phone": "402-555-6582",
+        "capacity": 312
+      },
+      {
+        "client_id": 5,
+        "task_id": 3,
+        "price": 208.11,
+        "phone": "402-555-1019",
+        "capacity": 332
+      },
+      {
+        "client_id": 6,
+        "task_id": 1,
+        "price": 149.17,
+        "phone": "402-555-3416",
+        "capacity": 304
+      },
+      {
+        "client_id": 7,
+        "task_id": 4,
+        "price": 93.93,
+        "phone": "402-555-5600",
+        "capacity": 88
+      },
+      {
+        "client_id": 8,
+        "task_id": 6,
+        "price": 921.08,
+        "phone": "402-555-6852",
+        "capacity": 460
+      }
+    ],
+    "Farm": [
+      {
+        "farm_code": "F-01",
+        "task_id": 2,
+        "name": "Ben Chen",
+        "due_date": "2026-04-28",
+        "price": 989.46
+      },
+      {
+        "farm_code": "F-02",
+        "task_id": 4,
+        "name": "Liam Patel",
+        "due_date": "2026-06-25",
+        "price": 234.81
+      },
+      {
+        "farm_code": "F-03",
+        "task_id": 1,
+        "name": "Victor Nguyen",
+        "due_date": "2016-05-28",
+        "price": 107.97
+      },
+      {
+        "farm_code": "F-04",
+        "task_id": 6,
+        "name": "Victor Patel",
+        "due_date": "2019-07-17",
+        "price": 619.67
+      },
+      {
+        "farm_code": "F-05",
+        "task_id": 3,
+        "name": "Ines Chen",
+        "due_date": "2026-05-11",
+        "price": 5.61
+      },
+      {
+        "farm_code": "F-06",
+        "task_id": null,
+        "name": "Victor Nguyen",
+        "due_date": "2016-11-03",
+        "price": 149.26
+      },
+      {
+        "farm_code": "F-07",
+        "task_id": 5,
+        "name": "Maya Garcia",
+        "due_date": "2022-03-04",
+        "price": 15.24
+      },
+      {
+        "farm_code": "F-08",
+        "task_id": null,
+        "name": "Hiro Kim",
+        "due_date": "2017-01-12",
+        "price": 199.17
+      }
+    ],
+    "VenueItem": [
+      {
+        "venue_id": 1,
+        "item_no": 1,
+        "note": "Valley",
+        "amount": 456.82
+      },
+      {
+        "venue_id": 1,
+        "item_no": 2,
+        "note": "Pioneer",
+        "amount": 444.85
+      },
+      {
+        "venue_id": 2,
+        "item_no": 1,
+        "note": "Summit",
+        "amount": 735.93
+      },
+      {
+        "venue_id": 2,
+        "item_no": 2,
+        "note": "Cedar",
+        "amount": 251.97
+      },
+      {
+        "venue_id": 2,
+        "item_no": 3,
+        "note": "Oak",
+        "amount": 135.08
+      },
+      {
+        "venue_id": 3,
+        "item_no": 1,
+        "note": "North",
+        "amount": 207.08
+      },
+      {
+        "venue_id": 4,
+        "item_no": 1,
+        "note": "Maple",
+        "amount": 583.6
+      },
+      {
+        "venue_id": 4,
+        "item_no": 2,
+        "note": "Willow",
+        "amount": 223.63
+      },
+      {
+        "venue_id": 4,
+        "item_no": 3,
+        "note": "Willow",
+        "amount": 594.75
+      },
+      {
+        "venue_id": 5,
+        "item_no": 1,
+        "note": "Willow",
+        "amount": 488.1
+      },
+      {
+        "venue_id": 5,
+        "item_no": 2,
+        "note": "Pioneer",
+        "amount": 458.98
+      }
+    ]
+  }
+}

@@ -1,0 +1,643 @@
+{
+  "name": "synthetic_002",
+  "entities": {
+    "Sensor": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "sensor_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        },
+        "price": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "due_date": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "quantity": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "sensor_code"
+      ]
+    },
+    "Member": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "member_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "category": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "weight": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "priority": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "sensor_code": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "member_id"
+      ]
+    },
+    "Lab": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "lab_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "city": {
+          "type": "str",
+          "nullable": true,
+          "unique": true
+        },
+        "start_date": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "capacity": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "member_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "sensor_code": {
+          "type": "str",
+          "nullable": true,
+          "unique": true
+        }
+      },
+      "primary_key": [
+        "lab_id"
+      ]
+    },
+    "Track": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "track_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        },
+        "score": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "created_on": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "lab_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "track_code"
+      ]
+    },
+    "Vendor": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "vendor_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        },
+        "category": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "priority": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "created_on": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "track_code": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "vendor_code"
+      ]
+    },
+    "VendorLabLink": {
+      "weak": false,
+      "associative": true,
+      "attributes": {
+        "since": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "vendor_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        },
+        "lab_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "vendor_code",
+        "lab_id"
+      ]
+    }
+  },
+  "relationships": [
+    {
+      "name": "vendor_lab_link_vendor",
+      "parent": "Vendor",
+      "child": "VendorLabLink",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "VendorLabLink",
+        "columns": [
+          "vendor_code"
+        ],
+        "ref_table": "Vendor",
+        "ref_columns": [
+          "vendor_code"
+        ]
+      }
+    },
+    {
+      "name": "vendor_lab_link_lab",
+      "parent": "Lab",
+      "child": "VendorLabLink",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "VendorLabLink",
+        "columns": [
+          "lab_id"
+        ],
+        "ref_table": "Lab",
+        "ref_columns": [
+          "lab_id"
+        ]
+      }
+    },
+    {
+      "name": "sensor_member",
+      "parent": "Sensor",
+      "child": "Member",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "partial",
+      "identifying": false,
+      "fk": {
+        "table": "Member",
+        "columns": [
+          "sensor_code"
+        ],
+        "ref_table": "Sensor",
+        "ref_columns": [
+          "sensor_code"
+        ]
+      }
+    },
+    {
+      "name": "member_lab",
+      "parent": "Member",
+      "child": "Lab",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Lab",
+        "columns": [
+          "member_id"
+        ],
+        "ref_table": "Member",
+        "ref_columns": [
+          "member_id"
+        ]
+      }
+    },
+    {
+      "name": "lab_track",
+      "parent": "Lab",
+      "child": "Track",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Track",
+        "columns": [
+          "lab_id"
+        ],
+        "ref_table": "Lab",
+        "ref_columns": [
+          "lab_id"
+        ]
+      }
+    },
+    {
+      "name": "track_vendor",
+      "parent": "Track",
+      "child": "Vendor",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "partial",
+      "identifying": false,
+      "fk": {
+        "table": "Vendor",
+        "columns": [
+          "track_code"
+        ],
+        "ref_table": "Track",
+        "ref_columns": [
+          "track_code"
+        ]
+      }
+    },
+    {
+      "name": "sensor_one_lab",
+      "parent": "Sensor",
+      "child": "Lab",
+      "cardinality": "1:1",
+      "parent_participation": "partial",
+      "child_participation": "partial",
+      "identifying": false,
+      "fk": {
+        "table": "Lab",
+        "columns": [
+          "sensor_code"
+        ],
+        "ref_table": "Sensor",
+        "ref_columns": [
+          "sensor_code"
+        ]
+      }
+    }
+  ],
+  "data": {
+    "Sensor": [
+      {
+        "sensor_code": "S-01",
+        "price": 848.51,
+        "due_date": "2023-08-04",
+        "quantity": 454
+      },
+      {
+        "sensor_code": "S-02",
+        "price": 600.61,
+        "due_date": "2019-09-04",
+        "quantity": 129
+      },
+      {
+        "sensor_code": "S-03",
+        "price": 470.38,
+        "due_date": "2016-10-13",
+        "quantity": 312
+      },
+      {
+        "sensor_code": "S-04",
+        "price": 172.33,
+        "due_date": "2015-03-09",
+        "quantity": 289
+      },
+      {
+        "sensor_code": "S-05",
+        "price": 797.76,
+        "due_date": "2021-05-21",
+        "quantity": 281
+      },
+      {
+        "sensor_code": "S-06",
+        "price": 279.38,
+        "due_date": "2018-02-10",
+        "quantity": 476
+      }
+    ],
+    "Member": [
+      {
+        "member_id": 1,
+        "sensor_code": "S-01",
+        "category": "Summit",
+        "weight": 679.08,
+        "priority": 271
+      },
+      {
+        "member_id": 2,
+        "sensor_code": "S-04",
+        "category": "Delta",
+        "weight": 878.62,
+        "priority": 363
+      },
+      {
+        "member_id": 3,
+        "sensor_code": "S-02",
+        "category": "Oak",
+        "weight": 170.05,
+        "priority": 463
+      },
+      {
+        "member_id": 4,
+        "sensor_code": "S-06",
+        "category": "Harbor",
+        "weight": 454.19,
+        "priority": 404
+      },
+      {
+        "member_id": 5,
+        "sensor_code": "S-05",
+        "category": "Oak",
+        "weight": 563.85,
+        "priority": 433
+      },
+      {
+        "member_id": 6,
+        "sensor_code": "S-04",
+        "category": "Pioneer",
+        "weight": 953.83,
+        "priority": 14
+      },
+      {
+        "member_id": 7,
+        "sensor_code": "S-05",
+        "category": "Valley",
+        "weight": 347.4,
+        "priority": 70
+      },
+      {
+        "member_id": 8,
+        "sensor_code": "S-06",
+        "category": "Harbor",
+        "weight": 909.53,
+        "priority": 185
+      }
+    ],
+    "Lab": [
+      {
+        "lab_id": 1,
+        "member_id": 7,
+        "sensor_code": "S-02",
+        "city": "North-1",
+        "start_date": "2022-12-04",
+        "capacity": 439
+      },
+      {
+        "lab_id": 2,
+        "member_id": 3,
+        "sensor_code": "S-03",
+        "city": "Harbor-2",
+        "start_date": "2018-07-20",
+        "capacity": 490
+      },
+      {
+        "lab_id": 3,
+        "member_id": 4,
+        "sensor_code": "S-04",
+        "city": "Prairie-3",
+        "start_date": "2022-08-16",
+        "capacity": 59
+      },
+      {
+        "lab_id": 4,
+        "member_id": 7,
+        "sensor_code": "S-01",
+        "city": "Union-4",
+        "start_date": "2022-06-02",
+        "capacity": 227
+      },
+      {
+        "lab_id": 5,
+        "member_id": 8,
+        "sensor_code": "S-06",
+        "city": "Harbor-5",
+        "start_date": "2026-09-23",
+        "capacity": 21
+      },
+      {
+        "lab_id": 6,
+        "member_id": 2,
+        "sensor_code": null,
+        "city": "Union-6",
+        "start_date": "2016-12-03",
+        "capacity": 115
+      },
+      {
+        "lab_id": 7,
+        "member_id": 2,
+        "sensor_code": "S-05",
+        "city": "Cedar-7",
+        "start_date": "2017-02-15",
+        "capacity": 87
+      }
+    ],
+    "Track": [
+      {
+        "track_code": "T-01",
+        "lab_id": 6,
+        "score": 239.1,
+        "created_on": "2026-06-07"
+      },
+      {
+        "track_code": "T-02",
+        "lab_id": 1,
+        "score": 930.65,
+        "created_on": "2023-03-07"
+      },
+      {
+        "track_code": "T-03",
+        "lab_id": 4,
+        "score": 365.82,
+        "created_on": "2019-01-14"
+      },
+      {
+        "track_code": "T-04",
+        "lab_id": 5,
+        "score": 81.54,
+        "created_on": "2016-01-21"
+      },
+      {
+        "track_code": "T-05",
+        "lab_id": 5,
+        "score": 302.65,
+        "created_on": "2022-05-27"
+      }
+    ],
+    "Vendor": [
+      {
+        "vendor_code": "V-01",
+        "track_code": "T-05",
+        "category": "Aurora",
+        "priority": 464,
+        "created_on": "2024-06-17"
+      },
+      {
+        "vendor_code": "V-02",
+        "track_code": null,
+        "category": "Lincoln",
+        "priority": 109,
+        "created_on": "2015-12-22"
+      },
+      {
+        "vendor_code": "V-03",
+        "track_code": null,
+        "category": "Maple",
+        "priority": 381,
+        "created_on": "2016-01-10"
+      },
+      {
+        "vendor_code": "V-04",
+        "track_code": "T-05",
+        "category": "River",
+        "priority": 200,
+        "created_on": "2016-06-08"
+      },
+      {
+        "vendor_code": "V-05",
+        "track_code": "T-01",
+        "category": "Central",
+        "priority": 227,
+        "created_on": "2019-06-02"
+      },
+      {
+        "vendor_code": "V-06",
+        "track_code": "T-02",
+        "category": "Union",
+        "priority": 3,
+        "created_on": "2026-07-06"
+      },
+      {
+        "vendor_code": "V-07",
+        "track_code": null,
+        "category": "Willow",
+        "priority": 3,
+        "created_on": "2026-09-16"
+      },
+      {
+        "vendor_code": "V-08",
+        "track_code": "T-03",
+        "category": "Summit",
+        "priority": 325,
+        "created_on": "2025-12-09"
+      }
+    ],
+    "VendorLabLink": [
+      {
+        "vendor_code": "V-02",
+        "lab_id": 2,
+        "since": "2017-07-10"
+      },
+      {
+        "vendor_code": "V-03",
+        "lab_id": 4,
+        "since": "2017-01-24"
+      },
+      {
+        "vendor_code": "V-04",
+        "lab_id": 2,
+        "since": "2026-01-17"
+      },
+      {
+        "vendor_code": "V-05",
+        "lab_id": 1,
+        "since": "2019-09-26"
+      },
+      {
+        "vendor_code": "V-05",
+        "lab_id": 4,
+        "since": "2017-12-09"
+      },
+      {
+        "vendor_code": "V-05",
+        "lab_id": 5,
+        "since": "2020-03-26"
+      },
+      {
+        "vendor_code": "V-05",
+        "lab_id": 6,
+        "since": "2015-07-16"
+      },
+      {
+        "vendor_code": "V-05",
+        "lab_id": 7,
+        "since": "2026-11-12"
+      },
+      {
+        "vendor_code": "V-06",
+        "lab_id": 1,
+        "since": "2025-04-12"
+      },
+      {
+        "vendor_code": "V-06",
+        "lab_id": 2,
+        "since": "2015-04-18"
+      },
+      {
+        "vendor_code": "V-06",
+        "lab_id": 4,
+        "since": "2016-11-08"
+      },
+      {
+        "vendor_code": "V-06",
+        "lab_id": 5,
+        "since": "2018-03-01"
+      },
+      {
+        "vendor_code": "V-07",
+        "lab_id": 5,
+        "since": "2017-10-23"
+      }
+    ]
+  }
+}

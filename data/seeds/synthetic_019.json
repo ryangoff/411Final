@@ -1,0 +1,607 @@
+{
+  "name": "synthetic_019",
+  "entities": {
+    "Venue": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "venue_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "quantity": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "start_date": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "weight": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "venue_id"
+      ]
+    },
+    "Member": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "member_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "due_date": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "level": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "venue_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "member_id"
+      ]
+    },
+    "Shipment": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "shipment_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "level": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "created_on": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "venue_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "member_id": {
+          "type": "int",
+          "nullable": true,
+          "unique": true
+        }
+      },
+      "primary_key": [
+        "shipment_id"
+      ]
+    },
+    "Supplier": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "supplier_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "status": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "quantity": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "price": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "shipment_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "supplier_id"
+      ]
+    },
+    "Sample": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "sample_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        },
+        "cost": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "title": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "created_on": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "shipment_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "sample_code"
+      ]
+    },
+    "Mentor": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "mentor_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        },
+        "label": {
+          "type": "str",
+          "nullable": true,
+          "unique": true
+        },
+        "weight": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "quantity": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "shipment_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "mentor_code"
+      ]
+    }
+  },
+  "relationships": [
+    {
+      "name": "venue_member",
+      "parent": "Venue",
+      "child": "Member",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Member",
+        "columns": [
+          "venue_id"
+        ],
+        "ref_table": "Venue",
+        "ref_columns": [
+          "venue_id"
+        ]
+      }
+    },
+    {
+      "name": "venue_shipment",
+      "parent": "Venue",
+      "child": "Shipment",
+      "cardinality": "1:N",
+      "parent_participation": "total",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Shipment",
+        "columns": [
+          "venue_id"
+        ],
+        "ref_table": "Venue",
+        "ref_columns": [
+          "venue_id"
+        ]
+      }
+    },
+    {
+      "name": "shipment_supplier",
+      "parent": "Shipment",
+      "child": "Supplier",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Supplier",
+        "columns": [
+          "shipment_id"
+        ],
+        "ref_table": "Shipment",
+        "ref_columns": [
+          "shipment_id"
+        ]
+      }
+    },
+    {
+      "name": "shipment_sample",
+      "parent": "Shipment",
+      "child": "Sample",
+      "cardinality": "1:N",
+      "parent_participation": "total",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Sample",
+        "columns": [
+          "shipment_id"
+        ],
+        "ref_table": "Shipment",
+        "ref_columns": [
+          "shipment_id"
+        ]
+      }
+    },
+    {
+      "name": "shipment_mentor",
+      "parent": "Shipment",
+      "child": "Mentor",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Mentor",
+        "columns": [
+          "shipment_id"
+        ],
+        "ref_table": "Shipment",
+        "ref_columns": [
+          "shipment_id"
+        ]
+      }
+    },
+    {
+      "name": "member_one_shipment",
+      "parent": "Member",
+      "child": "Shipment",
+      "cardinality": "1:1",
+      "parent_participation": "partial",
+      "child_participation": "partial",
+      "identifying": false,
+      "fk": {
+        "table": "Shipment",
+        "columns": [
+          "member_id"
+        ],
+        "ref_table": "Member",
+        "ref_columns": [
+          "member_id"
+        ]
+      }
+    }
+  ],
+  "data": {
+    "Venue": [
+      {
+        "venue_id": 1,
+        "quantity": 217,
+        "start_date": "2018-02-13",
+        "weight": 677.33
+      },
+      {
+        "venue_id": 2,
+        "quantity": 465,
+        "start_date": "2019-07-19",
+        "weight": 738.0
+      },
+      {
+        "venue_id": 3,
+        "quantity": 160,
+        "start_date": "2017-08-25",
+        "weight": 773.37
+      },
+      {
+        "venue_id": 4,
+        "quantity": 454,
+        "start_date": "2021-05-09",
+        "weight": 367.59
+      },
+      {
+        "venue_id": 5,
+        "quantity": 255,
+        "start_date": "2017-10-02",
+        "weight": 746.7
+      },
+      {
+        "venue_id": 6,
+        "quantity": 467,
+        "start_date": "2019-08-12",
+        "weight": 614.65
+      },
+      {
+        "venue_id": 7,
+        "quantity": 399,
+        "start_date": "2024-11-14",
+        "weight": 766.71
+      },
+      {
+        "venue_id": 8,
+        "quantity": 153,
+        "start_date": "2021-10-11",
+        "weight": 21.43
+      }
+    ],
+    "Member": [
+      {
+        "member_id": 1,
+        "venue_id": 1,
+        "due_date": "2015-05-17",
+        "level": 123
+      },
+      {
+        "member_id": 2,
+        "venue_id": 7,
+        "due_date": "2023-05-01",
+        "level": 477
+      },
+      {
+        "member_id": 3,
+        "venue_id": 3,
+        "due_date": "2025-06-03",
+        "level": 333
+      },
+      {
+        "member_id": 4,
+        "venue_id": 4,
+        "due_date": "2023-12-19",
+        "level": 256
+      },
+      {
+        "member_id": 5,
+        "venue_id": 3,
+        "due_date": "2016-08-10",
+        "level": 263
+      },
+      {
+        "member_id": 6,
+        "venue_id": 4,
+        "due_date": "2025-05-24",
+        "level": 122
+      },
+      {
+        "member_id": 7,
+        "venue_id": 1,
+        "due_date": "2018-06-09",
+        "level": 332
+      },
+      {
+        "member_id": 8,
+        "venue_id": 6,
+        "due_date": "2016-06-25",
+        "level": 134
+      }
+    ],
+    "Shipment": [
+      {
+        "shipment_id": 1,
+        "venue_id": 8,
+        "member_id": 6,
+        "level": 10,
+        "created_on": "2023-03-11"
+      },
+      {
+        "shipment_id": 2,
+        "venue_id": 7,
+        "member_id": 8,
+        "level": 418,
+        "created_on": "2021-10-11"
+      },
+      {
+        "shipment_id": 3,
+        "venue_id": 1,
+        "member_id": 2,
+        "level": 33,
+        "created_on": "2017-10-21"
+      },
+      {
+        "shipment_id": 4,
+        "venue_id": 5,
+        "member_id": 1,
+        "level": 202,
+        "created_on": "2021-02-17"
+      },
+      {
+        "shipment_id": 5,
+        "venue_id": 4,
+        "member_id": 7,
+        "level": 12,
+        "created_on": "2024-07-16"
+      },
+      {
+        "shipment_id": 6,
+        "venue_id": 6,
+        "member_id": 3,
+        "level": 225,
+        "created_on": "2018-08-08"
+      },
+      {
+        "shipment_id": 7,
+        "venue_id": 2,
+        "member_id": 4,
+        "level": 124,
+        "created_on": "2017-11-17"
+      },
+      {
+        "shipment_id": 8,
+        "venue_id": 3,
+        "member_id": 5,
+        "level": 321,
+        "created_on": "2024-04-16"
+      }
+    ],
+    "Supplier": [
+      {
+        "supplier_id": 1,
+        "shipment_id": 3,
+        "status": "Cedar",
+        "quantity": 405,
+        "price": 780.08
+      },
+      {
+        "supplier_id": 2,
+        "shipment_id": 7,
+        "status": "North",
+        "quantity": 124,
+        "price": 673.89
+      },
+      {
+        "supplier_id": 3,
+        "shipment_id": 7,
+        "status": "Lincoln",
+        "quantity": 484,
+        "price": 393.48
+      },
+      {
+        "supplier_id": 4,
+        "shipment_id": 4,
+        "status": "Oak",
+        "quantity": 399,
+        "price": 961.99
+      },
+      {
+        "supplier_id": 5,
+        "shipment_id": 4,
+        "status": "North",
+        "quantity": 120,
+        "price": 301.55
+      },
+      {
+        "supplier_id": 6,
+        "shipment_id": 6,
+        "status": "Summit",
+        "quantity": 188,
+        "price": 54.85
+      }
+    ],
+    "Sample": [
+      {
+        "sample_code": "S-01",
+        "shipment_id": 3,
+        "cost": 702.37,
+        "title": "Valley Tower",
+        "created_on": "2022-09-04"
+      },
+      {
+        "sample_code": "S-02",
+        "shipment_id": 6,
+        "cost": 262.63,
+        "title": "Liberty Point",
+        "created_on": "2019-11-12"
+      },
+      {
+        "sample_code": "S-03",
+        "shipment_id": 2,
+        "cost": 404.04,
+        "title": "Pioneer Tower",
+        "created_on": "2025-12-02"
+      },
+      {
+        "sample_code": "S-04",
+        "shipment_id": 7,
+        "cost": 623.49,
+        "title": "Cedar Center",
+        "created_on": "2025-10-18"
+      },
+      {
+        "sample_code": "S-05",
+        "shipment_id": 1,
+        "cost": 864.17,
+        "title": "Harbor Studio",
+        "created_on": "2024-11-05"
+      },
+      {
+        "sample_code": "S-06",
+        "shipment_id": 8,
+        "cost": 322.09,
+        "title": "Central Depot",
+        "created_on": "2017-02-15"
+      },
+      {
+        "sample_code": "S-07",
+        "shipment_id": 4,
+        "cost": 219.67,
+        "title": "Harbor Lab",
+        "created_on": "2021-09-10"
+      },
+      {
+        "sample_code": "S-08",
+        "shipment_id": 5,
+        "cost": 613.32,
+        "title": "Willow Studio",
+        "created_on": "2024-09-16"
+      }
+    ],
+    "Mentor": [
+      {
+        "mentor_code": "M-01",
+        "shipment_id": 8,
+        "label": "Prairie-1",
+        "weight": 679.08,
+        "quantity": 240
+      },
+      {
+        "mentor_code": "M-02",
+        "shipment_id": 3,
+        "label": "Pioneer-2",
+        "weight": 974.82,
+        "quantity": 242
+      },
+      {
+        "mentor_code": "M-03",
+        "shipment_id": 5,
+        "label": "North-3",
+        "weight": 790.0,
+        "quantity": 349
+      },
+      {
+        "mentor_code": "M-04",
+        "shipment_id": 7,
+        "label": "Central-4",
+        "weight": 345.41,
+        "quantity": 389
+      }
+    ]
+  }
+}

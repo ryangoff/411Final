@@ -1,0 +1,679 @@
+{
+  "name": "synthetic_037",
+  "entities": {
+    "Plot": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "plot_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        },
+        "label": {
+          "type": "str",
+          "nullable": true,
+          "unique": true
+        },
+        "due_date": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "plot_code"
+      ]
+    },
+    "Route": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "route_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        },
+        "capacity": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "cost": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "plot_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "route_code"
+      ]
+    },
+    "Event": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "event_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        },
+        "weight": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "label": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "plot_code": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "event_code"
+      ]
+    },
+    "Driver": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "driver_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        },
+        "cost": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "code_name": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "duration": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "route_code": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "driver_code"
+      ]
+    },
+    "Agent": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "agent_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        },
+        "level": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "city": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "start_date": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "route_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "agent_code"
+      ]
+    },
+    "Contract": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "contract_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        },
+        "level": {
+          "type": "int",
+          "nullable": true,
+          "unique": false
+        },
+        "created_on": {
+          "type": "date",
+          "nullable": true,
+          "unique": false
+        },
+        "driver_code": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "contract_code"
+      ]
+    },
+    "Team": {
+      "weak": false,
+      "associative": false,
+      "attributes": {
+        "team_id": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "category": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "weight": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "contract_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "team_id"
+      ]
+    },
+    "PlotItem": {
+      "weak": true,
+      "associative": false,
+      "attributes": {
+        "item_no": {
+          "type": "int",
+          "nullable": false,
+          "unique": false
+        },
+        "note": {
+          "type": "str",
+          "nullable": true,
+          "unique": false
+        },
+        "amount": {
+          "type": "float",
+          "nullable": true,
+          "unique": false
+        },
+        "plot_code": {
+          "type": "str",
+          "nullable": false,
+          "unique": false
+        }
+      },
+      "primary_key": [
+        "plot_code",
+        "item_no"
+      ]
+    }
+  },
+  "relationships": [
+    {
+      "name": "has_plot_item",
+      "parent": "Plot",
+      "child": "PlotItem",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": true,
+      "fk": {
+        "table": "PlotItem",
+        "columns": [
+          "plot_code"
+        ],
+        "ref_table": "Plot",
+        "ref_columns": [
+          "plot_code"
+        ]
+      }
+    },
+    {
+      "name": "plot_route",
+      "parent": "Plot",
+      "child": "Route",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Route",
+        "columns": [
+          "plot_code"
+        ],
+        "ref_table": "Plot",
+        "ref_columns": [
+          "plot_code"
+        ]
+      }
+    },
+    {
+      "name": "plot_event",
+      "parent": "Plot",
+      "child": "Event",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "partial",
+      "identifying": false,
+      "fk": {
+        "table": "Event",
+        "columns": [
+          "plot_code"
+        ],
+        "ref_table": "Plot",
+        "ref_columns": [
+          "plot_code"
+        ]
+      }
+    },
+    {
+      "name": "route_driver",
+      "parent": "Route",
+      "child": "Driver",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "partial",
+      "identifying": false,
+      "fk": {
+        "table": "Driver",
+        "columns": [
+          "route_code"
+        ],
+        "ref_table": "Route",
+        "ref_columns": [
+          "route_code"
+        ]
+      }
+    },
+    {
+      "name": "route_agent",
+      "parent": "Route",
+      "child": "Agent",
+      "cardinality": "1:N",
+      "parent_participation": "total",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Agent",
+        "columns": [
+          "route_code"
+        ],
+        "ref_table": "Route",
+        "ref_columns": [
+          "route_code"
+        ]
+      }
+    },
+    {
+      "name": "driver_contract",
+      "parent": "Driver",
+      "child": "Contract",
+      "cardinality": "1:N",
+      "parent_participation": "total",
+      "child_participation": "partial",
+      "identifying": false,
+      "fk": {
+        "table": "Contract",
+        "columns": [
+          "driver_code"
+        ],
+        "ref_table": "Driver",
+        "ref_columns": [
+          "driver_code"
+        ]
+      }
+    },
+    {
+      "name": "contract_team",
+      "parent": "Contract",
+      "child": "Team",
+      "cardinality": "1:N",
+      "parent_participation": "partial",
+      "child_participation": "total",
+      "identifying": false,
+      "fk": {
+        "table": "Team",
+        "columns": [
+          "contract_code"
+        ],
+        "ref_table": "Contract",
+        "ref_columns": [
+          "contract_code"
+        ]
+      }
+    }
+  ],
+  "data": {
+    "Plot": [
+      {
+        "plot_code": "P-01",
+        "label": "Willow-1",
+        "due_date": "2023-02-27"
+      },
+      {
+        "plot_code": "P-02",
+        "label": "Harbor-2",
+        "due_date": "2023-02-06"
+      },
+      {
+        "plot_code": "P-03",
+        "label": "Granite-3",
+        "due_date": "2025-04-07"
+      },
+      {
+        "plot_code": "P-04",
+        "label": "Aurora-4",
+        "due_date": "2023-07-10"
+      },
+      {
+        "plot_code": "P-05",
+        "label": "River-5",
+        "due_date": "2025-07-22"
+      }
+    ],
+    "Route": [
+      {
+        "route_code": "R-01",
+        "plot_code": "P-02",
+        "capacity": 362,
+        "cost": 201.82
+      },
+      {
+        "route_code": "R-02",
+        "plot_code": "P-01",
+        "capacity": 286,
+        "cost": 893.55
+      },
+      {
+        "route_code": "R-03",
+        "plot_code": "P-02",
+        "capacity": 312,
+        "cost": 645.3
+      },
+      {
+        "route_code": "R-04",
+        "plot_code": "P-04",
+        "capacity": 379,
+        "cost": 735.28
+      },
+      {
+        "route_code": "R-05",
+        "plot_code": "P-04",
+        "capacity": 72,
+        "cost": 207.4
+      }
+    ],
+    "Event": [
+      {
+        "event_code": "E-01",
+        "plot_code": "P-01",
+        "weight": 562.8,
+        "label": "Harbor"
+      },
+      {
+        "event_code": "E-02",
+        "plot_code": null,
+        "weight": 570.46,
+        "label": "Union"
+      },
+      {
+        "event_code": "E-03",
+        "plot_code": "P-03",
+        "weight": 768.61,
+        "label": "Summit"
+      },
+      {
+        "event_code": "E-04",
+        "plot_code": "P-05",
+        "weight": 729.86,
+        "label": "Willow"
+      },
+      {
+        "event_code": "E-05",
+        "plot_code": "P-01",
+        "weight": 248.67,
+        "label": "Summit"
+      }
+    ],
+    "Driver": [
+      {
+        "driver_code": "D-01",
+        "route_code": "R-04",
+        "cost": 751.06,
+        "code_name": "Cedar Point",
+        "duration": 454
+      },
+      {
+        "driver_code": "D-02",
+        "route_code": null,
+        "cost": 693.59,
+        "code_name": "Granite Annex",
+        "duration": 13
+      },
+      {
+        "driver_code": "D-03",
+        "route_code": "R-03",
+        "cost": 864.3,
+        "code_name": "Central Tower",
+        "duration": 355
+      },
+      {
+        "driver_code": "D-04",
+        "route_code": "R-01",
+        "cost": 846.65,
+        "code_name": "Valley Tower",
+        "duration": 389
+      },
+      {
+        "driver_code": "D-05",
+        "route_code": "R-05",
+        "cost": 243.47,
+        "code_name": "Lincoln Plaza",
+        "duration": 159
+      }
+    ],
+    "Agent": [
+      {
+        "agent_code": "A-01",
+        "route_code": "R-04",
+        "level": 500,
+        "city": "Granite",
+        "start_date": "2015-02-08"
+      },
+      {
+        "agent_code": "A-02",
+        "route_code": "R-03",
+        "level": 244,
+        "city": "Maple",
+        "start_date": "2018-09-21"
+      },
+      {
+        "agent_code": "A-03",
+        "route_code": "R-04",
+        "level": 442,
+        "city": "Cedar",
+        "start_date": "2026-09-27"
+      },
+      {
+        "agent_code": "A-04",
+        "route_code": "R-01",
+        "level": 373,
+        "city": "North",
+        "start_date": "2024-10-24"
+      },
+      {
+        "agent_code": "A-05",
+        "route_code": "R-02",
+        "level": 357,
+        "city": "Valley",
+        "start_date": "2026-04-16"
+      },
+      {
+        "agent_code": "A-06",
+        "route_code": "R-03",
+        "level": 303,
+        "city": "North",
+        "start_date": "2016-09-06"
+      },
+      {
+        "agent_code": "A-07",
+        "route_code": "R-05",
+        "level": 478,
+        "city": "River",
+        "start_date": "2017-02-08"
+      }
+    ],
+    "Contract": [
+      {
+        "contract_code": "C-01",
+        "driver_code": "D-05",
+        "level": 110,
+        "created_on": "2020-04-09"
+      },
+      {
+        "contract_code": "C-02",
+        "driver_code": "D-01",
+        "level": 237,
+        "created_on": "2025-05-25"
+      },
+      {
+        "contract_code": "C-03",
+        "driver_code": "D-02",
+        "level": 350,
+        "created_on": "2024-05-10"
+      },
+      {
+        "contract_code": "C-04",
+        "driver_code": "D-03",
+        "level": 52,
+        "created_on": "2023-09-25"
+      },
+      {
+        "contract_code": "C-05",
+        "driver_code": "D-04",
+        "level": 477,
+        "created_on": "2025-03-25"
+      },
+      {
+        "contract_code": "C-06",
+        "driver_code": "D-04",
+        "level": 382,
+        "created_on": "2023-10-21"
+      }
+    ],
+    "Team": [
+      {
+        "team_id": 1,
+        "contract_code": "C-06",
+        "category": "Willow",
+        "weight": 323.26
+      },
+      {
+        "team_id": 2,
+        "contract_code": "C-06",
+        "category": "Liberty",
+        "weight": 482.71
+      },
+      {
+        "team_id": 3,
+        "contract_code": "C-03",
+        "category": "Delta",
+        "weight": 923.77
+      },
+      {
+        "team_id": 4,
+        "contract_code": "C-06",
+        "category": "Valley",
+        "weight": 407.1
+      }
+    ],
+    "PlotItem": [
+      {
+        "plot_code": "P-01",
+        "item_no": 1,
+        "note": "North",
+        "amount": 11.62
+      },
+      {
+        "plot_code": "P-01",
+        "item_no": 2,
+        "note": "Central",
+        "amount": 725.6
+      },
+      {
+        "plot_code": "P-02",
+        "item_no": 1,
+        "note": "Oak",
+        "amount": 258.91
+      },
+      {
+        "plot_code": "P-02",
+        "item_no": 2,
+        "note": "Willow",
+        "amount": 443.21
+      },
+      {
+        "plot_code": "P-03",
+        "item_no": 1,
+        "note": "Maple",
+        "amount": 987.61
+      },
+      {
+        "plot_code": "P-03",
+        "item_no": 2,
+        "note": "River",
+        "amount": 88.37
+      },
+      {
+        "plot_code": "P-03",
+        "item_no": 3,
+        "note": "Lincoln",
+        "amount": 13.04
+      },
+      {
+        "plot_code": "P-04",
+        "item_no": 1,
+        "note": "Willow",
+        "amount": 127.17
+      },
+      {
+        "plot_code": "P-05",
+        "item_no": 1,
+        "note": "Harbor",
+        "amount": 977.29
+      }
+    ]
+  }
+}
